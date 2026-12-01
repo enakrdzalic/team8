@@ -118,8 +118,14 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func update_hitbox_offset() -> void:
 	var x := hitbox_offset.x
 	var y := hitbox_offset.y
+	
+	var facing := last_direction
+	if last_direction.x < 0.0:
+		facing = Vector2.LEFT
+	elif last_direction.x > 0.0:
+		facing = Vector2.RIGHT
 
-	match last_direction:
+	match facing:
 		Vector2.LEFT:
 			$AttackHitbox.position = Vector2(-x, y)
 			$DragHitbox.position = Vector2(-x, y)

@@ -2,16 +2,26 @@ extends CharacterBody2D
 
 const ZoneCamera = preload("res://maps/zone_camera.gd")
 
+signal butchered
+
 @export var health : int = 5
+@export var min_quanilty : int = 3
+@export var max_quanilty : int = 7
+
 
 var is_dead := false
+var damage_after_death := 0
 var home_zone := -1
 var pursuit_zone := -1
+var quanilty :int = 1
+var freshness :float = 1
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var state_machine := $StateMachine
+@onready var lable := $Label
 
 func _ready() -> void:
+	quanilty = randi_range(min_quanilty, max_quanilty)
 	if zone_camera != null:
 		home_zone = zone_camera.zone_containing(global_position)
 
@@ -53,6 +63,7 @@ func get_zone_away_from_home() -> int:
 	return zone
 
 func _physics_process(delta: float) -> void:
+	lable.text = "Q: " + str(quanilty) + " " + "F: " + str(freshness)
 	if is_dead:
 		return
 
@@ -68,14 +79,21 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(damage: int) -> void:
+	var state = state_machine.current_state
+	if is_dead:
+		if state is EnemyDie and damage > 0 and damage_after_death < state.butchering_hit_count:
+			damage_after_death += damage
+			$HitFlashAnime.play("hit")
+			if damage_after_death >= state.butchering_hit_count:
+				butchered.emit()
+				print("butchered!")
+		return
+
 	if health > 0:
 		health -= damage
 		print("Enemy health: " + str(health))
 		$HitFlashAnime.play("hit")
-	else:
-		print("dead!!")
 
-	var state = state_machine.current_state
 	if state is EnemySleep:
 		if health <= 0:
 			state.Transitioned.emit(state, "EnemyDie")

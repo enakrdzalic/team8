@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0k3uqxab0lvm" path="res://entities/enemies/enemy.gd" id="1_mdlp7"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="2_fa8nk"]
-[ext_resource type="Texture2D" uid="uid://bisetcxit2s6v" path="res://assets/placeholders/enemies/Blood Monster_A.png" id="2_jfsri"]
+[ext_resource type="Texture2D" uid="uid://bxgc0q4n0ncbn" path="res://assets/placeholders/enemies/Blood Monster_A.png" id="2_jfsri"]
 [ext_resource type="Script" uid="uid://c2uffy15s0c41" path="res://entities/state/state_machine.gd" id="3_jfsri"]
 [ext_resource type="Script" uid="uid://d5b8x6kdmpo8" path="res://entities/state/enemy_idle.gd" id="4_snhs7"]
 [ext_resource type="Script" uid="uid://cbh7gkiirpga5" path="res://entities/state/enemy_chase.gd" id="5_jfsri"]
@@ -285,6 +285,9 @@ _data = {
 &"hit": SubResource("Animation_fa8nk")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_f3rpb"]
+font_size = 10
+
 [node name="SampleEnemy" type="CharacterBody2D" unique_id=1827295212 groups=["Enemy"]]
 scale = Vector2(2, 2)
 motion_mode = 1
@@ -304,7 +307,7 @@ shape = SubResource("RectangleShape2D_f3rpb")
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight" unique_id=1909352680]
-polygon = PackedVector2Array(0, 0, 70, -40, 85, 0, 70, 40)
+polygon = PackedVector2Array(0, 0, 70, -20, 85, 0, 70, 20)
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1152683796]
 position = Vector2(19.5, -2.5)
@@ -383,4 +386,15 @@ event = ExtResource("12_ayli3")
 callback_mode_method = 1
 libraries/ = SubResource("AnimationLibrary_240a1")
 
+[node name="Label" type="Label" parent="." unique_id=1603018208]
+texture_filter = 2
+offset_left = -26.0
+offset_top = -22.0
+offset_right = 26.5
+offset_bottom = -8.0
+text = "Q: ? F: ?"
+label_settings = SubResource("LabelSettings_f3rpb")
+horizontal_alignment = 1
+
+[connection signal="butchered" from="." to="StateMachine/EnemyDie" method="_on_sample_enemy_butchered"]
 [connection signal="body_entered" from="AttackHitbox" to="StateMachine/EnemyAttack" method="_on_attack_hitbox_body_entered"]
