@@ -3,7 +3,6 @@
 [ext_resource type="WwiseBank" uid="uid://bkestvr0rq8bk" path="res://Wwise/resources/SoundBank/{2A20D06E-CCD5-43BD-807E-9D3D62AED106}.tres" id="1_5vw27"]
 [ext_resource type="PackedScene" uid="uid://cfmhek0hfjner" path="res://entities/player/player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://hw2ryeke50e2" path="res://entities/enemies/sample_enemy.tscn" id="2_0xm2m"]
-[ext_resource type="WwiseEvent" uid="uid://ciw3518cnxlx7" path="res://Wwise/resources/Event/{4B3FEDE7-F5FA-43C5-AF3B-B1DCF46FF1ED}.tres" id="2_4c57u"]
 [ext_resource type="WwiseEvent" uid="uid://cpw8sahs4s0vm" path="res://Wwise/resources/Event/{BF1A7A68-C191-40B0-87CD-21BFBE5E014F}.tres" id="2_dg77c"]
 [ext_resource type="WwiseEvent" uid="uid://0x7707i050qb" path="res://Wwise/resources/Event/{3AC7AC22-1C5C-4589-B056-0473EDDA5B1D}.tres" id="3_efxa6"]
 [ext_resource type="Script" uid="uid://bgq4nemio4wyn" path="res://maps/zone_camera.gd" id="4_zones"]
@@ -16,6 +15,12 @@
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="12_vivmo"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vivmo"]
+resource_local_to_scene = true
+shader = ExtResource("12_vivmo")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_on = false
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
 resource_local_to_scene = true
 shader = ExtResource("12_vivmo")
@@ -23,12 +28,6 @@ shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
 shader_parameter/hit_flash_on = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yaehf"]
-resource_local_to_scene = true
-shader = ExtResource("12_vivmo")
-shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
-shader_parameter/hit_flash_on = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_074og"]
 resource_local_to_scene = true
 shader = ExtResource("12_vivmo")
 shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
@@ -46,21 +45,25 @@ unload_on = 3
 event = ExtResource("2_dg77c")
 trigger_on = 1
 stop_on = 3
+visible = false
 
 [node name="Play_Amb_Main" type="AkEvent2D" parent="." unique_id=478833893]
-event = ExtResource("2_4c57u")
 trigger_on = 1
 stop_on = 3
+visible = false
 
 [node name="Combat_Music" type="AkEvent2D" parent="." unique_id=675162733]
 event = ExtResource("3_efxa6")
 stop_fade_time = 3000
+visible = false
 
 [node name="Stop_Combat_Music" type="AkEvent2D" parent="." unique_id=1676568059]
 stop_fade_time = 2000
+visible = false
 
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
 texture_filter = 1
+position = Vector2(-9, 64)
 texture = ExtResource("7_city")
 centered = false
 metadata/_edit_group_ = true
@@ -87,7 +90,7 @@ script = ExtResource("4_zones")
 position = Vector2(1417.715, 2410)
 
 [node name="AnimatedSprite2D" parent="SampleEnemy" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_2cqfq")
+material = SubResource("ShaderMaterial_vivmo")
 
 [node name="PointA" parent="SampleEnemy/PatrolPoints" parent_id_path=PackedInt32Array(1827295212, 1599839405) index="0" unique_id=1025544620]
 position = Vector2(1417.715, 2410)
@@ -114,7 +117,7 @@ text = "Flashlight"
 position = Vector2(1953, 2200)
 
 [node name="AnimatedSprite2D" parent="SampleEnemy2" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_yaehf")
+material = SubResource("ShaderMaterial_2cqfq")
 
 [node name="PatrolPoints" parent="SampleEnemy2" index="5" unique_id=1599839405]
 position = Vector2(1953, 2200)
@@ -126,7 +129,7 @@ position = Vector2(712, -2)
 position = Vector2(2600, 2430.395)
 
 [node name="AnimatedSprite2D" parent="SampleEnemy3" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_074og")
+material = SubResource("ShaderMaterial_yaehf")
 
 [node name="PatrolPoints" parent="SampleEnemy3" index="5" unique_id=1599839405]
 position = Vector2(2600, 2430.395)

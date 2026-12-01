@@ -374,6 +374,7 @@ name = "Intro_BG"
 id = 3073253661
 
 [sub_resource type="WwiseTreeObjectEvent" id="WwiseTreeObjectEvent_31b5r"]
+max_attenuation = 800.0
 max_duration = 1.5835172
 min_duration = 0.7473307
 path = "\\Events\\Default Work Unit\\Monster\\Play_MA_Main"
@@ -383,6 +384,7 @@ guid = "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}"
 id = 3609265728
 
 [sub_resource type="WwiseTreeObjectEvent" id="WwiseTreeObjectEvent_o035g"]
+max_attenuation = 800.0
 max_duration = 1.568125
 min_duration = 1.4475
 path = "\\Events\\Default Work Unit\\Monster\\Play_MD_Main"
@@ -392,6 +394,7 @@ guid = "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}"
 id = 1327240191
 
 [sub_resource type="WwiseTreeObjectEvent" id="WwiseTreeObjectEvent_eobpg"]
+max_attenuation = 800.0
 max_duration = 0.0
 min_duration = 0.0
 path = "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main"
@@ -401,6 +404,7 @@ guid = "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}"
 id = 2526232351
 
 [sub_resource type="WwiseTreeObjectEvent" id="WwiseTreeObjectEvent_ypbh6"]
+max_attenuation = 800.0
 max_duration = 17.17923
 min_duration = 16.922813
 path = "\\Events\\Default Work Unit\\Monster\\Play_MS_Main"
@@ -415,6 +419,7 @@ name = "Monster"
 id = 2376328173
 
 [sub_resource type="WwiseTreeObjectEvent" id="WwiseTreeObjectEvent_gbajr"]
+max_attenuation = 800.0
 max_duration = 0.384625
 min_duration = 0.12820834
 path = "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main"

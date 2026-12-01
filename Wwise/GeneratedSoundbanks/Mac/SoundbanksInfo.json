@@ -18,7 +18,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{3D4080CF-1641-1830-93A6-29BBA34249F2}",
+    "Hash": "{E119FC9D-51AC-0834-0BBD-F2DBB0224AA4}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -261,7 +261,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Combat_Music.wav",
-      "CachePath": "22/{22C68FED-E817-26A5-0D92-6D6D77387875}.wem"
+      "CachePath": "E9/{E9B3B8A8-A717-0A25-B3D7-6E7C965B73C9}.wem"
      },
      {
       "Id": "354602367",
@@ -608,6 +608,14 @@
       "CachePath": "6F/{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem"
      },
      {
+      "Id": "935340956",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Drag_01.wav",
+      "CachePath": "D0/{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem"
+     },
+     {
       "Id": "936935450",
       "Language": "SFX",
       "Streaming": "false",
@@ -868,6 +876,7 @@
       "Name": "Play_MA_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MA_Main",
       "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.7473307",
       "DurationMax": "1.5835172",
@@ -897,6 +906,7 @@
       "Name": "Play_MD_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MD_Main",
       "GUID": "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "1.4475",
       "DurationMax": "1.568125",
@@ -920,6 +930,7 @@
       "Name": "Play_MDamage_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main",
       "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.12820834",
       "DurationMax": "0.384625",
@@ -955,10 +966,14 @@
       "Name": "Play_MDrag_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main",
       "GUID": "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}",
+      "MaxAttenuation": "800",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "243504755"
+       },
+       {
+        "Id": "935340956"
        }
       ]
      },
@@ -981,6 +996,7 @@
       "Name": "Play_MS_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MS_Main",
       "GUID": "{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "16.922813",
       "DurationMax": "17.17923",
@@ -1150,7 +1166,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{00C20E35-8AA3-8C65-3BAD-7AC4498D0A2C}",
+    "Hash": "{7FAA2AF9-4202-335A-B0C3-A48614956C42}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -1978,6 +1994,6 @@
     ]
    }
   ],
-  "FileHash": "{C0F3FCD7-9793-03F8-B726-4A2496B21362}"
+  "FileHash": "{76549CDE-2020-6FE6-D61B-71F41175890F}"
  }
 }

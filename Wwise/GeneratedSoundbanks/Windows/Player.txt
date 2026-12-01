@@ -48,7 +48,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	202383047	Typing_SFX_01	.cache\AF\{AFDC4208-8551-CCC4-3B48-511BDE27AB56}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_01		16596
 	211012503	Typing_SFX_09	.cache\D2\{D2EEEA65-BBE5-9FBC-6352-822E70377A28}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_09		36096
 	220076888	Typing_SFX_12	.cache\9B\{9B83848A-40DB-C38A-FBF4-8773525FCA77}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_12		16596
-	243504755	Monster_Drag_02	.cache\8A\{8A1DDAB1-8E80-64AA-BF33-BF4D6E5747E5}.wem		\Containers\Default Work Unit\SFX\Character\Monster_Drag\Monster_Drag_02		295476
+	243504755	Monster_Drag_02	.cache\8A\{8A1DDAB1-8E80-64AA-BF33-BF4D6E5747E5}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Drag\Monster_Drag_02		295476
 	243556386	Typing_SFX_02	.cache\E0\{E0119C26-537F-EC10-4F70-1190BA159A7A}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_02		19596
 	248804481	Torch_SFX_02	.cache\ED\{ED6A4704-525C-E766-C4FF-8AAFB13836CB}.wem		\Containers\Default Work Unit\SFX\SFX\Torch\Torch_SFX\Torch_SFX_02		104758
 	250376658	Torch_SFX_01	.cache\0E\{0E6C2AA1-EBEA-4E73-2252-35EEA2E5CEB1}.wem		\Containers\Default Work Unit\SFX\SFX\Torch\Torch_SFX\Torch_SFX_01		92452
@@ -60,7 +60,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	331792790	Monster_Taking Damage_SFX_05	.cache\7F\{7FD08131-70FE-C3BF-732F-B2A43DE513CF}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_05		12404
 	333146565	Typing_SFX_03	.cache\11\{11859BF3-6358-C47F-720D-FD05E85EBD1D}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_03		24846
 	334316413	Heavy Swing Attack_SFX_04	.cache\C4\{C4B7BF31-348B-17DD-0A26-2888E5B179BD}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_04		30164
-	354167331	Combat_Music	.cache\22\{22C68FED-E817-26A5-0D92-6D6D77387875}.wem		\Containers\Default Work Unit\SFX\Music\Combat Music\Combat_Music		59436608
+	354167331	Combat_Music	.cache\E9\{E9B3B8A8-A717-0A25-B3D7-6E7C965B73C9}.wem		\Containers\Default Work Unit\SFX\Music\Combat Music\Combat_Music		59436608
 	354602367	Insect_SFX_04	.cache\34\{34F86B16-BB30-7F8C-C86D-698521CAF954}.wem		\Containers\Default Work Unit\SFX\BG\Insect\Insect\Insect_SFX_04		1181616
 	356491074	Coin bag_SFX_03	.cache\4F\{4F22EDE9-2723-5F97-AE64-135ED1883EE4}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_03		120096
 	356571215	Heavy Swing Attack_SFX_01	.cache\60\{60187730-4D40-15A0-7619-3A561B872D06}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_01		35814
@@ -104,6 +104,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	890214870	Heavy Footsteps_Concrete_SFX_8	.cache\E7\{E70BBD0D-52F1-5AD4-5231-84FFAE45FE5D}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_8		43174
 	891077320	Monster Short Attack_SFX_07	.cache\67\{672EB00E-1A09-31F3-69C5-DF9BA9188F29}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_07		172404
 	918236435	Coin_SFX_02	.cache\6F\{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem		\Containers\Default Work Unit\SFX\SFX\Coin\Coin_Ram\Coin_SFX_02		156096
+	935340956	Monster_Drag_01	.cache\D0\{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Drag\Monster_Drag_01		335476
 	936935450	Monster Short Attack_SFX_01	.cache\E8\{E8F96234-8863-AD6F-B9CE-5D650BB636BD}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_01		197016
 	938792546	tranquilizer_SFX_01	.cache\79\{79190F26-EE0A-3514-C22B-082D9685E778}.wem		\Containers\Default Work Unit\SFX\SFX\Tranqillizer\Tranqillizer_SFX\tranquilizer_SFX_01		73942
 	975084610	Coin bag_SFX_02	.cache\8C\{8CA14A84-8A88-7FF0-F0C5-F5B139DEC395}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_02		156096
