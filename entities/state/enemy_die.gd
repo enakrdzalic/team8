@@ -11,12 +11,15 @@ var player: CharacterBody2D
 
 func enter() -> void:
 	print("dead")
-	enemy.quanilty = enemy.quanilty / 2
+
+	enemy.quality = enemy.quality / 2
+
 	enemy.mark_dead()
 	var sprite := enemy.get_node("AnimatedSprite2D") as AnimatedSprite2D
 	sprite.play(&"enemy_die")
 	enemy.get_node("Monster_Dying").post_event()
 	var music = get_tree().current_scene.get_node("Combat_Music")
+	
 	if enemy.get_meta("in_combat", false):
 		enemy.set_meta("in_combat", false)
 		var count = music.get_meta("fighters", 0) - 1

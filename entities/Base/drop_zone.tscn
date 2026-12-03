@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dqc6jn5waeu6n"]
+
+[ext_resource type="Script" uid="uid://dqsh4miiuflpq" path="res://entities/Base/meat_drop_zone.gd" id="1_pvswy"]
+[ext_resource type="Texture2D" uid="uid://bk1rc12cvwsn5" path="res://assets/placeholders/shop.png" id="1_umaul"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f3rpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3rpb"]
+size = Vector2(57, 36)
+
+[node name="Area2D" type="Area2D" unique_id=972464634]
+z_index = -1
+collision_layer = 2
+script = ExtResource("1_pvswy")
+
+[node name="Label" type="Label" parent="." unique_id=1311396532]
+offset_left = -34.0
+offset_top = -43.0
+offset_right = 33.0
+offset_bottom = -20.0
+text = "Meat: 0"
+label_settings = SubResource("LabelSettings_f3rpb")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1350455910]
+position = Vector2(0, 0.1250049)
+scale = Vector2(0.14015152, 0.17759149)
+texture = ExtResource("1_umaul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243631554]
+position = Vector2(1.5, -2)
+shape = SubResource("RectangleShape2D_f3rpb")

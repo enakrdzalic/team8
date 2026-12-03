@@ -5,15 +5,15 @@ const ZoneCamera = preload("res://maps/zone_camera.gd")
 signal butchered
 
 @export var health : int = 5
-@export var min_quanilty : int = 3
-@export var max_quanilty : int = 7
+@export var min_quality : int = 3
+@export var max_quality : int = 7
 
 
 var is_dead := false
 var damage_after_death := 0
 var home_zone := -1
 var pursuit_zone := -1
-var quanilty :int = 1
+var quality :int = 1
 var freshness :float = 1
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
@@ -21,7 +21,7 @@ var freshness :float = 1
 @onready var lable := $Label
 
 func _ready() -> void:
-	quanilty = randi_range(min_quanilty, max_quanilty)
+	quality = randi_range(min_quality, max_quality)
 	if zone_camera != null:
 		home_zone = zone_camera.zone_containing(global_position)
 
@@ -63,7 +63,7 @@ func get_zone_away_from_home() -> int:
 	return zone
 
 func _physics_process(delta: float) -> void:
-	lable.text = "Q: " + str(quanilty) + " " + "F: " + str(freshness)
+	lable.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
 	if is_dead:
 		return
 
@@ -85,8 +85,14 @@ func take_damage(damage: int) -> void:
 			damage_after_death += damage
 			$HitFlashAnime.play("hit")
 			if damage_after_death >= state.butchering_hit_count:
+				var batch := MeatData.new()
+				batch.quality = quality
+				batch.freshness = clampf(freshness, 0.0, 1.0)
+				GameManager.meat_batches.append(batch)
+				print("Current meat batches: " + str(GameManager.meat_batches.size()))
 				butchered.emit()
 				print("butchered!")
+				queue_free()
 		return
 
 	if health > 0:

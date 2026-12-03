@@ -45,18 +45,23 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Report" type="Label" parent="." unique_id=1014652199]
-texture_filter = 1
+[node name="ReportScroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 160.0
-offset_top = 260.0
+offset_top = 88.0
 offset_right = -160.0
-offset_bottom = -240.0
+offset_bottom = -172.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Report" type="Label" parent="ReportScroll" unique_id=1014652199]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
 theme_override_constants/line_spacing = 18
 theme_override_font_sizes/font_size = 32

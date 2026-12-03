@@ -10,11 +10,12 @@
 [ext_resource type="Script" uid="uid://du68dvp5ugv2c" path="res://entities/player/flashlight.gd" id="5_flash"]
 [ext_resource type="WwiseEvent" uid="uid://jyblkuu5vjfy" path="res://Wwise/resources/Event/{54FA3A98-D0E1-49C8-8BE7-2B59C04E515E}.tres" id="6_kek77"]
 [ext_resource type="Script" uid="uid://bl7qfwxtdrm5y" path="res://UI/night_mode.gd" id="6_night"]
-[ext_resource type="Texture2D" uid="uid://bbh2vjepemd0w" path="res://Assets/Art/city_map.png" id="7_city"]
+[ext_resource type="Texture2D" uid="uid://df5j57iwlgk66" path="res://assets/art/city_map.png" id="7_city"]
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://maps/city_collision.gd" id="8_blocks"]
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="12_vivmo"]
+[ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/Base/drop_zone.tscn" id="13_meat"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
 resource_local_to_scene = true
@@ -60,6 +61,7 @@ stop_fade_time = 3000
 stop_fade_time = 2000
 
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
+z_index = -2
 texture_filter = 1
 texture = ExtResource("7_city")
 centered = false
@@ -68,8 +70,12 @@ metadata/_edit_group_ = true
 [node name="Buildings" type="Node2D" parent="City" unique_id=544714951]
 script = ExtResource("8_blocks")
 
+[node name="MeatDropZone" parent="." unique_id=2143283859 instance=ExtResource("13_meat")]
+position = Vector2(1328, 1655)
+
 [node name="Player" parent="." unique_id=1437222079 instance=ExtResource("1_ig7tw")]
-position = Vector2(1484, 1804)
+position = Vector2(1482, 1713.9999)
+metadata/_edit_group_ = true
 
 [node name="AkListener2D" type="AkListener2D" parent="Player" unique_id=344281900]
 
@@ -78,6 +84,7 @@ script = ExtResource("5_flash")
 
 [node name="Torch_SFX" type="AkEvent2D" parent="Player/Flashlight" unique_id=885724697]
 event = ExtResource("6_kek77")
+metadata/_edit_group_ = true
 
 [node name="ZoneCamera" type="Camera2D" parent="." unique_id=463087367]
 zoom = Vector2(2.5, 2.5)

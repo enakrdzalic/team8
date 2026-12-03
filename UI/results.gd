@@ -5,7 +5,7 @@ const UIStyle = preload("res://UI/ui_style.gd")
 const MAIN_SCENE := "res://main.tscn"
 const CHAR_SECONDS := 0.03
 
-@onready var report: Label = $Report
+@onready var report: Label = $ReportScroll/Report
 @onready var button: Button = $NextButton
 
 var _tween: Tween
@@ -30,11 +30,15 @@ func _build_report() -> String:
 	var lines: PackedStringArray = [
 		"Night %d complete" % GameManager.night,
 		"",
-		"Monsters killed: %d  ->  $%d" % [GameManager.monsters_killed, GameManager.kill_earnings()],
-		"Monsters dragged: %d  ->  $%d" % [GameManager.monsters_dragged, GameManager.drag_earnings()],
-		"",
-		"Total money: $%d" % GameManager.total_money,
 	]
+	for index in GameManager.stored_meat.size():
+		var batch := GameManager.stored_meat[index]
+		lines.append("Meat %d: Freshness %.0f%% | Quality %d | $%.2f" % [
+			index + 1, batch.freshness * 100.0, batch.quality, batch.earnings(),
+		])
+	if not GameManager.stored_meat.is_empty():
+		lines.append("")
+	lines.append("Total money: $%.2f" % GameManager.total_money)
 	return "\n".join(lines)
 
 
