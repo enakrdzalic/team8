@@ -136,18 +136,30 @@ func update_hitbox_offset() -> void:
 			$AttackHitbox.position = Vector2(-x, y)
 			$DragHitbox.position = Vector2(-x, y)
 			$DartPoint.position = Vector2(-x, y)
+
+			$AttackHitbox/CollisionShape2D.rotation_degrees = 0
+			$DragHitbox/CollisionShape2D.rotation_degrees = 0
 		Vector2.RIGHT:
 			$AttackHitbox.position = Vector2(x, y)
 			$DragHitbox.position = Vector2(x, y)
 			$DartPoint.position = Vector2(x, y)
+
+			$AttackHitbox/CollisionShape2D.rotation_degrees = 0
+			$DragHitbox/CollisionShape2D.rotation_degrees = 0
 		Vector2.UP:
 			$AttackHitbox.position = Vector2(y, -x)
 			$DragHitbox.position = Vector2(y, -x)
 			$DartPoint.position = Vector2(y, -x)
+
+			$AttackHitbox/CollisionShape2D.rotation_degrees = 90
+			$DragHitbox/CollisionShape2D.rotation_degrees = 90
 		Vector2.DOWN:
 			$AttackHitbox.position = Vector2(-y, x)
 			$DragHitbox.position = Vector2(-y, x)
 			$DartPoint.position = Vector2(-y, x)
+
+			$AttackHitbox/CollisionShape2D.rotation_degrees = 90
+			$DragHitbox/CollisionShape2D.rotation_degrees = 90
 
 
 ## Handling Drag ##

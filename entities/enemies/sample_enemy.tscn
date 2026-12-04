@@ -101,11 +101,11 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3rpb"]
-size = Vector2(19.999998, 15.333334)
+[sub_resource type="CircleShape2D" id="CircleShape2D_074og"]
+radius = 8.003086
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pjgsu"]
-size = Vector2(12, 20)
+size = Vector2(12, 16.11111)
 
 [sub_resource type="Animation" id="Animation_240a1"]
 length = 0.001
@@ -163,7 +163,7 @@ _data = {
 font_size = 10
 
 [node name="SampleEnemy" type="CharacterBody2D" unique_id=1827295212 groups=["Enemy"]]
-scale = Vector2(2, 2)
+scale = Vector2(1.9, 1.9)
 motion_mode = 1
 script = ExtResource("1_mdlp7")
 
@@ -175,31 +175,30 @@ sprite_frames = SubResource("SpriteFrames_xji4p")
 animation = &"enemy_walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813359488]
-position = Vector2(1.9999994, -0.33333206)
-shape = SubResource("RectangleShape2D_f3rpb")
+position = Vector2(-1.1920929e-07, -1.6666667)
+shape = SubResource("CircleShape2D_074og")
 
 [node name="Sight" type="Area2D" parent="." unique_id=443188606]
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight" unique_id=1909352680]
-polygon = PackedVector2Array(0, 0, 70, -20, 85, 0, 70, 20)
+polygon = PackedVector2Array(0, 0, 70, -10, 85, 0, 70, 10)
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1152683796]
-position = Vector2(19.5, -2.5)
+position = Vector2(18.333334, -2.7777777)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=2032710460]
-position = Vector2(-4, 0)
+position = Vector2(-4, 1.9444443)
 shape = SubResource("RectangleShape2D_pjgsu")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2103343212 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_jfsri")
 initial_state = NodePath("EnemyIdle")
 
-[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=754617441 node_paths=PackedStringArray("enemy", "spawn_point")]
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=754617441 node_paths=PackedStringArray("enemy")]
 script = ExtResource("4_snhs7")
 enemy = NodePath("../..")
-spawn_point = NodePath("../../PatrolPoints/PointA")
 metadata/_custom_type_script = "uid://d5b8x6kdmpo8"
 
 [node name="EnemyChase" type="Node" parent="StateMachine" unique_id=189409968 node_paths=PackedStringArray("enemy")]
@@ -220,12 +219,10 @@ script = ExtResource("7_lc015")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://cidv3rdrxvk6b"
 
-[node name="EnemyPatrol" type="Node" parent="StateMachine" unique_id=1881646201 node_paths=PackedStringArray("point_a", "point_b", "enemy", "sight")]
+[node name="EnemyPatrol" type="Node" parent="StateMachine" unique_id=1881646201 node_paths=PackedStringArray("enemy", "sight")]
 script = ExtResource("8_g6jqv")
 patrol_speed = 40.0
 wait_time = 1.0
-point_a = NodePath("../../PatrolPoints/PointA")
-point_b = NodePath("../../PatrolPoints/PointB")
 enemy = NodePath("../..")
 sight = NodePath("../../Sight")
 metadata/_custom_type_script = "uid://8crtgu8jyn5r"
@@ -234,13 +231,6 @@ metadata/_custom_type_script = "uid://8crtgu8jyn5r"
 script = ExtResource("10_240a1")
 enemy = NodePath("../..")
 metadata/_custom_type_script = "uid://bibclxrms6wj7"
-
-[node name="PatrolPoints" type="Node2D" parent="." unique_id=1599839405]
-top_level = true
-
-[node name="PointA" type="Marker2D" parent="PatrolPoints" unique_id=1025544620]
-
-[node name="PointB" type="Marker2D" parent="PatrolPoints" unique_id=1244206325]
 
 [node name="Monster_Dying" type="AkEvent2D" parent="." unique_id=833108219]
 event = ExtResource("10_00f8x")

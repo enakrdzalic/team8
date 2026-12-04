@@ -5,6 +5,7 @@ const BEAM_HALF_ANGLE := 0.52
 const BEAM_REACH := 120.0
 const GLOW_RADIUS := 36.0
 
+@export_range(1.0, 30.0, 0.5) var turn_speed: float = 20.0
 # Base lamp brightness. Flicker multiplies this, like a real oil flame.
 const BASE_ENERGY := 1.55
 const BASE_COLOR := Color(1.0, 0.96, 0.86)
@@ -15,7 +16,7 @@ var was_enabled := false
 # The body sits inside the back of the beam, the same way the reference lantern
 # wraps the character, and the bright pool is the stretch of ground in front.
 const CH := 36.0
-const BACK := -0.3
+const BACK := -0.5
 const FRONT := 2.8
 
 # Oil-lamp flicker: mostly steady, then short flutter bursts that deepen
@@ -60,6 +61,12 @@ func _process(delta: float) -> void:
 		energy = BASE_ENERGY
 		color = BASE_COLOR
 		return
+	var facing: Variant = body.get("last_direction")
+	var aim := Vector2.RIGHT
+	if facing is Vector2 and facing.length_squared() >= 0.001:
+		aim = facing
+	var blend := 1.0 - exp(-turn_speed * delta)
+	rotation = lerp_angle(rotation, aim.angle(), blend)
 
 	_update_flicker(delta)
 	energy = BASE_ENERGY * _energy_mul

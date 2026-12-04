@@ -14,26 +14,10 @@
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://maps/city_collision.gd" id="8_blocks"]
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
-[ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="12_vivmo"]
-[ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/Base/drop_zone.tscn" id="13_meat"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
-resource_local_to_scene = true
-shader = ExtResource("12_vivmo")
-shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
-shader_parameter/hit_flash_on = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yaehf"]
-resource_local_to_scene = true
-shader = ExtResource("12_vivmo")
-shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
-shader_parameter/hit_flash_on = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_074og"]
-resource_local_to_scene = true
-shader = ExtResource("12_vivmo")
-shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
-shader_parameter/hit_flash_on = false
+[ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/base/drop_zone.tscn" id="13_meat"]
+[ext_resource type="Script" uid="uid://bc31imvqqc5dw" path="res://PGC/enemy_spawn_zone.gd" id="15_2cqfq"]
+[ext_resource type="Script" uid="uid://x6omlk01yx3i" path="res://PGC/enemy_spawner.gd" id="16_074og"]
+[ext_resource type="Script" uid="uid://ctp1dd6nfq3i1" path="res://PGC/patrol_route.gd" id="16_yaehf"]
 
 [node name="Main" type="Node2D" unique_id=1912012056]
 y_sort_enabled = true
@@ -86,21 +70,11 @@ script = ExtResource("5_flash")
 event = ExtResource("6_kek77")
 metadata/_edit_group_ = true
 
+[node name="SampleEnemy" parent="." unique_id=1827295212 instance=ExtResource("2_0xm2m")]
+
 [node name="ZoneCamera" type="Camera2D" parent="." unique_id=463087367]
 zoom = Vector2(2.5, 2.5)
 script = ExtResource("4_zones")
-
-[node name="SampleEnemy" parent="." unique_id=1827295212 instance=ExtResource("2_0xm2m")]
-position = Vector2(1417.715, 2410)
-
-[node name="AnimatedSprite2D" parent="SampleEnemy" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_2cqfq")
-
-[node name="PointA" parent="SampleEnemy/PatrolPoints" parent_id_path=PackedInt32Array(1827295212, 1599839405) index="0" unique_id=1025544620]
-position = Vector2(1417.715, 2410)
-
-[node name="PointB" parent="SampleEnemy/PatrolPoints" parent_id_path=PackedInt32Array(1827295212, 1599839405) index="1" unique_id=1244206325]
-position = Vector2(1116, 2410)
 
 [node name="NightMode" type="Node2D" parent="." unique_id=954955262]
 script = ExtResource("6_night")
@@ -119,30 +93,6 @@ toggle_mode = true
 disabled = true
 text = "Lamp"
 
-[node name="SampleEnemy2" parent="." unique_id=2009158671 instance=ExtResource("2_0xm2m")]
-position = Vector2(1953, 2200)
-
-[node name="AnimatedSprite2D" parent="SampleEnemy2" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_yaehf")
-
-[node name="PatrolPoints" parent="SampleEnemy2" index="5" unique_id=1599839405]
-position = Vector2(1953, 2200)
-
-[node name="PointB" parent="SampleEnemy2/PatrolPoints" index="1" unique_id=1244206325]
-position = Vector2(712, -2)
-
-[node name="SampleEnemy3" parent="." unique_id=11738878 instance=ExtResource("2_0xm2m")]
-position = Vector2(2600, 2430.395)
-
-[node name="AnimatedSprite2D" parent="SampleEnemy3" index="0" unique_id=542169778]
-material = SubResource("ShaderMaterial_074og")
-
-[node name="PatrolPoints" parent="SampleEnemy3" index="5" unique_id=1599839405]
-position = Vector2(2600, 2430.395)
-
-[node name="PointB" parent="SampleEnemy3/PatrolPoints" index="1" unique_id=1244206325]
-position = Vector2(-650, 0)
-
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]
 
 [node name="FadeIn" type="CanvasLayer" parent="." unique_id=884726410]
@@ -157,6 +107,160 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[editable path="SampleEnemy"]
-[editable path="SampleEnemy2"]
-[editable path="SampleEnemy3"]
+[node name="EnemySpawner" type="Node" parent="." unique_id=791132814 node_paths=PackedStringArray("enemy_container")]
+script = ExtResource("16_074og")
+enemy_container = NodePath("..")
+
+[node name="ZoneA" type="Node" parent="EnemySpawner" unique_id=1485321017]
+script = ExtResource("15_2cqfq")
+max_quality = 4
+enemy_scene = ExtResource("2_0xm2m")
+
+[node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneA" unique_id=1866828306]
+position = Vector2(1151, 2485)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute1" unique_id=395882197]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute1" unique_id=2099273829]
+position = Vector2(228, 2)
+
+[node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneA" unique_id=1182804133]
+position = Vector2(1151, 2238.365)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute2" unique_id=666194317]
+position = Vector2(228, 2)
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute2" unique_id=734600589]
+
+[node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneA" unique_id=676438285]
+position = Vector2(1019, 1686)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute3" unique_id=400990042]
+position = Vector2(6, 247)
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneA/PatrolRoute3" unique_id=760717695]
+
+[node name="ZoneB" type="Node" parent="EnemySpawner" unique_id=683487028]
+script = ExtResource("15_2cqfq")
+min_enemies = 2
+max_enemies = 4
+max_quality = 5
+enemy_scene = ExtResource("2_0xm2m")
+
+[node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneB" unique_id=1946472783]
+position = Vector2(2616, 2162)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute1" unique_id=1775978055]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute1" unique_id=1232120382]
+position = Vector2(15, 307)
+
+[node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneB" unique_id=1672498933]
+position = Vector2(2501, 2476)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute2" unique_id=1316693466]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute2" unique_id=1648580643]
+position = Vector2(-471, 0)
+
+[node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneB" unique_id=1453538698]
+position = Vector2(2501, 2242)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute3" unique_id=2134041899]
+position = Vector2(-471, 0)
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute3" unique_id=1707425764]
+
+[node name="PatrolRoute4" type="Node2D" parent="EnemySpawner/ZoneB" unique_id=1058097069]
+position = Vector2(2253, 1738)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute4" unique_id=1278774447]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneB/PatrolRoute4" unique_id=943589176]
+position = Vector2(167, 29)
+
+[node name="ZoneC" type="Node" parent="EnemySpawner" unique_id=408831636]
+script = ExtResource("15_2cqfq")
+min_enemies = 3
+max_enemies = 4
+min_quality = 5
+enemy_scene = ExtResource("2_0xm2m")
+
+[node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=962794661]
+position = Vector2(396, 3061)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute1" unique_id=1574935420]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute1" unique_id=228089731]
+position = Vector2(4, 285)
+
+[node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1195975290]
+position = Vector2(554, 3288)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute2" unique_id=92506462]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute2" unique_id=941295236]
+position = Vector2(183, 0)
+
+[node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1705138739]
+position = Vector2(909, 3317)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute3" unique_id=1881453907]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute3" unique_id=1209398698]
+position = Vector2(-1, -194)
+
+[node name="PatrolRoute4" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1377219759]
+position = Vector2(608, 3049)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute4" unique_id=1263532115]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneC/PatrolRoute4" unique_id=833821152]
+position = Vector2(183, 0)
+
+[node name="ZoneD" type="Node" parent="EnemySpawner" unique_id=1688967703]
+script = ExtResource("15_2cqfq")
+max_enemies = 2
+enemy_scene = ExtResource("2_0xm2m")
+
+[node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneD" unique_id=1242507135]
+position = Vector2(321, 2176)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute1" unique_id=1271794837]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute1" unique_id=408089484]
+position = Vector2(1, 367)
+
+[node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneD" unique_id=1054995165]
+position = Vector2(379, 1365)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute2" unique_id=1536838684]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute2" unique_id=136800830]
+position = Vector2(122, 160)
