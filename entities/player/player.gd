@@ -6,13 +6,18 @@ const HINT_SEE := "A monster!\nKill it with Space."
 const HINT_BUTCHER := "Attack again\nto butcher the meat."
 const BEAM_COVERAGE_NEEDED := 0.5
 
+signal dart_count_changed(count: int)
+
 @export var SPEED = 300.0
 @export var weapon_damage : int = 1
 @export var health: int = 5
 @export var move_factor: float = 2
 @export var camera_zoom_factor: float = 2
+
+@export_category("Resource")
 @export var Dart: PackedScene
-@export var dart_count : int = 3
+@export var max_meat_count : int = 3
+@export var max_dart_count : int = 3
 
 var last_direction := Vector2.RIGHT
 var is_attacking: bool = false
@@ -23,6 +28,7 @@ var dragged_body: Node2D = null
 var dragged_body_parent: Node = null
 var drag_axis := Vector2.ZERO
 var drag_sound_playing := false
+var dart_count = max_dart_count
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
@@ -50,14 +56,14 @@ func _physics_process(_delta: float) -> void:
 		release()
 	
 	if Input.is_action_just_pressed("shoot") and not is_attacking and not is_dragging:
+
 		if dart_count > 0:
 			shoot()
 			dart_count -= 1
+			dart_count_changed.emit(dart_count)
 		else:
 			print("out of the dart!!")
 		
-
-
 	if is_attacking or is_shooting:
 		velocity = Vector2.ZERO
 		return
@@ -192,9 +198,9 @@ func release() -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_attacking and body.is_in_group("Enemy"):
 		print(body.name + " hit")
-		body.take_damage(weapon_damage)
+		body.take_damage(weapon_damage, self)
 
-func take_damage(damage: int) -> void:
+func take_damage(damage: int, attacker: Node2D) -> void:
 	# health = maxi(0, health - damage)
 	print("hitted")
 

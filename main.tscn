@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://maps/city_collision.gd" id="8_blocks"]
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
-[ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/base/drop_zone.tscn" id="13_meat"]
+[ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/Base/drop_zone.tscn" id="13_meat"]
 [ext_resource type="Script" uid="uid://bc31imvqqc5dw" path="res://PGC/enemy_spawn_zone.gd" id="15_2cqfq"]
 [ext_resource type="Script" uid="uid://x6omlk01yx3i" path="res://PGC/enemy_spawner.gd" id="16_074og"]
 [ext_resource type="Script" uid="uid://ctp1dd6nfq3i1" path="res://PGC/patrol_route.gd" id="16_yaehf"]
@@ -89,8 +89,8 @@ offset_left = 24.0
 offset_top = 24.0
 offset_right = 196.0
 offset_bottom = 72.0
-toggle_mode = true
 disabled = true
+toggle_mode = true
 text = "Lamp"
 
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]

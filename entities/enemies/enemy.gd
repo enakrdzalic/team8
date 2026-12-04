@@ -6,9 +6,6 @@ const ZoneCamera = preload("res://maps/zone_camera.gd")
 signal butchered
 
 @export var health : int = 5
-# @export var min_quality : int = 3
-# @export var max_quality : int = 7
-
 
 var is_dead := false
 var damage_after_death := 0
@@ -90,7 +87,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage(damage: int) -> void:
+func take_damage(damage: int, player: Node2D) -> void:
 	var state = state_machine.current_state
 	if is_dead:
 		if state is EnemyDie and damage > 0 and damage_after_death < state.butchering_hit_count:
@@ -101,11 +98,14 @@ func take_damage(damage: int) -> void:
 				batch.quality = quality
 				batch.freshness = clampf(freshness, 0.0, 1.0)
 				var meat_pos := global_position
-				GameManager.gather_meat(batch, meat_pos)
-				print("Current meat batches: " + str(GameManager.meat_batches.size()))
-				butchered.emit()
-				print("butchered!")
-				queue_free()
+				if GameManager.meat_batches.size() >= player.max_meat_count:
+					print("Meat limit reached, dropping meat on the ground.")
+				else:
+					print("Gathered meat: quality %d, freshness %.2f" % [batch.quality, batch.freshness])
+					GameManager.gather_meat(batch, meat_pos)
+					butchered.emit()
+					print("butchered!")
+					queue_free()
 		return
 
 	if health > 0:

@@ -7,10 +7,6 @@ enum GameState {
 	GAME_OVER
 }
 
-const KILL_REWARD := 10
-const DRAG_REWARD := 50
-const MEAT_CARRY_LIMIT := 3
-
 # One free high-quality pack per night. Extra packs bought early-game are weaker.
 const BASE_FLUID_SECONDS := 300.0
 const LOW_QUALITY_FLUID_SECONDS := 180.0
@@ -45,8 +41,6 @@ var lamp_blackout := false
 
 func new_game() -> void:
 	night = 1
-	monsters_killed = 0
-	monsters_dragged = 0
 	total_money = 0
 	stored_meat.clear()
 	meat_batches.clear()
@@ -54,22 +48,6 @@ func new_game() -> void:
 	player_at_home = false
 	_refill_lighter_fluid()
 	meat_count_changed.emit(0)
-
-
-func record_kill() -> void:
-	monsters_killed += 1
-
-
-func record_drag() -> void:
-	monsters_dragged += 1
-
-
-func kill_earnings() -> int:
-	return monsters_killed * KILL_REWARD
-
-
-func drag_earnings() -> int:
-	return monsters_dragged * DRAG_REWARD
 
 
 func deposit_meat() -> void:

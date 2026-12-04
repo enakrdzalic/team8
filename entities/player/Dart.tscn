@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp6gg2237o35r"]
 
-[ext_resource type="Texture2D" uid="uid://cwc80h65pnhf3" path="res://assets/placeholders/images-removebg-preview.png" id="1_akivk"]
+[ext_resource type="Texture2D" uid="uid://cwc80h65pnhf3" path="res://assets/art/items/Dart.png" id="1_akivk"]
 [ext_resource type="Script" uid="uid://p846oah1xp5u" path="res://entities/player/dart.gd" id="1_npqr3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sj1cp"]

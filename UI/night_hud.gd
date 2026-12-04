@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const UIStyle = preload("res://UI/ui_style.gd")
 const MEAT_TEXTURE := preload("res://assets/art/items/Meat.png")
+const DART_TEXTURE := preload("res://assets/art/items/Dart.png")
 
 const RESULTS_SCENE := "res://UI/results.tscn"
 const FADE_SECONDS := 0.9
@@ -16,9 +17,15 @@ const HINT_SLIDE_PX := 36.0
 
 @onready var end_button: Button = $EndNightButton
 @onready var fluid_label: Label = $FluidLabel
+
 @onready var meat_panel: PanelContainer = $MeatPanel
 @onready var meat_icon: TextureRect = $MeatPanel/MeatRow/MeatIcon
 @onready var meat_count_label: Label = $MeatPanel/MeatRow/MeatCount
+
+@onready var dart_panel: PanelContainer = $DartPanel
+@onready var dart_icon: TextureRect = $DartPanel/DartRow/DartIcon
+@onready var dart_count_label: Label = $DartPanel/DartRow/DartLeft
+
 @onready var hint_popup: PanelContainer = $HintPopup
 @onready var hint_label: Label = $HintPopup/HintLabel
 @onready var fade: ColorRect = $Fade
@@ -38,6 +45,7 @@ func _ready() -> void:
 	end_button.focus_mode = Control.FOCUS_NONE
 	_style_fluid_label(fluid_label)
 	_style_meat_panel()
+	_style_dart_panel()
 	_style_hint_popup()
 	end_button.pressed.connect(_on_end_night_pressed)
 	GameManager.player_home_changed.connect(_on_home_changed)
@@ -45,6 +53,8 @@ func _ready() -> void:
 	GameManager.meat_count_changed.connect(_on_meat_count_changed)
 	GameManager.meat_gathered.connect(_on_meat_gathered)
 	_player = get_tree().get_first_node_in_group(&"Player") as Node2D
+	_player.dart_count_changed.connect(_on_dart_count_changed)
+	_refresh_dart(_player.max_dart_count)
 	_hint_rest_offset_left = hint_popup.offset_left
 	_hint_rest_offset_right = hint_popup.offset_right
 	_refresh_fluid()
@@ -79,7 +89,7 @@ func _on_meat_count_changed(count: int) -> void:
 
 
 func _refresh_meat(count: int) -> void:
-	meat_count_label.text = "Meat  %d" % count
+	meat_count_label.text = "Meat  %d" % count + "/%d" % _player.max_meat_count
 
 
 func _on_meat_gathered(world_position: Vector2, count: int) -> void:
@@ -126,6 +136,16 @@ func _pulse_meat_icon() -> void:
 	tween.tween_property(meat_icon, "scale", Vector2(1.2, 1.2), 0.08)
 	tween.tween_property(meat_icon, "scale", Vector2.ONE, 0.12)
 
+func _on_dart_count_changed(count: int) -> void:
+	_refresh_dart(count)
+
+func _refresh_dart(count: int) -> void:
+	dart_count_label.text = "Darts  %d" % count + "/%d" % _player.max_dart_count
+
+func _pulse_dart_icon() -> void:
+	var tween := create_tween()
+	tween.tween_property(dart_icon, "scale", Vector2(1.2, 1.2), 0.08)
+	tween.tween_property(dart_icon, "scale", Vector2.ONE, 0.12)
 
 func _on_home_changed(_at_home: bool) -> void:
 	_refresh_end_button()
@@ -157,6 +177,17 @@ func _style_meat_panel() -> void:
 	meat_count_label.add_theme_color_override("font_color", UIStyle.CREAM)
 	meat_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
+func _style_dart_panel() -> void:
+	UIStyle.style_panel(dart_panel, true)
+	dart_icon.texture = DART_TEXTURE
+	dart_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dart_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dart_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dart_icon.custom_minimum_size = Vector2(36, 36)
+	dart_icon.pivot_offset = Vector2(18, 18)
+	UIStyle.apply_pixel_font(dart_count_label, 22)
+	dart_count_label.add_theme_color_override("font_color", UIStyle.CREAM)
+	dart_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 func _style_hint_popup() -> void:
 	UIStyle.style_panel(hint_popup, true)
