@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4vygpoahotqn"
-path="res://.godot/imported/meaty.png-a0e80fe136139bd7109be363a54438ab.ctex"
+uid="uid://cwc80h65pnhf3"
+path="res://.godot/imported/Dart.png-590bdca233ddaa8df5f01dd7415ddc88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/meaty.png"
-dest_files=["res://.godot/imported/meaty.png-a0e80fe136139bd7109be363a54438ab.ctex"]
+source_file="res://assets/art/items/Dart.png"
+dest_files=["res://.godot/imported/Dart.png-590bdca233ddaa8df5f01dd7415ddc88.ctex"]
 
 [params]
 

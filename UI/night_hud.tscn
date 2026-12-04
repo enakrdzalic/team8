@@ -7,31 +7,53 @@
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="MeatPanel" type="PanelContainer" parent="."]
+[node name="MeatPanel" type="PanelContainer" parent="." unique_id=51642615]
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 190.0
 offset_bottom = 76.0
 
-[node name="MeatRow" type="HBoxContainer" parent="MeatPanel"]
+[node name="MeatRow" type="HBoxContainer" parent="MeatPanel" unique_id=205247651]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="MeatIcon" type="TextureRect" parent="MeatPanel/MeatRow"]
+[node name="MeatIcon" type="TextureRect" parent="MeatPanel/MeatRow" unique_id=326150125]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MeatCount" type="Label" parent="MeatPanel/MeatRow"]
+[node name="MeatCount" type="Label" parent="MeatPanel/MeatRow" unique_id=1668375571]
 layout_mode = 2
-size_flags_vertical = 4
-text = "Meat  0"
+text = "Meat  0/0"
 vertical_alignment = 1
 
-[node name="HintPopup" type="PanelContainer" parent="."]
+[node name="DartPanel" type="PanelContainer" parent="." unique_id=1554724319]
+offset_left = 25.0
+offset_top = 95.0
+offset_right = 191.0
+offset_bottom = 147.0
+
+[node name="DartRow" type="HBoxContainer" parent="DartPanel" unique_id=386413707]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DartIcon" type="TextureRect" parent="DartPanel/DartRow" unique_id=1125623243]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DartLeft" type="Label" parent="DartPanel/DartRow" unique_id=540604042]
+layout_mode = 2
+text = "Darts 0/0"
+vertical_alignment = 1
+
+[node name="HintPopup" type="PanelContainer" parent="." unique_id=869162708]
 visible = false
 z_index = 40
 anchors_preset = 1
@@ -44,16 +66,15 @@ offset_bottom = 96.0
 grow_horizontal = 0
 mouse_filter = 2
 
-[node name="HintLabel" type="Label" parent="HintPopup"]
+[node name="HintLabel" type="Label" parent="HintPopup" unique_id=746724507]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
 theme_override_font_sizes/font_size = 16
 text = "A monster!"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="FluidLabel" type="Label" parent="."]
+[node name="FluidLabel" type="Label" parent="." unique_id=2056109540]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

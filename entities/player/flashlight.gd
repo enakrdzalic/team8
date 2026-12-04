@@ -54,19 +54,20 @@ func _process(delta: float) -> void:
 		var aim := Vector2.RIGHT
 		if facing is Vector2 and facing.length_squared() >= 0.001:
 			aim = facing
-		rotation = aim.angle()
+		var blend := 1.0 - exp(-turn_speed * delta)
+		rotation = lerp_angle(rotation, aim.angle(), blend)
 
-	if not enabled:
-		_energy_mul = 1.0
-		energy = BASE_ENERGY
-		color = BASE_COLOR
-		return
-	var facing: Variant = body.get("last_direction")
-	var aim := Vector2.RIGHT
-	if facing is Vector2 and facing.length_squared() >= 0.001:
-		aim = facing
-	var blend := 1.0 - exp(-turn_speed * delta)
-	rotation = lerp_angle(rotation, aim.angle(), blend)
+	# if not enabled:
+	# 	_energy_mul = 1.0
+	# 	energy = BASE_ENERGY
+	# 	color = BASE_COLOR
+	# 	return
+	# var facing: Variant = body.get("last_direction")
+	# var aim := Vector2.RIGHT
+	# if facing is Vector2 and facing.length_squared() >= 0.001:
+	# 	aim = facing
+	# var blend := 1.0 - exp(-turn_speed * delta)
+	# rotation = lerp_angle(rotation, aim.angle(), blend)
 
 	_update_flicker(delta)
 	energy = BASE_ENERGY * _energy_mul
