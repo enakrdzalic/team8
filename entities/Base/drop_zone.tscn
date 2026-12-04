@@ -6,7 +6,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_f3rpb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f3rpb"]
-size = Vector2(57, 36)
+size = Vector2(120, 90)
 
 [node name="Area2D" type="Area2D" unique_id=972464634]
 z_index = -1
