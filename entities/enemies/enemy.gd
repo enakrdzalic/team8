@@ -24,10 +24,15 @@ var current_patrol_index: int = 0
 @onready var state_machine := $StateMachine
 @onready var lable := $Label
 
+# Rough footprint used when testing how much of the body sits in the lamp beam.
+const BEAM_HALF_EXTENTS := Vector2(22, 20)
+
+
 func _ready() -> void:
 	# quality = randi_range(min_quality, max_quality)
 	if zone_camera != null:
 		home_zone = zone_camera.zone_containing(global_position)
+
 
 func can_target_player(player: Node2D) -> bool:
 	return is_player_in_zone(player, home_zone)
@@ -51,9 +56,12 @@ func has_player_left_home_zone(player: Node2D) -> bool:
 	return not can_target_player(player)
 
 func mark_dead() -> void:
+	if is_dead:
+		return
 	is_dead = true
 	pursuit_zone = -1
 	velocity = Vector2.ZERO
+	GameManager.record_kill()
 
 func can_be_dragged() -> bool:
 	return is_dead or state_machine.current_state is EnemySleep
@@ -66,7 +74,7 @@ func get_zone_away_from_home() -> int:
 		return -1
 	return zone
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	lable.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
 	if is_dead:
 		return
@@ -92,7 +100,8 @@ func take_damage(damage: int) -> void:
 				var batch := MeatData.new()
 				batch.quality = quality
 				batch.freshness = clampf(freshness, 0.0, 1.0)
-				GameManager.meat_batches.append(batch)
+				var meat_pos := global_position
+				GameManager.gather_meat(batch, meat_pos)
 				print("Current meat batches: " + str(GameManager.meat_batches.size()))
 				butchered.emit()
 				print("butchered!")
@@ -132,3 +141,8 @@ func advance_patrol_target() -> void:
         current_patrol_index + 1
     ) % patrol_points.size()
 
+func needs_butcher() -> bool:
+	if not is_dead:
+		return false
+	var state = state_machine.current_state
+	return state is EnemyDie and damage_after_death < state.butchering_hit_count

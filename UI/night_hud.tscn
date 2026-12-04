@@ -7,62 +7,74 @@
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="KillButton" type="Button" parent="." unique_id=1077469365]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -220.0
+[node name="MeatPanel" type="PanelContainer" parent="."]
+offset_left = 24.0
 offset_top = 24.0
-offset_right = -24.0
-offset_bottom = 72.0
-grow_horizontal = 0
-text = "Kill monster"
+offset_right = 190.0
+offset_bottom = 76.0
 
-[node name="DragButton" type="Button" parent="." unique_id=516691413]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -220.0
-offset_top = 80.0
-offset_right = -24.0
-offset_bottom = 128.0
-grow_horizontal = 0
-text = "Drag monster"
+[node name="MeatRow" type="HBoxContainer" parent="MeatPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="KillCount" type="Label" parent="." unique_id=1042473830]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -300.0
-offset_top = 24.0
-offset_right = -232.0
-offset_bottom = 72.0
-grow_horizontal = 0
-text = "0"
-horizontal_alignment = 2
+[node name="MeatIcon" type="TextureRect" parent="MeatPanel/MeatRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MeatCount" type="Label" parent="MeatPanel/MeatRow"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Meat  0"
 vertical_alignment = 1
 
-[node name="DragCount" type="Label" parent="." unique_id=1429917899]
+[node name="HintPopup" type="PanelContainer" parent="."]
+visible = false
+z_index = 40
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -300.0
-offset_top = 80.0
-offset_right = -232.0
-offset_bottom = 128.0
+offset_left = -320.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 96.0
 grow_horizontal = 0
-text = "0"
-horizontal_alignment = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="HintPopup"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+text = "A monster!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FluidLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 18.0
+offset_right = 180.0
+offset_bottom = 58.0
+grow_horizontal = 2
+text = "Lighter fluid: 5:00"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="EndNightButton" type="Button" parent="." unique_id=2134253559]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -98.0
-offset_top = 24.0
+offset_top = 70.0
 offset_right = 98.0
-offset_bottom = 72.0
+offset_bottom = 118.0
 grow_horizontal = 2
 text = "End night"
 

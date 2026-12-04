@@ -84,12 +84,14 @@ script = ExtResource("6_night")
 [node name="UI" type="CanvasLayer" parent="NightMode" unique_id=1360320400]
 
 [node name="FlashlightButton" type="Button" parent="NightMode/UI" unique_id=1531121582]
+visible = false
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 196.0
 offset_bottom = 72.0
 toggle_mode = true
-text = "Flashlight"
+disabled = true
+text = "Lamp"
 
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]
 

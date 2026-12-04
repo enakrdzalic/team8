@@ -37,6 +37,17 @@ static func style_button(target: Button, font_size: int = 22, bordered: bool = f
 	target.add_theme_stylebox_override("focus", hover)
 
 
+static func style_panel(target: PanelContainer, bordered: bool = true) -> void:
+	target.add_theme_stylebox_override("panel", _panel(Color(0.10, 0.11, 0.14, 0.92), bordered))
+
+
+static func style_hint_label(target: Label, font_size: int = 14) -> void:
+	apply_pixel_font(target, font_size)
+	target.add_theme_color_override("font_color", CREAM)
+	target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	target.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
 static func _panel(color: Color, bordered: bool) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = color

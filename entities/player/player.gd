@@ -2,6 +2,10 @@ extends CharacterBody2D
 
 const ZoneCamera = preload("res://maps/zone_camera.gd")
 
+const HINT_SEE := "A monster!\nKill it with Space."
+const HINT_BUTCHER := "Attack again\nto butcher the meat."
+const BEAM_COVERAGE_NEEDED := 0.5
+
 @export var SPEED = 300.0
 @export var weapon_damage : int = 1
 @export var health: int = 5
@@ -22,12 +26,14 @@ var drag_sound_playing := false
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
-# var enemy : CharacterBody2D
+
+var flashlight: PointLight2D
 
 
 func _ready() -> void:
 	hitbox_offset = $AttackHitbox.position
 	$AnimatedSprite2D.frame_changed.connect(_on_frame_changed)
+	flashlight = get_node_or_null("Flashlight") as PointLight2D
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and not is_attacking:
@@ -242,3 +248,34 @@ func shoot() -> void:
 	dart_instance.global_position = $DartPoint.global_position
 	dart_instance.set_direction(last_direction)
 	$DartPoint/Tranquillizer.post_event()
+
+
+## Tutorial hints (NightHud displays these above the darkness) ##
+
+func monster_hint_text() -> String:
+	if flashlight == null or not flashlight.enabled:
+		return ""
+	if not flashlight.has_method("beam_coverage"):
+		return ""
+
+	var saw_live := false
+	var saw_butcher := false
+	for node in get_tree().get_nodes_in_group(&"Enemy"):
+		if not is_instance_valid(node):
+			continue
+		var half := Vector2(22, 20)
+		if node.get("BEAM_HALF_EXTENTS") != null:
+			half = node.BEAM_HALF_EXTENTS
+		var coverage: float = flashlight.beam_coverage(node.global_position, half)
+		if coverage < BEAM_COVERAGE_NEEDED:
+			continue
+		if node.has_method("needs_butcher") and node.needs_butcher():
+			saw_butcher = true
+		elif not bool(node.get("is_dead")):
+			saw_live = true
+
+	if saw_butcher:
+		return HINT_BUTCHER
+	if saw_live:
+		return HINT_SEE
+	return ""

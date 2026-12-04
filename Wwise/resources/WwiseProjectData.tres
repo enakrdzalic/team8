@@ -121,89 +121,92 @@ name = "Default Work Unit"
 id = 125608783
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_yyrou"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\BG"
-type = 2
-name = "BG"
-guid = "{83F4A1EE-9A9E-4054-A45D-28EBA9822D75}"
-id = 1870080928
-
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_geu6g"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Insect"
-type = 2
-name = "Insect"
-guid = "{F0774579-AAC0-4DE2-8A6C-C70B7226F1F6}"
-id = 3534600765
-
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_5n8hf"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl"
-type = 2
-name = "Owl"
-guid = "{633B0ECB-B055-4DFB-BBB3-AE51A0F1A10D}"
-id = 679047689
-
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_tnib1"]
-children = [SubResource("WwiseTreeObject_yyrou"), SubResource("WwiseTreeObject_geu6g"), SubResource("WwiseTreeObject_5n8hf")]
-name = "BG Ambience"
-id = 3883537504
-
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_o7sea"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Attack"
 type = 2
 name = "Attack"
 guid = "{D0931659-7548-4FB4-9514-09003C891C1D}"
 id = 180661997
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_lrto0"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_geu6g"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Footsteps"
 type = 2
 name = "Footsteps"
 guid = "{1896932F-41D5-40A3-B914-5E1EC804060A}"
 id = 2385628198
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_i5cxa"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_5n8hf"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Monster"
 type = 2
 name = "Monster"
 guid = "{91C1D0DC-9041-445E-AAFE-967520617997}"
 id = 2376328173
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_ptp8y"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_tnib1"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Player"
 type = 2
 name = "Player"
 guid = "{C1B05901-0E16-41C1-854A-FECA2D37F3D8}"
 id = 1069431850
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_26l8v"]
-children = [SubResource("WwiseTreeObject_o7sea"), SubResource("WwiseTreeObject_lrto0"), SubResource("WwiseTreeObject_i5cxa"), SubResource("WwiseTreeObject_ptp8y")]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_o7sea"]
+children = [SubResource("WwiseTreeObject_yyrou"), SubResource("WwiseTreeObject_geu6g"), SubResource("WwiseTreeObject_5n8hf"), SubResource("WwiseTreeObject_tnib1")]
 name = "Character"
 id = 436743010
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hir8t"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_lrto0"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece"
 type = 2
 name = "Ambinece"
 guid = "{9C169507-82EC-40D0-84C7-F729B919575C}"
 id = 3497315283
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_viedb"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_i5cxa"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Combat_Music"
 type = 2
 name = "Combat_Music"
 guid = "{D120DE6E-582F-438F-92D1-6D059D5BD108}"
 id = 1932095129
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_bq6kk"]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_ptp8y"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Intro_Ambinece"
 type = 2
 name = "Intro_Ambinece"
 guid = "{CF5726ED-48D3-4F32-8043-F976149FFF1E}"
 id = 2093333966
 
-[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hssb3"]
-children = [SubResource("WwiseTreeObject_hir8t"), SubResource("WwiseTreeObject_viedb"), SubResource("WwiseTreeObject_bq6kk")]
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_26l8v"]
+children = [SubResource("WwiseTreeObject_lrto0"), SubResource("WwiseTreeObject_i5cxa"), SubResource("WwiseTreeObject_ptp8y")]
 name = "Music"
 id = 3991942870
+
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hir8t"]
+path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\BG"
+type = 2
+name = "BG"
+guid = "{83F4A1EE-9A9E-4054-A45D-28EBA9822D75}"
+id = 1870080928
+
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_viedb"]
+path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Insect"
+type = 2
+name = "Insect"
+guid = "{F0774579-AAC0-4DE2-8A6C-C70B7226F1F6}"
+id = 3534600765
+
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_bq6kk"]
+path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl"
+type = 2
+name = "Owl"
+guid = "{633B0ECB-B055-4DFB-BBB3-AE51A0F1A10D}"
+id = 679047689
+
+[sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hssb3"]
+path = "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience"
+children = [SubResource("WwiseTreeObject_hir8t"), SubResource("WwiseTreeObject_viedb"), SubResource("WwiseTreeObject_bq6kk")]
+type = 2
+name = "BG Ambience"
+guid = "{1537F813-708E-419E-B99F-B9627D9E7C1B}"
+id = 3883537504
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_0g3k4"]
 path = "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Coin"
@@ -256,8 +259,11 @@ guid = "{E23ACF8A-C5A4-4085-9D98-63162E87A5DC}"
 id = 393239870
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_h61g6"]
-children = [SubResource("WwiseTreeObject_tnib1"), SubResource("WwiseTreeObject_26l8v"), SubResource("WwiseTreeObject_hssb3"), SubResource("WwiseTreeObject_0hqp2")]
+path = "\\Busses\\Default Work Unit\\Main Audio Bus"
+children = [SubResource("WwiseTreeObject_o7sea"), SubResource("WwiseTreeObject_26l8v"), SubResource("WwiseTreeObject_hssb3"), SubResource("WwiseTreeObject_0hqp2")]
+type = 2
 name = "Main Audio Bus"
+guid = "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
 id = 2246998526
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_q407k"]

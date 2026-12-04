@@ -53,7 +53,7 @@ anchor_bottom = 1.0
 offset_left = 160.0
 offset_top = 88.0
 offset_right = -160.0
-offset_bottom = -172.0
+offset_bottom = -260.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
@@ -74,6 +74,43 @@ event = ExtResource("6_7fh73")
 [node name="Cash_Register" type="AkEvent2D" parent="." unique_id=100089217]
 event = ExtResource("7_51b7j")
 
+[node name="ShopLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -236.0
+offset_right = 360.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "Next night lamp: 5:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyFluidButton" type="Button" parent="."]
+visible = false
+custom_minimum_size = Vector2(420, 56)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -192.0
+offset_right = 210.0
+offset_bottom = -136.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Buy low-quality fluid (+3 min)  $5"
+
 [node name="NextButton" type="Button" parent="." unique_id=1221963051]
 custom_minimum_size = Vector2(320, 72)
 layout_mode = 1
@@ -83,9 +120,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -160.0
-offset_top = -148.0
+offset_top = -120.0
 offset_right = 160.0
-offset_bottom = -68.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Next night."

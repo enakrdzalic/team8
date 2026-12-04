@@ -6,6 +6,9 @@ const BEAM_REACH := 120.0
 const GLOW_RADIUS := 36.0
 
 @export_range(1.0, 30.0, 0.5) var turn_speed: float = 20.0
+# Base lamp brightness. Flicker multiplies this, like a real oil flame.
+const BASE_ENERGY := 1.55
+const BASE_COLOR := Color(1.0, 0.96, 0.86)
 
 var glow_enabled := false
 var was_enabled := false
@@ -16,16 +19,27 @@ const CH := 36.0
 const BACK := -0.5
 const FRONT := 2.8
 
+# Oil-lamp flicker: mostly steady, then short flutter bursts that deepen
+# as the last of the fluid burns off.
+var _flicker_strength := 0.0
+var _next_event_in := 0.0
+var _event_time_left := 0.0
+var _event_intensity := 0.0
+var _dip_phase := 0.0
+var _idle_phase := 0.0
+var _energy_mul := 1.0
+
 
 func _ready() -> void:
 	# Cancels the player's scale of 2 so texture pixels map 1:1 with world pixels.
-	scale = Vector2(0.5, 0.5)
+	scale = Vector2.ONE * 0.5
 	texture = _make_beam_texture()
 	texture_scale = 64.0 / CH
-	energy = 1.55
-	color = Color(1.0, 0.96, 0.86)
+	energy = BASE_ENERGY
+	color = BASE_COLOR
 	blend_mode = Light2D.BLEND_MODE_ADD
 	enabled = false
+	_schedule_next_event(true)
 
 
 func _process(delta: float) -> void:
@@ -33,8 +47,19 @@ func _process(delta: float) -> void:
 		$Torch_SFX.post_event()
 		print("TORCH ON")
 	was_enabled = enabled
+
 	var body := get_parent() as CharacterBody2D
-	if body == null:
+	if body != null:
+		var facing: Variant = body.get("last_direction")
+		var aim := Vector2.RIGHT
+		if facing is Vector2 and facing.length_squared() >= 0.001:
+			aim = facing
+		rotation = aim.angle()
+
+	if not enabled:
+		_energy_mul = 1.0
+		energy = BASE_ENERGY
+		color = BASE_COLOR
 		return
 	var facing: Variant = body.get("last_direction")
 	var aim := Vector2.RIGHT
@@ -42,6 +67,94 @@ func _process(delta: float) -> void:
 		aim = facing
 	var blend := 1.0 - exp(-turn_speed * delta)
 	rotation = lerp_angle(rotation, aim.angle(), blend)
+
+	_update_flicker(delta)
+	energy = BASE_ENERGY * _energy_mul
+	# Cooler / thinner when the flame dips, warmer when it recovers.
+	var warmth := lerpf(0.78, 1.0, clampf((_energy_mul - 0.35) / 0.65, 0.0, 1.0))
+	color = Color(BASE_COLOR.r, BASE_COLOR.g * warmth, BASE_COLOR.b * (0.85 + 0.15 * warmth))
+
+
+func set_flicker_strength(strength: float) -> void:
+	_flicker_strength = clampf(strength, 0.0, 1.0)
+
+
+# True when this world point sits inside the lit cone (not just near the player).
+func point_in_beam(world_pos: Vector2) -> bool:
+	if not enabled:
+		return false
+	# Texture pixels map through texture_scale; shade space divides by CH.
+	# shade = local / (texture_scale * CH) = local / 64.
+	var local := to_local(world_pos)
+	var shade := local / 64.0
+	return _shade(shade.x, shade.y) > 0.04
+
+
+# Fraction of a body's footprint lit by the beam (0..1). Uses a 3x3 sample grid.
+func beam_coverage(world_center: Vector2, half_extents: Vector2) -> float:
+	if not enabled:
+		return 0.0
+	var hits := 0
+	var total := 0
+	for yi in 3:
+		for xi in 3:
+			var u := float(xi) / 2.0
+			var v := float(yi) / 2.0
+			var sample := world_center + Vector2(
+				lerpf(-half_extents.x, half_extents.x, u),
+				lerpf(-half_extents.y, half_extents.y, v),
+			)
+			total += 1
+			if point_in_beam(sample):
+				hits += 1
+	return float(hits) / float(total)
+
+
+func _update_flicker(delta: float) -> void:
+	_idle_phase += delta * (1.6 + _flicker_strength * 2.4)
+
+	# Tiny living-flame sway even when oil is full.
+	var idle := 1.0 - 0.035 * (0.5 + 0.5 * sin(_idle_phase)) - 0.02 * _flicker_strength * sin(_idle_phase * 2.7)
+	var mul := idle
+
+	if _flicker_strength <= 0.001:
+		_energy_mul = lerpf(_energy_mul, mul, 1.0 - exp(-delta * 10.0))
+		return
+
+	if _event_time_left > 0.0:
+		_event_time_left -= delta
+		_dip_phase += delta * (14.0 + _event_intensity * 10.0)
+		# Uneven flame: irregular dips, not a smooth sine.
+		var flutter := absf(sin(_dip_phase)) * absf(sin(_dip_phase * 0.37 + 1.7))
+		var deep := 1.0 - _event_intensity * (0.35 + 0.55 * flutter)
+		# Occasional near-extinguish pops near empty.
+		if _flicker_strength > 0.7 and sin(_dip_phase * 0.19) > 0.92:
+			deep *= 0.25 + 0.2 * randf()
+		mul = minf(mul, deep)
+		if _event_time_left <= 0.0:
+			_schedule_next_event(false)
+	else:
+		_next_event_in -= delta
+		if _next_event_in <= 0.0:
+			_start_flicker_event()
+
+	# Ease toward the target so it feels like air feeding a flame, not TV static.
+	var follow := 8.0 + _flicker_strength * 10.0
+	_energy_mul = lerpf(_energy_mul, mul, 1.0 - exp(-delta * follow))
+	_energy_mul = clampf(_energy_mul, 0.08, 1.05)
+
+
+func _start_flicker_event() -> void:
+	_event_intensity = lerpf(0.35, 1.0, _flicker_strength) * randf_range(0.7, 1.0)
+	_event_time_left = randf_range(0.12, 0.28) + _flicker_strength * randf_range(0.15, 0.55)
+	_dip_phase = randf() * TAU
+
+
+func _schedule_next_event(initial: bool) -> void:
+	# Fuller oil: rare gentle flutters. Last seconds: frequent coughing fits.
+	var min_gap := lerpf(2.8, 0.18, _flicker_strength)
+	var max_gap := lerpf(6.5, 0.55, _flicker_strength)
+	_next_event_in = 0.05 if initial else randf_range(min_gap, max_gap)
 
 
 func _make_beam_texture() -> Texture2D:
