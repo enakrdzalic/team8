@@ -4,51 +4,58 @@ extends Node2D
 const DARK := Color(0.05, 0.05, 0.06)
 
 @onready var darkness: CanvasModulate = $CanvasModulate
-@onready var button: Button = $UI/FlashlightButton
 
 var flashlight: PointLight2D
 
 
 func _ready() -> void:
 	flashlight = get_parent().get_node("Player/Flashlight")
-	_style_button(button)
-	button.toggled.connect(_on_toggled)
-	_apply(false)
+	GameManager.lighter_fluid_depleted.connect(_on_fluid_depleted)
+	# Nights stay dark; the lamp is the only light, and it burns fluid.
+	darkness.color = DARK
+	_apply_lamp(GameManager.has_lighter_fluid())
+	# Lamp toggle UI removed — keep the button node hidden if present.
+	var button := get_node_or_null("UI/FlashlightButton") as BaseButton
+	if button != null:
+		button.visible = false
+		button.disabled = true
 
 
-func _on_toggled(on: bool) -> void:
-	_apply(on)
+func _process(delta: float) -> void:
+	if flashlight == null:
+		return
+	if flashlight.enabled and GameManager.has_lighter_fluid():
+		GameManager.drain_lighter_fluid(delta)
+		_update_flicker()
+	elif flashlight.enabled and not GameManager.has_lighter_fluid():
+		_force_blackout()
+	else:
+		if flashlight.has_method("set_flicker_strength"):
+			flashlight.set_flicker_strength(0.0)
 
 
-func _apply(on: bool) -> void:
-	darkness.color = DARK if on else Color.WHITE
-	flashlight.enabled = on
-	button.text = "Flashlight on" if on else "Flashlight"
+func _apply_lamp(on: bool) -> void:
+	darkness.color = DARK
+	flashlight.enabled = on and GameManager.has_lighter_fluid()
+	_update_flicker()
 
 
-func _style_button(target: Button) -> void:
-	target.focus_mode = Control.FOCUS_NONE
-	target.add_theme_font_size_override("font_size", 22)
-	target.add_theme_color_override("font_color", Color(0.96, 0.94, 0.88))
-	target.add_theme_color_override("font_hover_color", Color.WHITE)
-	var normal := _panel(Color(0.10, 0.11, 0.14, 0.92))
-	var hover := _panel(Color(0.18, 0.19, 0.24, 0.96))
-	var pressed := _panel(Color(0.32, 0.28, 0.16, 0.96))
-	target.add_theme_stylebox_override("normal", normal)
-	target.add_theme_stylebox_override("hover", hover)
-	target.add_theme_stylebox_override("pressed", pressed)
-	target.add_theme_stylebox_override("focus", normal)
+func _on_fluid_depleted() -> void:
+	_force_blackout()
 
 
-func _panel(color: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = color
-	box.corner_radius_top_left = 6
-	box.corner_radius_top_right = 6
-	box.corner_radius_bottom_left = 6
-	box.corner_radius_bottom_right = 6
-	box.content_margin_left = 16
-	box.content_margin_right = 16
-	box.content_margin_top = 10
-	box.content_margin_bottom = 10
-	return box
+func _force_blackout() -> void:
+	_apply_lamp(false)
+
+
+func _update_flicker() -> void:
+	if flashlight == null or not flashlight.has_method("set_flicker_strength"):
+		return
+	if not flashlight.enabled or not GameManager.is_lamp_flickering():
+		flashlight.set_flicker_strength(0.0)
+		return
+	var span := GameManager.FLICKER_THRESHOLD_SECONDS
+	var remaining := GameManager.lighter_fluid_seconds
+	# 0 at 30s left, 1 as it hits empty — flicker gets worse as oil dies.
+	var strength := 1.0 - clampf(remaining / span, 0.0, 1.0)
+	flashlight.set_flicker_strength(strength)
