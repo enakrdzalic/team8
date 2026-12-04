@@ -1,3 +1,4 @@
+class_name Enemy
 extends CharacterBody2D
 
 const ZoneCamera = preload("res://maps/zone_camera.gd")
@@ -5,8 +6,8 @@ const ZoneCamera = preload("res://maps/zone_camera.gd")
 signal butchered
 
 @export var health : int = 5
-@export var min_quality : int = 3
-@export var max_quality : int = 7
+# @export var min_quality : int = 3
+# @export var max_quality : int = 7
 
 
 var is_dead := false
@@ -16,12 +17,15 @@ var pursuit_zone := -1
 var quality :int = 1
 var freshness :float = 1
 
+var patrol_points: Array[Vector2] = []
+var current_patrol_index: int = 0
+
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var state_machine := $StateMachine
 @onready var lable := $Label
 
 func _ready() -> void:
-	quality = randi_range(min_quality, max_quality)
+	# quality = randi_range(min_quality, max_quality)
 	if zone_camera != null:
 		home_zone = zone_camera.zone_containing(global_position)
 
@@ -111,3 +115,20 @@ func try_sleep_from_dart() -> void:
 	var state = state_machine.current_state
 	if health > 0 and state is EnemyPatrol:
 		state.Transitioned.emit(state, "EnemySleep")
+
+
+func set_patrol_route(points: Array[Vector2]) -> void:
+	patrol_points = points
+	current_patrol_index = 0
+
+func get_patrol_target() -> Vector2:
+	return patrol_points[current_patrol_index]
+
+func advance_patrol_target() -> void:
+	if patrol_points.is_empty():
+		return
+		
+	current_patrol_index = (
+        current_patrol_index + 1
+    ) % patrol_points.size()
+

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqc6jn5waeu6n"]
 
-[ext_resource type="Script" uid="uid://dqsh4miiuflpq" path="res://entities/Base/meat_drop_zone.gd" id="1_pvswy"]
+[ext_resource type="Script" uid="uid://dqsh4miiuflpq" path="res://entities/base/meat_drop_zone.gd" id="1_pvswy"]
 [ext_resource type="Texture2D" uid="uid://bk1rc12cvwsn5" path="res://assets/placeholders/shop.png" id="1_umaul"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_f3rpb"]

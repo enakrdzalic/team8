@@ -5,13 +5,15 @@ const BEAM_HALF_ANGLE := 0.52
 const BEAM_REACH := 120.0
 const GLOW_RADIUS := 36.0
 
+@export_range(1.0, 30.0, 0.5) var turn_speed: float = 20.0
+
 var glow_enabled := false
 var was_enabled := false
 # Lantern cone along +X. Distances are in character-heights (the sprite is 1 tall).
 # The body sits inside the back of the beam, the same way the reference lantern
 # wraps the character, and the bright pool is the stretch of ground in front.
 const CH := 36.0
-const BACK := -0.3
+const BACK := -0.5
 const FRONT := 2.8
 
 
@@ -26,7 +28,7 @@ func _ready() -> void:
 	enabled = false
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if enabled and not was_enabled:
 		$Torch_SFX.post_event()
 		print("TORCH ON")
@@ -38,7 +40,8 @@ func _process(_delta: float) -> void:
 	var aim := Vector2.RIGHT
 	if facing is Vector2 and facing.length_squared() >= 0.001:
 		aim = facing
-	rotation = aim.angle()
+	var blend := 1.0 - exp(-turn_speed * delta)
+	rotation = lerp_angle(rotation, aim.angle(), blend)
 
 
 func _make_beam_texture() -> Texture2D:
