@@ -138,8 +138,8 @@ func advance_patrol_target() -> void:
 		return
 		
 	current_patrol_index = (
-        current_patrol_index + 1
-    ) % patrol_points.size()
+		current_patrol_index + 1
+	) % patrol_points.size()
 
 func needs_butcher() -> bool:
 	if not is_dead:

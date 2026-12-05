@@ -41,6 +41,7 @@ var lamp_blackout := false
 
 func new_game() -> void:
 	night = 1
+	monsters_killed = 0
 	total_money = 0
 	stored_meat.clear()
 	meat_batches.clear()
@@ -48,6 +49,10 @@ func new_game() -> void:
 	player_at_home = false
 	_refill_lighter_fluid()
 	meat_count_changed.emit(0)
+
+
+func record_kill() -> void:
+	monsters_killed += 1
 
 
 func deposit_meat() -> void:
