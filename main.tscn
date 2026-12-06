@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://du68dvp5ugv2c" path="res://entities/player/flashlight.gd" id="5_flash"]
 [ext_resource type="WwiseEvent" uid="uid://jyblkuu5vjfy" path="res://Wwise/resources/Event/{54FA3A98-D0E1-49C8-8BE7-2B59C04E515E}.tres" id="6_kek77"]
 [ext_resource type="Script" uid="uid://bl7qfwxtdrm5y" path="res://UI/night_mode.gd" id="6_night"]
-[ext_resource type="Texture2D" uid="uid://df5j57iwlgk66" path="res://assets/art/city_map.png" id="7_city"]
+[ext_resource type="Texture2D" uid="uid://df5j57iwlgk66" path="res://Assets/Art/city_map.png" id="7_city"]
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://maps/city_collision.gd" id="8_blocks"]
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
