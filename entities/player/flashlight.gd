@@ -16,7 +16,7 @@ var was_enabled := false
 # The body sits inside the back of the beam, the same way the reference lantern
 # wraps the character, and the bright pool is the stretch of ground in front.
 const CH := 36.0
-const BACK := -0.5
+const BACK := -1.0
 const FRONT := 2.8
 
 # Oil-lamp flicker: mostly steady, then short flutter bursts that deepen

@@ -56,14 +56,13 @@ func attack() -> void:
 	hit_player_this_swing = false
 	sprite.play(&"enemy_attack")
 	enemy.get_node("Monster_ShortAttack").post_event()
+
 func try_damage_player() -> void:
 	if hit_player_this_swing or hitbox == null or not is_instance_valid(player):
 		return
-
-	# The fourth through sixth animation frames have indices 3 through 5.
-	if sprite.frame < 4 or sprite.frame > 6:
+	if sprite.frame < 3 or sprite.frame > 4:
 		return
 
 	if hitbox.overlaps_body(player):
 		hit_player_this_swing = true
-		player.take_damage(attack_damage)
+		player.take_damage(attack_damage, enemy)

@@ -3,9 +3,15 @@
 [ext_resource type="Script" uid="uid://br1i8xxy426vc" path="res://entities/player/player.gd" id="1_sglur"]
 [ext_resource type="PackedScene" uid="uid://bp6gg2237o35r" path="res://entities/player/Dart.tscn" id="2_sglur"]
 [ext_resource type="WwiseEvent" uid="uid://d4fmxg1huai32" path="res://Wwise/resources/Event/{92747C86-C481-4B22-A986-B340C1F36FBA}.tres" id="3_bls4j"]
+[ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="3_qiwj3"]
 [ext_resource type="Texture2D" uid="uid://dakbd7by16bjr" path="res://assets/art/player/spritesheet.png" id="3_sglur"]
 [ext_resource type="WwiseEvent" uid="uid://tkqhmia7akgh" path="res://Wwise/resources/Event/{BD8E9E9A-7082-4BD4-BDA1-D52C940B1941}.tres" id="4_8fjmc"]
 [ext_resource type="WwiseEvent" uid="uid://bakidqpkpn8ah" path="res://Wwise/resources/Event/{2F14897B-45E4-4DC2-A861-68659BF21D7D}.tres" id="4_fkugw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihd5t"]
+shader = ExtResource("3_qiwj3")
+shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
+shader_parameter/hit_flash_on = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fjmc"]
 atlas = ExtResource("3_sglur")
@@ -680,6 +686,58 @@ size = Vector2(13.5, 23.529411)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oivb8"]
 size = Vector2(9, 23.455883)
 
+[sub_resource type="Animation" id="Animation_240a1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fa8nk"]
+resource_name = "hit"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Monster_Damage")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"post_event"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qiwj3"]
+_data = {
+&"RESET": SubResource("Animation_240a1"),
+&"hit": SubResource("Animation_fa8nk")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1437222079 groups=["Player"]]
 y_sort_enabled = true
 scale = Vector2(1.7, 1.7)
@@ -692,6 +750,7 @@ Dart = ExtResource("2_sglur")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1911459571]
 texture_filter = 2
+material = SubResource("ShaderMaterial_ihd5t")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
 animation = &"attack_right"
@@ -737,6 +796,10 @@ event = ExtResource("3_bls4j")
 
 [node name="HeavyAttack" type="AkEvent2D" parent="." unique_id=612970416]
 event = ExtResource("4_fkugw")
+
+[node name="HitFlashAnime" type="AnimationPlayer" parent="." unique_id=2010751256]
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_qiwj3")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackHitbox" to="." method="_on_hitbox_body_entered"]

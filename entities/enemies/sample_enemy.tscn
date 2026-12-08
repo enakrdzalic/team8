@@ -26,6 +26,10 @@ shader = ExtResource("2_fa8nk")
 shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
 shader_parameter/hit_flash_on = false
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a5bf"]
+atlas = ExtResource("5_78b5f")
+region = Rect2(0, 0, 512, 512)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_byaoo"]
 atlas = ExtResource("3_ihd5t")
 region = Rect2(0, 0, 512, 512)
@@ -33,10 +37,6 @@ region = Rect2(0, 0, 512, 512)
 [sub_resource type="AtlasTexture" id="AtlasTexture_5sgna"]
 atlas = ExtResource("4_4bnwl")
 region = Rect2(0, 0, 441, 321)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0a5bf"]
-atlas = ExtResource("5_78b5f")
-region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l3mc1"]
 atlas = ExtResource("6_vptbb")
@@ -54,7 +54,25 @@ region = Rect2(0, 0, 512, 512)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_0a5bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a5bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a5bf")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_byaoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byaoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a5bf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a5bf")
 }],
 "loop": 0,
 "name": &"enemy_attack",
@@ -104,8 +122,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_074og"]
 radius = 8.003086
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjgsu"]
-size = Vector2(12, 16.11111)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ersd2"]
+radius = 13.14
 
 [sub_resource type="Animation" id="Animation_240a1"]
 length = 0.001
@@ -172,7 +190,9 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_npqr3")
 scale = Vector2(0.06, 0.06)
 sprite_frames = SubResource("SpriteFrames_xji4p")
-animation = &"enemy_walk"
+animation = &"enemy_attack"
+frame = 5
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813359488]
 position = Vector2(-1.1920929e-07, -1.6666667)
@@ -182,15 +202,14 @@ shape = SubResource("CircleShape2D_074og")
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight" unique_id=1909352680]
-polygon = PackedVector2Array(0, 0, 70, -10, 85, 0, 70, 10)
+polygon = PackedVector2Array(-3.1578948, -10, 70, -10, 85, 0, 70, 10, -0.5263158, 7.8947372, -6.8421054, 6.3157897, -11.578948, -0.5263158, -7.8947372, -7.3684216)
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1152683796]
-position = Vector2(18.333334, -2.7777777)
+position = Vector2(0, -1.675)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=2032710460]
-position = Vector2(-4, 1.9444443)
-shape = SubResource("RectangleShape2D_pjgsu")
+shape = SubResource("CircleShape2D_ersd2")
 
 [node name="StateMachine" type="Node" parent="." unique_id=2103343212 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_jfsri")
