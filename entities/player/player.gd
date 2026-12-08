@@ -202,7 +202,8 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 func take_damage(damage: int, attacker: Node2D) -> void:
 	# health = maxi(0, health - damage)
-	print("hitted")
+	print("player get damage: " + str(damage) + " from " + str(attacker.name))
+	$HitFlashAnime.play("hit")
 
 
 func _on_drag_hitbox_body_entered(body: Node2D) -> void:
