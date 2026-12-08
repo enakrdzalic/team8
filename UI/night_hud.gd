@@ -39,6 +39,8 @@ var _hint_rest_offset_right := 0.0
 var _toast_id := 0
 var _toast_busy := false
 
+var heart_list : Array[TextureRect] = []
+
 
 func _ready() -> void:
 	UIStyle.style_button(end_button)
@@ -54,12 +56,14 @@ func _ready() -> void:
 	GameManager.meat_gathered.connect(_on_meat_gathered)
 	_player = get_tree().get_first_node_in_group(&"Player") as Node2D
 	_player.dart_count_changed.connect(_on_dart_count_changed)
+	_player.health_changed.connect(_on_health_changed)
 	_refresh_dart(_player.max_dart_count)
 	_hint_rest_offset_left = hint_popup.offset_left
 	_hint_rest_offset_right = hint_popup.offset_right
 	_refresh_fluid()
 	_refresh_meat(GameManager.collected_meat_count())
 	_refresh_end_button()
+	_display_hearts()
 
 
 func _process(_delta: float) -> void:
@@ -276,3 +280,23 @@ func _on_end_night_pressed() -> void:
 func _show_results() -> void:
 	GameManager.finish_night()
 	SceneManager.change_scene(RESULTS_SCENE)
+
+
+func _display_hearts() -> void:
+	var heart_container: HBoxContainer = $HeartContainer
+	var heart_base_rect: TextureRect = $HeartContainer/HeartRect
+	for heart_number in range(_player.health):
+		var heart := heart_base_rect.duplicate() as TextureRect
+		heart.name = "Heart%d" % heart_number
+		heart.show()
+		heart_container.add_child(heart)
+		heart_list.append(heart)
+
+func _on_health_changed(health: int) -> void:
+	var last_heart_sprite = heart_list[health].get_child(0) as AnimatedSprite2D
+	last_heart_sprite.play("hit")
+
+	if health == 1:
+		heart_list[0].get_child(0).play("danger")
+	elif health > 1:
+		heart_list[0].get_child(0).play("idle")

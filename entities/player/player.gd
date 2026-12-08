@@ -2,11 +2,12 @@ extends CharacterBody2D
 
 const ZoneCamera = preload("res://maps/zone_camera.gd")
 
-const HINT_SEE := "A monster!\nKill it with Space."
-const HINT_BUTCHER := "Attack again\nto butcher the meat."
+const HINT_SEE := "A monster!\nKill it with Space or tranquilize it."
+const HINT_BUTCHER := "Attack 3 times\nto butcher the meat."
 const BEAM_COVERAGE_NEEDED := 0.5
 
 signal dart_count_changed(count: int)
+signal health_changed(health: int)
 
 @export var SPEED = 300.0
 @export var weapon_damage : int = 1
@@ -15,6 +16,7 @@ signal dart_count_changed(count: int)
 @export var camera_zoom_factor: float = 2
 
 @export_category("Resource")
+@export var HudScene: PackedScene
 @export var Dart: PackedScene
 @export var max_meat_count : int = 3
 @export var max_dart_count : int = 3
@@ -201,10 +203,11 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		body.take_damage(weapon_damage, self)
 
 func take_damage(damage: int, attacker: Node2D) -> void:
-	# health = maxi(0, health - damage)
-	print("player get damage: " + str(damage) + " from " + str(attacker.name))
-	$HitFlashAnime.play("hit")
-
+	if health > 0:
+		health = maxi(0, health - damage)
+		print("player get damage: " + str(damage) + " from " + str(attacker.name))
+		$HitFlashAnime.play("hit")
+		emit_signal("health_changed", health)
 
 func _on_drag_hitbox_body_entered(body: Node2D) -> void:
 	if not is_dragging or is_instance_valid(dragged_body) or body == self:

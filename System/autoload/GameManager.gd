@@ -65,7 +65,7 @@ func deposit_meat() -> void:
 
 
 func collected_meat_count() -> int:
-	return meat_batches.size() + stored_meat.size()
+	return meat_batches.size()
 
 
 func gather_meat(batch: MeatData, world_position: Vector2) -> void:

@@ -113,6 +113,7 @@ enemy_container = NodePath("..")
 
 [node name="ZoneA" type="Node" parent="EnemySpawner" unique_id=1485321017]
 script = ExtResource("15_2cqfq")
+min_enemies = 2
 max_quality = 4
 enemy_scene = ExtResource("2_0xm2m")
 
@@ -148,7 +149,7 @@ position = Vector2(6, 247)
 
 [node name="ZoneB" type="Node" parent="EnemySpawner" unique_id=683487028]
 script = ExtResource("15_2cqfq")
-min_enemies = 2
+min_enemies = 3
 max_enemies = 4
 max_quality = 5
 enemy_scene = ExtResource("2_0xm2m")

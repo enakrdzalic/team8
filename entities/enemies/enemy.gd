@@ -142,7 +142,10 @@ func advance_patrol_target() -> void:
 	) % patrol_points.size()
 
 func needs_butcher() -> bool:
+	var player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 	if not is_dead:
+		return false
+	if GameManager.meat_batches.size() >= player.max_meat_count:
 		return false
 	var state = state_machine.current_state
 	return state is EnemyDie and damage_after_death < state.butchering_hit_count
