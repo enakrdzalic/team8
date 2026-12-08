@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{3D4080CF-1641-1830-93A6-29BBA34249F2}",
+    "Hash": "{72EBF6D2-23EC-D134-AED1-C7F595382FAC}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -78,14 +78,6 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_07.wav",
       "CachePath": "6A/{6A9CC0C2-4B0D-E61E-3BE0-1BA77197DF3C}.wem"
-     },
-     {
-      "Id": "149486299",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Don't_Butcher_It_OST .wav",
-      "CachePath": "1A/{1A24336A-7844-2FC2-F34C-1E186F204CBF}.wem"
      },
      {
       "Id": "150963477",
@@ -248,14 +240,6 @@
       "CachePath": "C4/{C4B7BF31-348B-17DD-0A26-2888E5B179BD}.wem"
      },
      {
-      "Id": "354167331",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Combat_Music.wav",
-      "CachePath": "22/{22C68FED-E817-26A5-0D92-6D6D77387875}.wem"
-     },
-     {
       "Id": "354602367",
       "Language": "SFX",
       "Streaming": "false",
@@ -374,6 +358,14 @@
       "Location": "Memory",
       "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_03.wav",
       "CachePath": "21/{21ACA9E9-02D9-EF2F-BCA7-57A36553A99D}.wem"
+     },
+     {
+      "Id": "485661337",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_Main Theme_Master 3.wav",
+      "CachePath": "77/{77B66771-BA34-FB41-95F2-6F042EFC576A}.wem"
      },
      {
       "Id": "491922370",
@@ -496,6 +488,14 @@
       "CachePath": "C5/{C5D9F3E9-0DB7-B3D8-3A98-B0BA98F7C796}.wem"
      },
      {
+      "Id": "761135321",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_OST_Master.wav",
+      "CachePath": "C8/{C8E880D7-DEEC-BF88-DE69-9E21173FCA00}.wem"
+     },
+     {
       "Id": "768524929",
       "Language": "SFX",
       "Streaming": "false",
@@ -576,6 +576,14 @@
       "CachePath": "AD/{AD16CAE7-BBB8-A0A9-8133-34FD1BC933E1}.wem"
      },
      {
+      "Id": "880575022",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_ Combat Music_Master2.wav",
+      "CachePath": "7A/{7A3588A7-F96D-E08B-D192-65AE132B7189}.wem"
+     },
+     {
       "Id": "890214870",
       "Language": "SFX",
       "Streaming": "false",
@@ -598,6 +606,14 @@
       "Location": "Memory",
       "ShortName": "Coin_SFX_02.wav",
       "CachePath": "6F/{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem"
+     },
+     {
+      "Id": "935340956",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Drag_01.wav",
+      "CachePath": "D0/{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem"
      },
      {
       "Id": "936935450",
@@ -657,6 +673,14 @@
        "GUID": "{8DD2F114-94B6-49BF-BBD7-D923AFC68CCF}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
+      },
+      {
+       "Id": "667567084",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Music\\Main theme\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{D2557BD0-B00F-4FE6-9F2D-0C7BEF6DFF11}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
       }
      ]
     },
@@ -688,7 +712,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "149486299"
+        "Id": "761135321"
        }
       ]
      },
@@ -860,6 +884,7 @@
       "Name": "Play_MA_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MA_Main",
       "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.7473307",
       "DurationMax": "1.5835172",
@@ -885,10 +910,32 @@
       ]
      },
      {
+      "Id": "1648885008",
+      "Name": "Play_MainTheme_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Main music\\Play_MainTheme_Main",
+      "GUID": "{CF2F815E-0D3B-44B6-A02E-E656EF7A0119}",
+      "DurationType": "OneShot",
+      "DurationMin": "126.85714",
+      "DurationMax": "126.85714",
+      "MediaRefs": [
+       {
+        "Id": "485661337"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "667567084"
+        }
+       ]
+      }
+     },
+     {
       "Id": "1327240191",
       "Name": "Play_MD_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MD_Main",
       "GUID": "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "1.4475",
       "DurationMax": "1.568125",
@@ -912,6 +959,7 @@
       "Name": "Play_MDamage_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main",
       "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.12820834",
       "DurationMax": "0.384625",
@@ -947,10 +995,14 @@
       "Name": "Play_MDrag_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main",
       "GUID": "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}",
+      "MaxAttenuation": "800",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "243504755"
+       },
+       {
+        "Id": "935340956"
        }
       ]
      },
@@ -973,6 +1025,7 @@
       "Name": "Play_MS_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MS_Main",
       "GUID": "{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "16.922813",
       "DurationMax": "17.17923",
@@ -993,7 +1046,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "354167331"
+        "Id": "880575022"
        }
       ]
      },
@@ -1138,6 +1191,6 @@
     ]
    }
   ],
-  "FileHash": "{ACD43235-3E32-99AF-9878-746BD56873C0}"
+  "FileHash": "{B1BAAC8C-34C8-A030-B752-CB30A3B19B8A}"
  }
 }

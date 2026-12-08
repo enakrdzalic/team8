@@ -22,6 +22,7 @@ namespace AK
         static const AkUniqueID PLAY_FOOTSTEP_MAIN = 1262687212U;
         static const AkUniqueID PLAY_HEAVYATTACK_MAIN = 396585373U;
         static const AkUniqueID PLAY_MA_MAIN = 3609265728U;
+        static const AkUniqueID PLAY_MAINTHEME_MAIN = 1648885008U;
         static const AkUniqueID PLAY_MD_MAIN = 1327240191U;
         static const AkUniqueID PLAY_MDAMAGE_MAIN = 1978162964U;
         static const AkUniqueID PLAY_MDRAG_MAIN = 2526232351U;
@@ -83,6 +84,7 @@ namespace AK
         static const AkUniqueID INSECT = 3534600765U;
         static const AkUniqueID INTRO_AMBINECE = 2093333966U;
         static const AkUniqueID MAIN_AUDIO_BUS = 2246998526U;
+        static const AkUniqueID MAIN_MUSIC = 63796330U;
         static const AkUniqueID MONSTER = 2376328173U;
         static const AkUniqueID MOUSE_CLICK = 3695522715U;
         static const AkUniqueID MUSIC = 3991942870U;

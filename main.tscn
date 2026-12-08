@@ -63,6 +63,7 @@ stop_fade_time = 2000
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
 z_index = -2
 texture_filter = 1
+position = Vector2(-8, 3)
 texture = ExtResource("7_city")
 centered = false
 metadata/_edit_group_ = true

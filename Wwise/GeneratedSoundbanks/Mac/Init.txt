@@ -1,4 +1,5 @@
 Audio Bus	ID	Name			Wwise Object Path	Notes
+	63796330	Main_music			\Default Work Unit\Main Audio Bus\Music\Main_music	
 	180661997	Attack			\Default Work Unit\Main Audio Bus\Character\Attack	
 	393239870	SFX			\Default Work Unit\Main Audio Bus\SFX	
 	436743010	Character			\Default Work Unit\Main Audio Bus\Character	
@@ -22,10 +23,26 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	3991942870	Music			\Default Work Unit\Main Audio Bus\Music	
 
 Effect plug-ins	ID	Name	Type				Notes
+	57091489	Parametric EQ (Custom)	Wwise Parametric EQ			
+	91128888	Parametric EQ (Custom)	Wwise Parametric EQ			
+	109587162	Parametric EQ (Custom)	Wwise Parametric EQ			
+	166256790	Parametric EQ (Custom)	Wwise Parametric EQ			
+	200908385	Parametric EQ (Custom)	Wwise Parametric EQ			
+	283941630	Parametric EQ (Custom)	Wwise Parametric EQ			
+	478701701	Parametric EQ (Custom)	Wwise Parametric EQ			
+	513936578	Parametric EQ (Custom)	Wwise Parametric EQ			
 	584108288	Parametric EQ (Custom)	Wwise Parametric EQ			
 	596671754	Hall_Large_Dark (Custom)	Wwise RoomVerb			
+	632180767	Parametric EQ (Custom)	Wwise Parametric EQ			
+	667264596	Parametric EQ (Custom)	Wwise Parametric EQ			
+	785577621	Parametric EQ (Custom)	Wwise Parametric EQ			
+	799335361	Parametric EQ (Custom)	Wwise Parametric EQ			
 	801331279	Parametric EQ (Custom)	Wwise Parametric EQ			
+	833505636	Parametric EQ (Custom)	Wwise Parametric EQ			
 	914994510	Parametric EQ (Custom)	Wwise Parametric EQ			
+	944687577	Parametric EQ (Custom)	Wwise Parametric EQ			
+	960892908	Parametric EQ (Custom)	Wwise Parametric EQ			
+	972670282	Parametric EQ (Custom)	Wwise Parametric EQ			
 	2141574376	Parametric_EQ	Wwise Parametric EQ			
 
 Audio Devices	ID	Name	Type				Notes

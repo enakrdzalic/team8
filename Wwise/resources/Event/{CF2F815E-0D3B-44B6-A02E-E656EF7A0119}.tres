@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://bsr7361kvoslf"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_MainTheme_Main"
+id = 1648885008
+guid = "{CF2F815E-0D3B-44B6-A02E-E656EF7A0119}"
+dummy = true

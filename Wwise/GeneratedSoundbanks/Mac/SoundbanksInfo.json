@@ -18,7 +18,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{3D4080CF-1641-1830-93A6-29BBA34249F2}",
+    "Hash": "{72EBF6D2-23EC-D134-AED1-C7F595382FAC}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -86,14 +86,6 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_07.wav",
       "CachePath": "6A/{6A9CC0C2-4B0D-E61E-3BE0-1BA77197DF3C}.wem"
-     },
-     {
-      "Id": "149486299",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Don't_Butcher_It_OST .wav",
-      "CachePath": "1A/{1A24336A-7844-2FC2-F34C-1E186F204CBF}.wem"
      },
      {
       "Id": "150963477",
@@ -256,14 +248,6 @@
       "CachePath": "C4/{C4B7BF31-348B-17DD-0A26-2888E5B179BD}.wem"
      },
      {
-      "Id": "354167331",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Combat_Music.wav",
-      "CachePath": "22/{22C68FED-E817-26A5-0D92-6D6D77387875}.wem"
-     },
-     {
       "Id": "354602367",
       "Language": "SFX",
       "Streaming": "false",
@@ -382,6 +366,14 @@
       "Location": "Memory",
       "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_03.wav",
       "CachePath": "21/{21ACA9E9-02D9-EF2F-BCA7-57A36553A99D}.wem"
+     },
+     {
+      "Id": "485661337",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_Main Theme_Master 3.wav",
+      "CachePath": "77/{77B66771-BA34-FB41-95F2-6F042EFC576A}.wem"
      },
      {
       "Id": "491922370",
@@ -504,6 +496,14 @@
       "CachePath": "C5/{C5D9F3E9-0DB7-B3D8-3A98-B0BA98F7C796}.wem"
      },
      {
+      "Id": "761135321",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_OST_Master.wav",
+      "CachePath": "C8/{C8E880D7-DEEC-BF88-DE69-9E21173FCA00}.wem"
+     },
+     {
       "Id": "768524929",
       "Language": "SFX",
       "Streaming": "false",
@@ -584,6 +584,14 @@
       "CachePath": "AD/{AD16CAE7-BBB8-A0A9-8133-34FD1BC933E1}.wem"
      },
      {
+      "Id": "880575022",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_ Combat Music_Master2.wav",
+      "CachePath": "7A/{7A3588A7-F96D-E08B-D192-65AE132B7189}.wem"
+     },
+     {
       "Id": "890214870",
       "Language": "SFX",
       "Streaming": "false",
@@ -606,6 +614,14 @@
       "Location": "Memory",
       "ShortName": "Coin_SFX_02.wav",
       "CachePath": "6F/{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem"
+     },
+     {
+      "Id": "935340956",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Drag_01.wav",
+      "CachePath": "D0/{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem"
      },
      {
       "Id": "936935450",
@@ -665,6 +681,14 @@
        "GUID": "{8DD2F114-94B6-49BF-BBD7-D923AFC68CCF}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
+      },
+      {
+       "Id": "667567084",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Music\\Main theme\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{D2557BD0-B00F-4FE6-9F2D-0C7BEF6DFF11}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
       }
      ]
     },
@@ -696,7 +720,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "149486299"
+        "Id": "761135321"
        }
       ]
      },
@@ -868,6 +892,7 @@
       "Name": "Play_MA_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MA_Main",
       "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.7473307",
       "DurationMax": "1.5835172",
@@ -893,10 +918,32 @@
       ]
      },
      {
+      "Id": "1648885008",
+      "Name": "Play_MainTheme_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Main music\\Play_MainTheme_Main",
+      "GUID": "{CF2F815E-0D3B-44B6-A02E-E656EF7A0119}",
+      "DurationType": "OneShot",
+      "DurationMin": "126.85714",
+      "DurationMax": "126.85714",
+      "MediaRefs": [
+       {
+        "Id": "485661337"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "667567084"
+        }
+       ]
+      }
+     },
+     {
       "Id": "1327240191",
       "Name": "Play_MD_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MD_Main",
       "GUID": "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "1.4475",
       "DurationMax": "1.568125",
@@ -920,6 +967,7 @@
       "Name": "Play_MDamage_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main",
       "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.12820834",
       "DurationMax": "0.384625",
@@ -955,10 +1003,14 @@
       "Name": "Play_MDrag_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main",
       "GUID": "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}",
+      "MaxAttenuation": "800",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "243504755"
+       },
+       {
+        "Id": "935340956"
        }
       ]
      },
@@ -981,6 +1033,7 @@
       "Name": "Play_MS_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MS_Main",
       "GUID": "{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "16.922813",
       "DurationMax": "17.17923",
@@ -1001,7 +1054,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "354167331"
+        "Id": "880575022"
        }
       ]
      },
@@ -1150,12 +1203,76 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{00C20E35-8AA3-8C65-3BAD-7AC4498D0A2C}",
+    "Hash": "{B8722A45-2A2D-3EF9-F80A-9AAB10FFB1D0}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
     "Plugins": {
      "Custom": [
+      {
+       "Id": "57091489",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Torch\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{3C128E39-DFA8-4BA8-844A-22AD93F34AD1}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "91128888",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Tranqillizer\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{494E23AF-40F8-4509-8B6F-0A517069DC49}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "109587162",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Attack\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{4B661B7E-B7BC-4190-82E0-0BDE15BDCF54}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "166256790",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Insect\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{494CF0D4-20D0-4AEE-AB2F-26BC58363B21}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "200908385",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Player\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{B82DA1D2-2ACD-4570-8115-B7BE9227D57D}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "283941630",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Main_music\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{59FBA43B-4C8D-420A-802A-88729AF43BA9}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "478701701",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{6671E197-D308-42D7-8E91-F5D5A2131CF1}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "513936578",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Open_Bag\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{F83CC111-BDD6-4C12-AC2C-D7695DBC8DA2}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
       {
        "Id": "584108288",
        "Name": "Parametric EQ (Custom)",
@@ -1173,6 +1290,38 @@
        "LibId": "7733251"
       },
       {
+       "Id": "632180767",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{0CA45E3C-B482-4852-B2B9-F95F8DB67BB8}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "667264596",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C62DE2D1-1952-4CD3-9068-F20207354268}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "785577621",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Mouse_Click\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C52BD38E-51AB-46B6-9962-DA9617D57EE6}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "799335361",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Monster\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{AD7FA629-1954-4C43-BABE-F60139C717D3}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "801331279",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Coin\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -1181,10 +1330,42 @@
        "LibId": "6881283"
       },
       {
+       "Id": "833505636",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Intro_Ambinece\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{5F39E354-AFB9-4BA4-918C-D1D97CB277B2}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "914994510",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Footsteps\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{5623D4F0-6E63-4253-A883-1360726F0862}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "944687577",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Typing\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{783D4425-CAE0-41E2-A401-A22472EBB61A}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "960892908",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{F344ADE0-530B-468C-B9CB-CD9C2B613563}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "972670282",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{4D14CAE8-E5D3-4CAE-9000-BD63C7B88E7C}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       }
@@ -1220,25 +1401,60 @@
     },
     "Busses": [
      {
+      "Id": "63796330",
+      "Name": "Main_music",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Main_music",
+      "GUID": "{857BF09D-CD43-42E5-8542-BF3EBA59CC68}",
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "283941630"
+        }
+       ]
+      }
+     },
+     {
       "Id": "180661997",
       "Name": "Attack",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Attack",
       "GUID": "{D0931659-7548-4FB4-9514-09003C891C1D}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "109587162"
+        }
+       ]
+      }
      },
      {
       "Id": "393239870",
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
       "GUID": "{E23ACF8A-C5A4-4085-9D98-63162E87A5DC}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "960892908"
+        }
+       ]
+      }
      },
      {
       "Id": "436743010",
       "Name": "Character",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character",
       "GUID": "{8250EBB7-3115-4BA7-9207-F9FE0004FEAF}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "667264596"
+        }
+       ]
+      }
      },
      {
       "Id": "679047689",
@@ -1247,9 +1463,9 @@
       "GUID": "{633B0ECB-B055-4DFB-BBB3-AE51A0F1A10D}",
       "Color": "10",
       "PluginRefs": {
-       "ShareSets": [
+       "Custom": [
         {
-         "Id": "2141574376"
+         "Id": "632180767"
         }
        ]
       }
@@ -1259,14 +1475,28 @@
       "Name": "Player",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Player",
       "GUID": "{C1B05901-0E16-41C1-854A-FECA2D37F3D8}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "200908385"
+        }
+       ]
+      }
      },
      {
       "Id": "1599183472",
       "Name": "Typing",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Typing",
       "GUID": "{9844AF66-C830-450F-86AF-60EB3A6BF624}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "944687577"
+        }
+       ]
+      }
      },
      {
       "Id": "1870080928",
@@ -1287,7 +1517,14 @@
       "Name": "Torch",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Torch",
       "GUID": "{548F1B31-17C9-4BB7-9C63-B0CA2935661B}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "57091489"
+        }
+       ]
+      }
      },
      {
       "Id": "1932095129",
@@ -1308,7 +1545,14 @@
       "Name": "Intro_Ambinece",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Intro_Ambinece",
       "GUID": "{CF5726ED-48D3-4F32-8043-F976149FFF1E}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "833505636"
+        }
+       ]
+      }
      },
      {
       "Id": "2246998526",
@@ -1321,7 +1565,14 @@
       "Name": "Monster",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Monster",
       "GUID": "{91C1D0DC-9041-445E-AAFE-967520617997}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "799335361"
+        }
+       ]
+      }
      },
      {
       "Id": "2385628198",
@@ -1342,14 +1593,28 @@
       "Name": "Tranqillizer",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Tranqillizer",
       "GUID": "{42B50709-CF02-4BAB-8CE4-4BC582B56DAB}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "91128888"
+        }
+       ]
+      }
      },
      {
       "Id": "3497315283",
       "Name": "Ambinece",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece",
       "GUID": "{9C169507-82EC-40D0-84C7-F729B919575C}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "478701701"
+        }
+       ]
+      }
      },
      {
       "Id": "3534600765",
@@ -1358,9 +1623,9 @@
       "GUID": "{F0774579-AAC0-4DE2-8A6C-C70B7226F1F6}",
       "Color": "10",
       "PluginRefs": {
-       "ShareSets": [
+       "Custom": [
         {
-         "Id": "2141574376"
+         "Id": "166256790"
         }
        ]
       }
@@ -1384,14 +1649,28 @@
       "Name": "Mouse_Click",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Mouse_Click",
       "GUID": "{6C3D492B-154C-48AE-9CB3-45342D93D706}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "785577621"
+        }
+       ]
+      }
      },
      {
       "Id": "3773007966",
       "Name": "Open_Bag",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Open_Bag",
       "GUID": "{1C76511E-ED0B-48D5-A47E-DE6EDCB834F5}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "513936578"
+        }
+       ]
+      }
      },
      {
       "Id": "3883537504",
@@ -1412,7 +1691,14 @@
       "Name": "Music",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music",
       "GUID": "{C6D62AA5-F279-4DEC-A95B-A73152DB1AC1}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "972670282"
+        }
+       ]
+      }
      }
     ],
     "GameParameters": [
@@ -1978,6 +2264,6 @@
     ]
    }
   ],
-  "FileHash": "{C0F3FCD7-9793-03F8-B726-4A2496B21362}"
+  "FileHash": "{940000FE-F98F-7F8E-3646-11DC7BBD9CCD}"
  }
 }
