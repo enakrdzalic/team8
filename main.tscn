@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="12_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://entities/Base/drop_zone.tscn" id="13_meat"]
+[ext_resource type="WwiseEvent" uid="uid://bhsdmydnho26e" path="res://Wwise/resources/Event/{25963E16-278A-4AA9-9E9E-C327141A7CA1}.tres" id="14_yaehf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
 resource_local_to_scene = true
@@ -103,6 +104,9 @@ position = Vector2(1417.715, 2410)
 [node name="PointB" parent="SampleEnemy/PatrolPoints" parent_id_path=PackedInt32Array(1827295212, 1599839405) index="1" unique_id=1244206325]
 position = Vector2(1116, 2410)
 
+[node name="Monster_Attack" type="AkEvent2D" parent="SampleEnemy" unique_id=1730177743]
+event = ExtResource("14_yaehf")
+
 [node name="NightMode" type="Node2D" parent="." unique_id=954955262]
 script = ExtResource("6_night")
 
@@ -130,6 +134,9 @@ position = Vector2(1953, 2200)
 [node name="PointB" parent="SampleEnemy2/PatrolPoints" index="1" unique_id=1244206325]
 position = Vector2(712, -2)
 
+[node name="Monster_Attack" type="AkEvent2D" parent="SampleEnemy2" unique_id=1880769520]
+event = ExtResource("14_yaehf")
+
 [node name="SampleEnemy3" parent="." unique_id=11738878 instance=ExtResource("2_0xm2m")]
 position = Vector2(2600, 2430.395)
 
@@ -141,6 +148,9 @@ position = Vector2(2600, 2430.395)
 
 [node name="PointB" parent="SampleEnemy3/PatrolPoints" index="1" unique_id=1244206325]
 position = Vector2(-650, 0)
+
+[node name="Monster_Attack" type="AkEvent2D" parent="SampleEnemy3" unique_id=981915781]
+event = ExtResource("14_yaehf")
 
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]
 

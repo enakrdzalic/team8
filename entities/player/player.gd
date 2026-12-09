@@ -213,7 +213,7 @@ func _drag_body(body: Node2D) -> void:
 	print(body.name + " dragged")
 func _on_frame_changed():
 	if String($AnimatedSprite2D.animation).begins_with("run_"):
-		if $AnimatedSprite2D.frame == 2 or $AnimatedSprite2D.frame == 5:
+		if $AnimatedSprite2D.frame == 2 or $AnimatedSprite2D.frame == 6:
 			$Footstep.post_event()
 			
 func stop_drag_sound() -> void:

@@ -27,6 +27,7 @@ namespace AK
         static const AkUniqueID PLAY_MDAMAGE_MAIN = 1978162964U;
         static const AkUniqueID PLAY_MDRAG_MAIN = 2526232351U;
         static const AkUniqueID PLAY_MOUSE_CLICK_MAIN = 1623423870U;
+        static const AkUniqueID PLAY_MR_MAIN = 2346200585U;
         static const AkUniqueID PLAY_MS_MAIN = 1164316878U;
         static const AkUniqueID PLAY_MUSIC_MAIN = 1614763749U;
         static const AkUniqueID PLAY_TORCH = 2025845440U;

@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://bhsdmydnho26e"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_MA_Main"
+id = 3609265728
+guid = "{25963E16-278A-4AA9-9E9E-C327141A7CA1}"
+dummy = true

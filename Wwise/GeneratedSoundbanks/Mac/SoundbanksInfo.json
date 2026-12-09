@@ -18,7 +18,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{72EBF6D2-23EC-D134-AED1-C7F595382FAC}",
+    "Hash": "{E83844BE-7B83-1BB9-F2F6-B17586F81F47}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -46,14 +46,6 @@
       "Location": "Memory",
       "ShortName": "SFX\\SFX\\Tranqillizer\\tranquilizer_SFX_03.wav",
       "CachePath": "3C/{3CFF64AE-B32E-3B76-1054-B29A70F70D14}.wem"
-     },
-     {
-      "Id": "27727235",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_06.wav",
-      "CachePath": "E4/{E4981ABD-79D1-26FC-E546-ED604067C21F}.wem"
      },
      {
       "Id": "31901788",
@@ -152,6 +144,22 @@
       "CachePath": "9B/{9B83848A-40DB-C38A-FBF4-8773525FCA77}.wem"
      },
      {
+      "Id": "226141681",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_03.wav",
+      "CachePath": "3A/{3AC9BC3B-FD78-2E37-769C-D1A4E0FCDA0E}.wem"
+     },
+     {
+      "Id": "242241050",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_01.wav",
+      "CachePath": "38/{3800BE0C-5ED9-C6A1-AABB-2A905F43F40B}.wem"
+     },
+     {
       "Id": "243504755",
       "Language": "SFX",
       "Streaming": "false",
@@ -192,12 +200,28 @@
       "CachePath": "55/{55D11DA9-1479-09A3-5FCE-67C0D4D32D09}.wem"
      },
      {
+      "Id": "266650504",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_02.wav",
+      "CachePath": "56/{561F337C-29FE-7F06-E9FB-83E32E6D9582}.wem"
+     },
+     {
       "Id": "277333294",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Typing_SFX_05.wav",
       "CachePath": "1B/{1BCB6E5A-550A-40E5-DF1E-B7BF5BEFC09B}.wem"
+     },
+     {
+      "Id": "300733812",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_04.wav",
+      "CachePath": "C9/{C94F5BBC-2B1B-CFD4-4892-5E2D646CFF2B}.wem"
      },
      {
       "Id": "310536284",
@@ -208,12 +232,12 @@
       "CachePath": "40/{400BEE07-4709-1A6C-B9E8-EE2150028DBE}.wem"
      },
      {
-      "Id": "314941114",
+      "Id": "315531878",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_08.wav",
-      "CachePath": "F4/{F40E0522-9004-487F-3D9C-D3A3C3B946AD}.wem"
+      "ShortName": "Monster_Taking Damage_(02)SFX_07.wav",
+      "CachePath": "51/{51FAB2F5-44AE-0D5C-2994-EB6092A25236}.wem"
      },
      {
       "Id": "321148512",
@@ -222,14 +246,6 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_10.wav",
       "CachePath": "2A/{2A73AD28-AEA8-8DB6-D5E3-49975B065364}.wem"
-     },
-     {
-      "Id": "331792790",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_05.wav",
-      "CachePath": "7F/{7FD08131-70FE-C3BF-732F-B2A43DE513CF}.wem"
      },
      {
       "Id": "333146565",
@@ -320,12 +336,12 @@
       "CachePath": "B1/{B1DEB879-5CA5-8A7C-D9A1-BC3770C17266}.wem"
      },
      {
-      "Id": "428612936",
+      "Id": "428222530",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_02.wav",
-      "CachePath": "03/{03888EA8-CF1A-6B4A-DA9C-2B11BC97DDEB}.wem"
+      "ShortName": "Monster_Taking Damage_(02)SFX_06.wav",
+      "CachePath": "D1/{D19AF318-18C0-EAF1-850E-13DE29B02CBD}.wem"
      },
      {
       "Id": "434481883",
@@ -358,14 +374,6 @@
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_5.wav",
       "CachePath": "0F/{0F6BDC8D-CB41-EE33-1BE2-7A1A271E479F}.wem"
-     },
-     {
-      "Id": "471139807",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_03.wav",
-      "CachePath": "21/{21ACA9E9-02D9-EF2F-BCA7-57A36553A99D}.wem"
      },
      {
       "Id": "485661337",
@@ -440,14 +448,6 @@
       "CachePath": "8A/{8A9CA77E-CA76-0FEC-93DA-8D322238DAF4}.wem"
      },
      {
-      "Id": "595690244",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_04.wav",
-      "CachePath": "55/{55846FC0-4FBB-3C2A-65AC-36BA2FE6EA4C}.wem"
-     },
-     {
       "Id": "601360182",
       "Language": "SFX",
       "Streaming": "false",
@@ -488,14 +488,6 @@
       "CachePath": "3D/{3D53E6F4-6177-1A5C-F627-677DBCE8CC36}.wem"
      },
      {
-      "Id": "746145737",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_01.wav",
-      "CachePath": "C5/{C5D9F3E9-0DB7-B3D8-3A98-B0BA98F7C796}.wem"
-     },
-     {
       "Id": "761135321",
       "Language": "SFX",
       "Streaming": "false",
@@ -512,14 +504,6 @@
       "CachePath": "03/{03935AC4-DA1F-0EC1-4CC3-84121E31174D}.wem"
      },
      {
-      "Id": "771801313",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_07.wav",
-      "CachePath": "C7/{C7557DC7-5A24-8FB2-BD1E-13E814133D08}.wem"
-     },
-     {
       "Id": "777475319",
       "Language": "SFX",
       "Streaming": "false",
@@ -528,12 +512,28 @@
       "CachePath": "C0/{C02E209C-5710-2538-A45D-68DD856C8117}.wem"
      },
      {
+      "Id": "791021478",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_05.wav",
+      "CachePath": "FD/{FDC4C433-C05F-D94A-45BE-AEA164001301}.wem"
+     },
+     {
       "Id": "800486418",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Coin_SFX_03.wav",
       "CachePath": "EE/{EE5E49C8-59E9-1143-9671-03C84E06FE2B}.wem"
+     },
+     {
+      "Id": "811549970",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_03.wav",
+      "CachePath": "C3/{C3EDAFF3-06F6-049F-39E5-9961A3AAC6BE}.wem"
      },
      {
       "Id": "818453510",
@@ -566,6 +566,14 @@
       "Location": "Memory",
       "ShortName": "Owl_SFX_02.wav",
       "CachePath": "8F/{8FC8EFFA-2C6D-649F-AFB8-149C2A4CC0E9}.wem"
+     },
+     {
+      "Id": "841035781",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_02.wav",
+      "CachePath": "02/{0227D90E-CAA7-DD87-733B-DF89AA8F407C}.wem"
      },
      {
       "Id": "860491940",
@@ -662,6 +670,14 @@
       "Location": "Memory",
       "ShortName": "Coin machine_SFX_01.wav",
       "CachePath": "F8/{F8FEBCE7-BE05-055C-6052-D817F0E50D54}.wem"
+     },
+     {
+      "Id": "1014673084",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_01.wav",
+      "CachePath": "89/{8902B468-1721-0FE9-B04B-1673C48AF7F0}.wem"
      },
      {
       "Id": "1042949853",
@@ -891,29 +907,20 @@
       "Id": "3609265728",
       "Name": "Play_MA_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MA_Main",
-      "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "GUID": "{25963E16-278A-4AA9-9E9E-C327141A7CA1}",
       "MaxAttenuation": "800",
       "DurationType": "OneShot",
-      "DurationMin": "0.7473307",
-      "DurationMax": "1.5835172",
+      "DurationMin": "0.3125",
+      "DurationMax": "0.390625",
       "MediaRefs": [
        {
-        "Id": "259190848"
+        "Id": "242241050"
        },
        {
-        "Id": "378802375"
+        "Id": "266650504"
        },
        {
-        "Id": "672200095"
-       },
-       {
-        "Id": "832371534"
-       },
-       {
-        "Id": "891077320"
-       },
-       {
-        "Id": "936935450"
+        "Id": "811549970"
        }
       ]
      },
@@ -969,32 +976,29 @@
       "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
       "MaxAttenuation": "800",
       "DurationType": "OneShot",
-      "DurationMin": "0.12820834",
-      "DurationMax": "0.384625",
+      "DurationMin": "0.1875",
+      "DurationMax": "0.29297918",
       "MediaRefs": [
        {
-        "Id": "27727235"
+        "Id": "226141681"
        },
        {
-        "Id": "314941114"
+        "Id": "300733812"
        },
        {
-        "Id": "331792790"
+        "Id": "315531878"
        },
        {
-        "Id": "428612936"
+        "Id": "428222530"
        },
        {
-        "Id": "471139807"
+        "Id": "791021478"
        },
        {
-        "Id": "595690244"
+        "Id": "841035781"
        },
        {
-        "Id": "746145737"
-       },
-       {
-        "Id": "771801313"
+        "Id": "1014673084"
        }
       ]
      },
@@ -1025,6 +1029,36 @@
       "MediaRefs": [
        {
         "Id": "567586919"
+       }
+      ]
+     },
+     {
+      "Id": "2346200585",
+      "Name": "Play_MR_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MR_Main",
+      "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "MaxAttenuation": "800",
+      "DurationType": "OneShot",
+      "DurationMin": "0.7473307",
+      "DurationMax": "1.5835172",
+      "MediaRefs": [
+       {
+        "Id": "259190848"
+       },
+       {
+        "Id": "378802375"
+       },
+       {
+        "Id": "672200095"
+       },
+       {
+        "Id": "832371534"
+       },
+       {
+        "Id": "891077320"
+       },
+       {
+        "Id": "936935450"
        }
       ]
      },
@@ -2264,6 +2298,6 @@
     ]
    }
   ],
-  "FileHash": "{940000FE-F98F-7F8E-3646-11DC7BBD9CCD}"
+  "FileHash": "{C0F964F9-271F-A808-4018-C9ABB64C4359}"
  }
 }
