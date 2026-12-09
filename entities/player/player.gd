@@ -206,6 +206,7 @@ func take_damage(damage: int, attacker: Node2D) -> void:
 	if health > 0:
 		health = maxi(0, health - damage)
 		print("player get damage: " + str(damage) + " from " + str(attacker.name))
+		$TakingDamage.post_event()
 		$HitFlashAnime.play("hit")
 		emit_signal("health_changed", health)
 
@@ -241,7 +242,7 @@ func _drag_body(body: Node2D) -> void:
 	print(body.name + " dragged")
 func _on_frame_changed():
 	if String($AnimatedSprite2D.animation).begins_with("run_"):
-		if $AnimatedSprite2D.frame == 2 or $AnimatedSprite2D.frame == 5:
+		if $AnimatedSprite2D.frame == 2 or $AnimatedSprite2D.frame == 6:
 			$Footstep.post_event()
 			
 func stop_drag_sound() -> void:

@@ -102,6 +102,7 @@ func _on_meat_gathered(world_position: Vector2, count: int) -> void:
 
 
 func _fly_meat_to_panel(world_position: Vector2) -> void:
+	print("FLY MEAT")
 	var start := get_viewport().get_canvas_transform() * world_position
 	var hover := start + Vector2(0, -42)
 	var target := meat_icon.get_global_rect().get_center()
@@ -136,6 +137,7 @@ func _fly_meat_to_panel(world_position: Vector2) -> void:
 
 
 func _pulse_meat_icon() -> void:
+	$MeatPickup.post_event()
 	var tween := create_tween()
 	tween.tween_property(meat_icon, "scale", Vector2(1.2, 1.2), 0.08)
 	tween.tween_property(meat_icon, "scale", Vector2.ONE, 0.12)
@@ -232,7 +234,7 @@ func _show_hint_toast(text: String) -> void:
 	# Start parked off the right edge, then slide into the resting top-right slot.
 	hint_popup.offset_left = _hint_rest_offset_left + HINT_SLIDE_PX + 80.0
 	hint_popup.offset_right = _hint_rest_offset_right + HINT_SLIDE_PX + 80.0
-
+	$PopupSound.post_event()
 	_hint_tween = create_tween()
 	_hint_tween.set_parallel(true)
 	_hint_tween.tween_property(hint_popup, "modulate:a", 1.0, HINT_SLIDE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -246,7 +248,7 @@ func _show_hint_toast(text: String) -> void:
 	await get_tree().create_timer(HINT_HOLD).timeout
 	if id != _toast_id or _ending:
 		return
-
+	$HintCloseSound.post_event()
 	_hint_tween = create_tween()
 	_hint_tween.set_parallel(true)
 	_hint_tween.tween_property(hint_popup, "modulate:a", 0.0, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

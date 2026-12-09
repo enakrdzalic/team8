@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://irkr86wra0p1"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_PopupClosed_Main"
+id = 2792417232
+guid = "{C7A49A8A-D789-4A72-AAE2-3845E682F025}"
+dummy = true

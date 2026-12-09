@@ -18,7 +18,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{3D4080CF-1641-1830-93A6-29BBA34249F2}",
+    "Hash": "{356E334C-13E0-1DBB-6EF8-48DA92DAE04B}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -48,20 +48,20 @@
       "CachePath": "3C/{3CFF64AE-B32E-3B76-1054-B29A70F70D14}.wem"
      },
      {
-      "Id": "27727235",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_06.wav",
-      "CachePath": "E4/{E4981ABD-79D1-26FC-E546-ED604067C21F}.wem"
-     },
-     {
       "Id": "31901788",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_3.wav",
-      "CachePath": "7C/{7C4E9A92-122D-C2CB-FBB1-9B76EA789D61}.wem"
+      "CachePath": "89/{8943F11A-01D5-1E00-1BDB-91B9B647D036}.wem"
+     },
+     {
+      "Id": "35362175",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Alarm_SFX_01.wav",
+      "CachePath": "E4/{E4204228-60A2-E1DE-22DC-5D52FD862498}.wem"
      },
      {
       "Id": "86192214",
@@ -88,12 +88,12 @@
       "CachePath": "6A/{6A9CC0C2-4B0D-E61E-3BE0-1BA77197DF3C}.wem"
      },
      {
-      "Id": "149486299",
+      "Id": "121835775",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "Don't_Butcher_It_OST .wav",
-      "CachePath": "1A/{1A24336A-7844-2FC2-F34C-1E186F204CBF}.wem"
+      "ShortName": "Popup_Closed_SFX_01.wav",
+      "CachePath": "05/{05AF0FF5-CFDC-BBA4-3BD2-A15A2C895213}.wem"
      },
      {
       "Id": "150963477",
@@ -101,7 +101,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_1.wav",
-      "CachePath": "AD/{AD226BAF-46A7-F2D7-ED02-09B3CEEF5711}.wem"
+      "CachePath": "DB/{DB9BBC5E-9F1C-DCC7-F1ED-F3BA77D7A9DF}.wem"
      },
      {
       "Id": "158677212",
@@ -136,6 +136,14 @@
       "CachePath": "2F/{2F5D5C0B-C574-0284-C70A-12828E034245}.wem"
      },
      {
+      "Id": "202318169",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Character_Taking Damge_SFX_01.wav",
+      "CachePath": "0D/{0DE8E13B-D225-9766-1817-DDF30965EF07}.wem"
+     },
+     {
       "Id": "202383047",
       "Language": "SFX",
       "Streaming": "false",
@@ -158,6 +166,22 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_12.wav",
       "CachePath": "9B/{9B83848A-40DB-C38A-FBF4-8773525FCA77}.wem"
+     },
+     {
+      "Id": "226141681",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_03.wav",
+      "CachePath": "3A/{3AC9BC3B-FD78-2E37-769C-D1A4E0FCDA0E}.wem"
+     },
+     {
+      "Id": "242241050",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_01.wav",
+      "CachePath": "38/{3800BE0C-5ED9-C6A1-AABB-2A905F43F40B}.wem"
      },
      {
       "Id": "243504755",
@@ -200,12 +224,28 @@
       "CachePath": "55/{55D11DA9-1479-09A3-5FCE-67C0D4D32D09}.wem"
      },
      {
+      "Id": "266650504",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_02.wav",
+      "CachePath": "56/{561F337C-29FE-7F06-E9FB-83E32E6D9582}.wem"
+     },
+     {
       "Id": "277333294",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Typing_SFX_05.wav",
       "CachePath": "1B/{1BCB6E5A-550A-40E5-DF1E-B7BF5BEFC09B}.wem"
+     },
+     {
+      "Id": "300733812",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_04.wav",
+      "CachePath": "C9/{C94F5BBC-2B1B-CFD4-4892-5E2D646CFF2B}.wem"
      },
      {
       "Id": "310536284",
@@ -216,12 +256,12 @@
       "CachePath": "40/{400BEE07-4709-1A6C-B9E8-EE2150028DBE}.wem"
      },
      {
-      "Id": "314941114",
+      "Id": "315531878",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_08.wav",
-      "CachePath": "F4/{F40E0522-9004-487F-3D9C-D3A3C3B946AD}.wem"
+      "ShortName": "Monster_Taking Damage_(02)SFX_07.wav",
+      "CachePath": "51/{51FAB2F5-44AE-0D5C-2994-EB6092A25236}.wem"
      },
      {
       "Id": "321148512",
@@ -230,14 +270,6 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_10.wav",
       "CachePath": "2A/{2A73AD28-AEA8-8DB6-D5E3-49975B065364}.wem"
-     },
-     {
-      "Id": "331792790",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_05.wav",
-      "CachePath": "7F/{7FD08131-70FE-C3BF-732F-B2A43DE513CF}.wem"
      },
      {
       "Id": "333146565",
@@ -254,14 +286,6 @@
       "Location": "Memory",
       "ShortName": "Heavy Swing Attack_SFX_04.wav",
       "CachePath": "C4/{C4B7BF31-348B-17DD-0A26-2888E5B179BD}.wem"
-     },
-     {
-      "Id": "354167331",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Combat_Music.wav",
-      "CachePath": "22/{22C68FED-E817-26A5-0D92-6D6D77387875}.wem"
      },
      {
       "Id": "354602367",
@@ -312,6 +336,14 @@
       "CachePath": "A1/{A1ED643C-63E9-61EF-F04C-0CE6EB74FCFA}.wem"
      },
      {
+      "Id": "382235213",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Character_Taking Damge_SFX_02.wav",
+      "CachePath": "0D/{0DB6D970-5577-533B-2F80-8F2504D37BE3}.wem"
+     },
+     {
       "Id": "386318904",
       "Language": "SFX",
       "Streaming": "false",
@@ -336,12 +368,12 @@
       "CachePath": "B1/{B1DEB879-5CA5-8A7C-D9A1-BC3770C17266}.wem"
      },
      {
-      "Id": "428612936",
+      "Id": "428222530",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_02.wav",
-      "CachePath": "03/{03888EA8-CF1A-6B4A-DA9C-2B11BC97DDEB}.wem"
+      "ShortName": "Monster_Taking Damage_(02)SFX_06.wav",
+      "CachePath": "D1/{D19AF318-18C0-EAF1-850E-13DE29B02CBD}.wem"
      },
      {
       "Id": "434481883",
@@ -365,7 +397,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_4.wav",
-      "CachePath": "4F/{4F4687BA-081F-201B-96C6-FFFC1734062C}.wem"
+      "CachePath": "98/{98CCF5C7-F33B-D6A5-E1AC-C233C112ECC3}.wem"
      },
      {
       "Id": "464298544",
@@ -373,15 +405,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_5.wav",
-      "CachePath": "0F/{0F6BDC8D-CB41-EE33-1BE2-7A1A271E479F}.wem"
+      "CachePath": "35/{358F3021-EE9C-6244-7698-3EBA00530F69}.wem"
      },
      {
-      "Id": "471139807",
+      "Id": "485661337",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_03.wav",
-      "CachePath": "21/{21ACA9E9-02D9-EF2F-BCA7-57A36553A99D}.wem"
+      "ShortName": "Monster Butcher_Main Theme_Master 3.wav",
+      "CachePath": "77/{77B66771-BA34-FB41-95F2-6F042EFC576A}.wem"
      },
      {
       "Id": "491922370",
@@ -421,7 +453,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_7.wav",
-      "CachePath": "D3/{D3330DE8-D1FF-81BC-63B4-CA5BB2D17E5D}.wem"
+      "CachePath": "45/{459E2D39-13DD-6E70-775C-64FF13FB9E2A}.wem"
      },
      {
       "Id": "561361336",
@@ -445,15 +477,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_6.wav",
-      "CachePath": "8A/{8A9CA77E-CA76-0FEC-93DA-8D322238DAF4}.wem"
+      "CachePath": "23/{23D2758F-759F-DDCE-7568-7E6C70656269}.wem"
      },
      {
-      "Id": "595690244",
+      "Id": "581771089",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_04.wav",
-      "CachePath": "55/{55846FC0-4FBB-3C2A-65AC-36BA2FE6EA4C}.wem"
+      "ShortName": "Pop up_SFX_02.wav",
+      "CachePath": "CF/{CF668063-5128-CACC-F335-7C7ECEAB00A7}.wem"
      },
      {
       "Id": "601360182",
@@ -462,6 +494,30 @@
       "Location": "Memory",
       "ShortName": "Owl_SFX_01.wav",
       "CachePath": "29/{29FE1B11-7224-4328-A13C-5BBB91FA37C2}.wem"
+     },
+     {
+      "Id": "619464142",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Picking up_SFX_01.wav",
+      "CachePath": "F3/{F3C4801E-6518-9F6A-2614-7AC3CE585050}.wem"
+     },
+     {
+      "Id": "630832922",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Timer_SFX_01.wav",
+      "CachePath": "A3/{A3BAAC9D-80C9-8A55-B7AE-201185D2291B}.wem"
+     },
+     {
+      "Id": "665600931",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Character_Taking Damge_SFX_04.wav",
+      "CachePath": "87/{87782647-1477-019E-7880-3FF76F29BEDC}.wem"
      },
      {
       "Id": "672200095",
@@ -485,7 +541,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_2.wav",
-      "CachePath": "B3/{B30E27AA-931B-D255-AB03-E493FEFE3D94}.wem"
+      "CachePath": "97/{9798928A-4155-E39B-F0D4-526B1B75AF2E}.wem"
      },
      {
       "Id": "745087370",
@@ -496,12 +552,12 @@
       "CachePath": "3D/{3D53E6F4-6177-1A5C-F627-677DBCE8CC36}.wem"
      },
      {
-      "Id": "746145737",
+      "Id": "761135321",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_01.wav",
-      "CachePath": "C5/{C5D9F3E9-0DB7-B3D8-3A98-B0BA98F7C796}.wem"
+      "ShortName": "Monster Butcher_OST_Master.wav",
+      "CachePath": "C8/{C8E880D7-DEEC-BF88-DE69-9E21173FCA00}.wem"
      },
      {
       "Id": "768524929",
@@ -512,14 +568,6 @@
       "CachePath": "03/{03935AC4-DA1F-0EC1-4CC3-84121E31174D}.wem"
      },
      {
-      "Id": "771801313",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "SFX\\SFX\\Monster\\Taking Damage\\Monster_Taking Damage_SFX_07.wav",
-      "CachePath": "C7/{C7557DC7-5A24-8FB2-BD1E-13E814133D08}.wem"
-     },
-     {
       "Id": "777475319",
       "Language": "SFX",
       "Streaming": "false",
@@ -528,12 +576,28 @@
       "CachePath": "C0/{C02E209C-5710-2538-A45D-68DD856C8117}.wem"
      },
      {
+      "Id": "791021478",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_05.wav",
+      "CachePath": "FD/{FDC4C433-C05F-D94A-45BE-AEA164001301}.wem"
+     },
+     {
       "Id": "800486418",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Coin_SFX_03.wav",
       "CachePath": "EE/{EE5E49C8-59E9-1143-9671-03C84E06FE2B}.wem"
+     },
+     {
+      "Id": "811549970",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Claw attack_SFX_03.wav",
+      "CachePath": "C3/{C3EDAFF3-06F6-049F-39E5-9961A3AAC6BE}.wem"
      },
      {
       "Id": "818453510",
@@ -568,6 +632,14 @@
       "CachePath": "8F/{8FC8EFFA-2C6D-649F-AFB8-149C2A4CC0E9}.wem"
      },
      {
+      "Id": "841035781",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_02.wav",
+      "CachePath": "02/{0227D90E-CAA7-DD87-733B-DF89AA8F407C}.wem"
+     },
+     {
       "Id": "860491940",
       "Language": "SFX",
       "Streaming": "false",
@@ -584,12 +656,20 @@
       "CachePath": "AD/{AD16CAE7-BBB8-A0A9-8133-34FD1BC933E1}.wem"
      },
      {
+      "Id": "880575022",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster Butcher_ Combat Music_Master2.wav",
+      "CachePath": "7A/{7A3588A7-F96D-E08B-D192-65AE132B7189}.wem"
+     },
+     {
       "Id": "890214870",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Heavy Footsteps_Concrete_SFX_8.wav",
-      "CachePath": "E7/{E70BBD0D-52F1-5AD4-5231-84FFAE45FE5D}.wem"
+      "CachePath": "FF/{FF5924D5-78A0-3DBB-A983-B9BCDF01161C}.wem"
      },
      {
       "Id": "891077320",
@@ -606,6 +686,14 @@
       "Location": "Memory",
       "ShortName": "Coin_SFX_02.wav",
       "CachePath": "6F/{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem"
+     },
+     {
+      "Id": "935340956",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Drag_01.wav",
+      "CachePath": "D0/{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem"
      },
      {
       "Id": "936935450",
@@ -648,6 +736,14 @@
       "CachePath": "F8/{F8FEBCE7-BE05-055C-6052-D817F0E50D54}.wem"
      },
      {
+      "Id": "1014673084",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Monster_Taking Damage_(02)SFX_01.wav",
+      "CachePath": "89/{8902B468-1721-0FE9-B04B-1673C48AF7F0}.wem"
+     },
+     {
       "Id": "1042949853",
       "Language": "SFX",
       "Streaming": "false",
@@ -663,6 +759,14 @@
        "Name": "Parametric_EQ (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\BG\\Intro_BG\\[Effect Slot [0]: (Parametric EQ)]\\Parametric_EQ (Custom)",
        "GUID": "{8DD2F114-94B6-49BF-BBD7-D923AFC68CCF}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "667567084",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\SFX\\Music\\Main theme\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{D2557BD0-B00F-4FE6-9F2D-0C7BEF6DFF11}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       }
@@ -689,6 +793,20 @@
       }
      },
      {
+      "Id": "1486146424",
+      "Name": "Play__Alarm_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Timer\\Play__Alarm_Main",
+      "GUID": "{B4845F7A-9FE6-49D7-BAE6-07876E983C55}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.062517",
+      "DurationMax": "1.062517",
+      "MediaRefs": [
+       {
+        "Id": "35362175"
+       }
+      ]
+     },
+     {
       "Id": "1871703286",
       "Name": "Play_Amb_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Ambience\\Play_Amb_Main",
@@ -696,7 +814,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "149486299"
+        "Id": "761135321"
        }
       ]
      },
@@ -805,8 +923,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Footsteps\\Play_Footstep_Main",
       "GUID": "{92747C86-C481-4B22-A986-B340C1F36FBA}",
       "DurationType": "OneShot",
-      "DurationMin": "0.3234298",
-      "DurationMax": "0.6098403",
+      "DurationMin": "0.2102241",
+      "DurationMax": "0.3344881",
       "MediaRefs": [
        {
         "Id": "31901788"
@@ -867,7 +985,151 @@
       "Id": "3609265728",
       "Name": "Play_MA_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MA_Main",
+      "GUID": "{25963E16-278A-4AA9-9E9E-C327141A7CA1}",
+      "MaxAttenuation": "800",
+      "DurationType": "OneShot",
+      "DurationMin": "0.3125",
+      "DurationMax": "0.390625",
+      "MediaRefs": [
+       {
+        "Id": "242241050"
+       },
+       {
+        "Id": "266650504"
+       },
+       {
+        "Id": "811549970"
+       }
+      ]
+     },
+     {
+      "Id": "1648885008",
+      "Name": "Play_MainTheme_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Main music\\Play_MainTheme_Main",
+      "GUID": "{CF2F815E-0D3B-44B6-A02E-E656EF7A0119}",
+      "DurationType": "OneShot",
+      "DurationMin": "126.85714",
+      "DurationMax": "126.85714",
+      "MediaRefs": [
+       {
+        "Id": "485661337"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "667567084"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "1327240191",
+      "Name": "Play_MD_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MD_Main",
+      "GUID": "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}",
+      "MaxAttenuation": "800",
+      "DurationType": "OneShot",
+      "DurationMin": "1.4475",
+      "DurationMax": "1.568125",
+      "MediaRefs": [
+       {
+        "Id": "196794876"
+       },
+       {
+        "Id": "389350283"
+       },
+       {
+        "Id": "561361336"
+       },
+       {
+        "Id": "777475319"
+       }
+      ]
+     },
+     {
+      "Id": "1978162964",
+      "Name": "Play_MDamage_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main",
+      "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
+      "MaxAttenuation": "800",
+      "DurationType": "OneShot",
+      "DurationMin": "0.1875",
+      "DurationMax": "0.29297918",
+      "MediaRefs": [
+       {
+        "Id": "226141681"
+       },
+       {
+        "Id": "300733812"
+       },
+       {
+        "Id": "315531878"
+       },
+       {
+        "Id": "428222530"
+       },
+       {
+        "Id": "791021478"
+       },
+       {
+        "Id": "841035781"
+       },
+       {
+        "Id": "1014673084"
+       }
+      ]
+     },
+     {
+      "Id": "2526232351",
+      "Name": "Play_MDrag_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main",
+      "GUID": "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}",
+      "MaxAttenuation": "800",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "243504755"
+       },
+       {
+        "Id": "935340956"
+       }
+      ]
+     },
+     {
+      "Id": "3400975630",
+      "Name": "Play_Meat_Pickup_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Item\\Play_Meat_Pickup_Main",
+      "GUID": "{4B793C91-D186-4259-9683-C1F5988948F9}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.16140589",
+      "DurationMax": "0.16140589",
+      "MediaRefs": [
+       {
+        "Id": "619464142"
+       }
+      ]
+     },
+     {
+      "Id": "1623423870",
+      "Name": "Play_Mouse_Click_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Mouse Click\\Play_Mouse_Click_Main",
+      "GUID": "{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.20266667",
+      "DurationMax": "0.20266667",
+      "MediaRefs": [
+       {
+        "Id": "567586919"
+       }
+      ]
+     },
+     {
+      "Id": "2346200585",
+      "Name": "Play_MR_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MR_Main",
       "GUID": "{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "0.7473307",
       "DurationMax": "1.5835172",
@@ -893,94 +1155,11 @@
       ]
      },
      {
-      "Id": "1327240191",
-      "Name": "Play_MD_Main",
-      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MD_Main",
-      "GUID": "{D0C2DD4E-325C-41A8-AAB4-45AE827CDF54}",
-      "DurationType": "OneShot",
-      "DurationMin": "1.4475",
-      "DurationMax": "1.568125",
-      "MediaRefs": [
-       {
-        "Id": "196794876"
-       },
-       {
-        "Id": "389350283"
-       },
-       {
-        "Id": "561361336"
-       },
-       {
-        "Id": "777475319"
-       }
-      ]
-     },
-     {
-      "Id": "1978162964",
-      "Name": "Play_MDamage_Main",
-      "ObjectPath": "\\Events\\Default Work Unit\\Monster Damage\\Play_MDamage_Main",
-      "GUID": "{8F58D8EB-0C92-44DF-8F28-23D699631862}",
-      "DurationType": "OneShot",
-      "DurationMin": "0.12820834",
-      "DurationMax": "0.384625",
-      "MediaRefs": [
-       {
-        "Id": "27727235"
-       },
-       {
-        "Id": "314941114"
-       },
-       {
-        "Id": "331792790"
-       },
-       {
-        "Id": "428612936"
-       },
-       {
-        "Id": "471139807"
-       },
-       {
-        "Id": "595690244"
-       },
-       {
-        "Id": "746145737"
-       },
-       {
-        "Id": "771801313"
-       }
-      ]
-     },
-     {
-      "Id": "2526232351",
-      "Name": "Play_MDrag_Main",
-      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MDrag_Main",
-      "GUID": "{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}",
-      "DurationType": "Infinite",
-      "MediaRefs": [
-       {
-        "Id": "243504755"
-       }
-      ]
-     },
-     {
-      "Id": "1623423870",
-      "Name": "Play_Mouse_Click_Main",
-      "ObjectPath": "\\Events\\Default Work Unit\\Mouse Click\\Play_Mouse_Click_Main",
-      "GUID": "{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}",
-      "DurationType": "OneShot",
-      "DurationMin": "0.20266667",
-      "DurationMax": "0.20266667",
-      "MediaRefs": [
-       {
-        "Id": "567586919"
-       }
-      ]
-     },
-     {
       "Id": "1164316878",
       "Name": "Play_MS_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MS_Main",
       "GUID": "{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}",
+      "MaxAttenuation": "800",
       "DurationType": "OneShot",
       "DurationMin": "16.922813",
       "DurationMax": "17.17923",
@@ -1001,7 +1180,69 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "354167331"
+        "Id": "880575022"
+       }
+      ]
+     },
+     {
+      "Id": "1893437840",
+      "Name": "Play_Popup_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Popup\\Play_Popup_Main",
+      "GUID": "{8FEF6611-2D58-4D68-9727-21AFFD4EB53F}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.50396824",
+      "DurationMax": "0.50396824",
+      "MediaRefs": [
+       {
+        "Id": "581771089"
+       }
+      ]
+     },
+     {
+      "Id": "2792417232",
+      "Name": "Play_PopupClosed_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Popup\\Play_PopupClosed_Main",
+      "GUID": "{C7A49A8A-D789-4A72-AAE2-3845E682F025}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.52104306",
+      "DurationMax": "0.52104306",
+      "MediaRefs": [
+       {
+        "Id": "121835775"
+       }
+      ]
+     },
+     {
+      "Id": "1680549947",
+      "Name": "Play_TakingDamage_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Character\\Play_TakingDamage_Main",
+      "GUID": "{1D73FE61-C5BF-47B3-9911-A3EFA0A72693}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.3437642",
+      "DurationMax": "0.5",
+      "MediaRefs": [
+       {
+        "Id": "202318169"
+       },
+       {
+        "Id": "382235213"
+       },
+       {
+        "Id": "665600931"
+       }
+      ]
+     },
+     {
+      "Id": "1315022119",
+      "Name": "Play_Timer_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Timer\\Play_Timer_Main",
+      "GUID": "{6B48AF9E-3F75-4806-BA81-64172BB3E405}",
+      "DurationType": "OneShot",
+      "DurationMin": "79.53805",
+      "DurationMax": "79.53805",
+      "MediaRefs": [
+       {
+        "Id": "630832922"
        }
       ]
      },
@@ -1150,12 +1391,140 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{A79EF279-FF32-B9FB-8CC9-5891151A86C5}",
+    "Hash": "{2DCF88E2-21FC-5C2F-DE25-D7F6FA1E62F3}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
     "Plugins": {
      "Custom": [
+      {
+       "Id": "11483223",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Roar\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{0BB50FD9-E002-4C7E-8DBC-7F4FD0071F5F}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "57091489",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Torch\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{3C128E39-DFA8-4BA8-844A-22AD93F34AD1}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "76150981",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Meat\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{54C7A291-B139-4BD0-9B36-ECBEF6D35506}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "86219914",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{AF998A33-2D85-456D-BD1B-711EB86942F5}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "91128888",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Tranqillizer\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{494E23AF-40F8-4509-8B6F-0A517069DC49}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "109587162",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Attack\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{4B661B7E-B7BC-4190-82E0-0BDE15BDCF54}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "166256790",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Insect\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{494CF0D4-20D0-4AEE-AB2F-26BC58363B21}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "200908385",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Player\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{B82DA1D2-2ACD-4570-8115-B7BE9227D57D}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "257449546",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Dying\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{88F9A1B6-ED8D-4D34-8861-8072D345456E}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "283941630",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Main_music\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{59FBA43B-4C8D-420A-802A-88729AF43BA9}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "329990254",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monste_noise\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{2A1020F3-9DED-42F4-9B6A-A4E91D5EFC25}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "378672191",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Drag\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{694193B7-2C3B-4D84-9724-674E9E59F957}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "379156257",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Timer\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{59DF97C9-7D0E-453C-8B40-E45CE855A6F6}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "399382180",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Alarm\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{DD83A63C-E594-4463-8636-144C4CB255BE}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "478701701",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{6671E197-D308-42D7-8E91-F5D5A2131CF1}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "513936578",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Open_Bag\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{F83CC111-BDD6-4C12-AC2C-D7695DBC8DA2}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
       {
        "Id": "584108288",
        "Name": "Parametric EQ (Custom)",
@@ -1173,6 +1542,46 @@
        "LibId": "7733251"
       },
       {
+       "Id": "632180767",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{0CA45E3C-B482-4852-B2B9-F95F8DB67BB8}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "653712915",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Damage\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{37C0ED68-9FDE-4E8F-B391-694C141D430D}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "667264596",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C62DE2D1-1952-4CD3-9068-F20207354268}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "785577621",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Mouse_Click\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C52BD38E-51AB-46B6-9962-DA9617D57EE6}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "799335361",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Meat Pickup\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{AD7FA629-1954-4C43-BABE-F60139C717D3}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "801331279",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Coin\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -1181,10 +1590,58 @@
        "LibId": "6881283"
       },
       {
+       "Id": "833505636",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Intro_Ambinece\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{5F39E354-AFB9-4BA4-918C-D1D97CB277B2}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "846527044",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Attack\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{DC6F732C-90F4-444D-AECF-732082F11C00}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "914994510",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Footsteps\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{5623D4F0-6E63-4253-A883-1360726F0862}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "944687577",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Typing\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{783D4425-CAE0-41E2-A401-A22472EBB61A}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "946241498",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Sleep\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C5CEFD3A-A83A-4E49-9445-93B32C3A1DAD}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "960892908",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{F344ADE0-530B-468C-B9CB-CD9C2B613563}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "972670282",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{4D14CAE8-E5D3-4CAE-9000-BD63C7B88E7C}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       }
@@ -1220,25 +1677,60 @@
     },
     "Busses": [
      {
+      "Id": "63796330",
+      "Name": "Main_music",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Main_music",
+      "GUID": "{857BF09D-CD43-42E5-8542-BF3EBA59CC68}",
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "283941630"
+        }
+       ]
+      }
+     },
+     {
       "Id": "180661997",
       "Name": "Attack",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Attack",
       "GUID": "{D0931659-7548-4FB4-9514-09003C891C1D}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "109587162"
+        }
+       ]
+      }
      },
      {
       "Id": "393239870",
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
       "GUID": "{E23ACF8A-C5A4-4085-9D98-63162E87A5DC}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "960892908"
+        }
+       ]
+      }
      },
      {
       "Id": "436743010",
       "Name": "Character",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character",
       "GUID": "{8250EBB7-3115-4BA7-9207-F9FE0004FEAF}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "667264596"
+        }
+       ]
+      }
      },
      {
       "Id": "679047689",
@@ -1247,9 +1739,51 @@
       "GUID": "{633B0ECB-B055-4DFB-BBB3-AE51A0F1A10D}",
       "Color": "10",
       "PluginRefs": {
-       "ShareSets": [
+       "Custom": [
         {
-         "Id": "2141574376"
+         "Id": "632180767"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "855317084",
+      "Name": "Alarm",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Alarm",
+      "GUID": "{A727D449-B9F5-4CFD-9E15-8AD80182CB22}",
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "399382180"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "880978523",
+      "Name": "Monster_Dying",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Dying",
+      "GUID": "{BA8DCB3D-7067-4E18-9C20-A24CBB565200}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "257449546"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "988657033",
+      "Name": "Monster_Sleep",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Sleep",
+      "GUID": "{F0B967AE-0BB9-4D7F-958D-E002791611CE}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "946241498"
         }
        ]
       }
@@ -1259,14 +1793,42 @@
       "Name": "Player",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Player",
       "GUID": "{C1B05901-0E16-41C1-854A-FECA2D37F3D8}",
-      "Color": "11"
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "200908385"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "1320854278",
+      "Name": "Monste_noise",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monste_noise",
+      "GUID": "{4D20D616-6870-4A94-B8F8-DF6BCADCA59B}",
+      "Color": "10",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "329990254"
+        }
+       ]
+      }
      },
      {
       "Id": "1599183472",
       "Name": "Typing",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Typing",
       "GUID": "{9844AF66-C830-450F-86AF-60EB3A6BF624}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "944687577"
+        }
+       ]
+      }
      },
      {
       "Id": "1870080928",
@@ -1287,7 +1849,14 @@
       "Name": "Torch",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Torch",
       "GUID": "{548F1B31-17C9-4BB7-9C63-B0CA2935661B}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "57091489"
+        }
+       ]
+      }
      },
      {
       "Id": "1932095129",
@@ -1308,7 +1877,14 @@
       "Name": "Intro_Ambinece",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Intro_Ambinece",
       "GUID": "{CF5726ED-48D3-4F32-8043-F976149FFF1E}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "833505636"
+        }
+       ]
+      }
      },
      {
       "Id": "2246998526",
@@ -1319,9 +1895,16 @@
      {
       "Id": "2376328173",
       "Name": "Monster",
-      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Monster",
-      "GUID": "{91C1D0DC-9041-445E-AAFE-967520617997}",
-      "Color": "11"
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster",
+      "GUID": "{350B33DA-87BD-49A0-B239-04C73E38350F}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "86219914"
+        }
+       ]
+      }
      },
      {
       "Id": "2385628198",
@@ -1338,18 +1921,102 @@
       }
      },
      {
+      "Id": "2564005774",
+      "Name": "Monster_Drag",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Drag",
+      "GUID": "{65E3BDF8-1D51-4B35-A898-C1BAEC8B8528}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "378672191"
+        }
+       ]
+      }
+     },
+     {
       "Id": "2775822200",
       "Name": "Tranqillizer",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Tranqillizer",
       "GUID": "{42B50709-CF02-4BAB-8CE4-4BC582B56DAB}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "91128888"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3063664761",
+      "Name": "Monster_Meat",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Meat",
+      "GUID": "{AB08FD47-8214-46B2-973E-C2A069FF4AE4}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "76150981"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3422627564",
+      "Name": "Monster_Attack",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Attack",
+      "GUID": "{7383833B-6C23-45A1-9C40-ED37C9154DB8}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "846527044"
+        }
+       ]
+      }
      },
      {
       "Id": "3497315283",
       "Name": "Ambinece",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece",
       "GUID": "{9C169507-82EC-40D0-84C7-F729B919575C}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "478701701"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3498479171",
+      "Name": "Monster_Damage",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Damage",
+      "GUID": "{4456C42B-22D6-4D9F-BA88-F63FFCBD36AF}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "653712915"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3531164372",
+      "Name": "Monster_Roar",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Roar",
+      "GUID": "{E4A6615F-D656-4DF7-AD52-758E2BFC2663}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "11483223"
+        }
+       ]
+      }
      },
      {
       "Id": "3534600765",
@@ -1358,9 +2025,9 @@
       "GUID": "{F0774579-AAC0-4DE2-8A6C-C70B7226F1F6}",
       "Color": "10",
       "PluginRefs": {
-       "ShareSets": [
+       "Custom": [
         {
-         "Id": "2141574376"
+         "Id": "166256790"
         }
        ]
       }
@@ -1384,14 +2051,28 @@
       "Name": "Mouse_Click",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Mouse_Click",
       "GUID": "{6C3D492B-154C-48AE-9CB3-45342D93D706}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "785577621"
+        }
+       ]
+      }
      },
      {
       "Id": "3773007966",
       "Name": "Open_Bag",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Open_Bag",
       "GUID": "{1C76511E-ED0B-48D5-A47E-DE6EDCB834F5}",
-      "Color": "4"
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "513936578"
+        }
+       ]
+      }
      },
      {
       "Id": "3883537504",
@@ -1408,11 +2089,46 @@
       }
      },
      {
+      "Id": "3920142940",
+      "Name": "Timer",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Timer",
+      "GUID": "{AC799295-0637-4BB6-80D5-D3B4CB0926BF}",
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "379156257"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3982101491",
+      "Name": "Monster_Meat Pickup",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Meat Pickup",
+      "GUID": "{91C1D0DC-9041-445E-AAFE-967520617997}",
+      "Color": "13",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "799335361"
+        }
+       ]
+      }
+     },
+     {
       "Id": "3991942870",
       "Name": "Music",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music",
       "GUID": "{C6D62AA5-F279-4DEC-A95B-A73152DB1AC1}",
-      "Color": "1"
+      "Color": "1",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "972670282"
+        }
+       ]
+      }
      }
     ],
     "GameParameters": [
@@ -1978,6 +2694,6 @@
     ]
    }
   ],
-  "FileHash": "{C7DCC904-0569-6721-C87E-8D2B2B58B15F}"
+  "FileHash": "{D54E979C-CEBB-E71D-1419-186291548F79}"
  }
 }

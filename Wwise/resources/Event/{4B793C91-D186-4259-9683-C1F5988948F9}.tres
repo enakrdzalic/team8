@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://chcg4q7dt5moa"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_Meat_Pickup_Main"
+id = 3400975630
+guid = "{4B793C91-D186-4259-9683-C1F5988948F9}"
+dummy = true

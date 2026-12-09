@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://bp6gg2237o35r" path="res://entities/player/Dart.tscn" id="2_sglur"]
 [ext_resource type="WwiseEvent" uid="uid://d4fmxg1huai32" path="res://Wwise/resources/Event/{92747C86-C481-4B22-A986-B340C1F36FBA}.tres" id="3_bls4j"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="3_qiwj3"]
-[ext_resource type="Texture2D" uid="uid://dakbd7by16bjr" path="res://assets/art/player/spritesheet.png" id="3_sglur"]
+[ext_resource type="Texture2D" uid="uid://dakbd7by16bjr" path="res://Assets/Art/player/spritesheet.png" id="3_sglur"]
 [ext_resource type="WwiseEvent" uid="uid://tkqhmia7akgh" path="res://Wwise/resources/Event/{BD8E9E9A-7082-4BD4-BDA1-D52C940B1941}.tres" id="4_8fjmc"]
 [ext_resource type="WwiseEvent" uid="uid://bakidqpkpn8ah" path="res://Wwise/resources/Event/{2F14897B-45E4-4DC2-A861-68659BF21D7D}.tres" id="4_fkugw"]
+[ext_resource type="WwiseEvent" uid="uid://w0e3sjpv5bhy" path="res://Wwise/resources/Event/{1D73FE61-C5BF-47B3-9911-A3EFA0A72693}.tres" id="9_bectd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ihd5t"]
 shader = ExtResource("3_qiwj3")
@@ -755,9 +756,8 @@ texture_filter = 2
 material = SubResource("ShaderMaterial_ihd5t")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
-animation = &"attack_right"
-frame = 3
-frame_progress = 1.0
+animation = &"run_down"
+frame = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520099011]
 position = Vector2(-7.1054274e-15, 7.6470585)
@@ -798,6 +798,10 @@ event = ExtResource("3_bls4j")
 
 [node name="HeavyAttack" type="AkEvent2D" parent="." unique_id=612970416]
 event = ExtResource("4_fkugw")
+
+[node name="TakingDamage" type="AkEvent2D" parent="." unique_id=33421272]
+event = ExtResource("9_bectd")
+scale = Vector2(1.0000002, 1.0000002)
 
 [node name="HitFlashAnime" type="AnimationPlayer" parent="." unique_id=2010751256]
 callback_mode_method = 1

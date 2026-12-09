@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b0k3uqxab0lvm" path="res://entities/enemies/enemy.gd" id="1_mdlp7"]
 [ext_resource type="Shader" uid="uid://d1j1111ga27ii" path="res://Material/hit_flash.gdshader" id="2_fa8nk"]
-[ext_resource type="Texture2D" uid="uid://douw6vh6eovfm" path="res://assets/art/enemy/MONSTER_Attack.png" id="3_ihd5t"]
+[ext_resource type="Texture2D" uid="uid://douw6vh6eovfm" path="res://Assets/Art/enemy/MONSTER_Attack.png" id="3_ihd5t"]
 [ext_resource type="Script" uid="uid://c2uffy15s0c41" path="res://entities/state/state_machine.gd" id="3_jfsri"]
-[ext_resource type="Texture2D" uid="uid://du14eledsomc0" path="res://assets/art/enemy/MONSTER_Dead.png" id="4_4bnwl"]
+[ext_resource type="Texture2D" uid="uid://du14eledsomc0" path="res://Assets/Art/enemy/MONSTER_Dead.png" id="4_4bnwl"]
 [ext_resource type="Script" uid="uid://d5b8x6kdmpo8" path="res://entities/state/enemy_idle.gd" id="4_snhs7"]
-[ext_resource type="Texture2D" uid="uid://cy4sq05esxd1w" path="res://assets/art/enemy/MONSTER_Awake.png" id="5_78b5f"]
+[ext_resource type="Texture2D" uid="uid://cy4sq05esxd1w" path="res://Assets/Art/enemy/MONSTER_Awake.png" id="5_78b5f"]
 [ext_resource type="Script" uid="uid://cbh7gkiirpga5" path="res://entities/state/enemy_chase.gd" id="5_jfsri"]
 [ext_resource type="Script" uid="uid://dyga88p0nvo47" path="res://entities/state/enemy_attack.gd" id="6_snhs7"]
-[ext_resource type="Texture2D" uid="uid://dej1mxndbikk0" path="res://assets/art/enemy/MONSTER_Rotting.png" id="6_vptbb"]
-[ext_resource type="Texture2D" uid="uid://ck7c18eq2qab8" path="res://assets/art/enemy/MONSTER_Sleeping.png" id="7_ib0un"]
+[ext_resource type="Texture2D" uid="uid://dej1mxndbikk0" path="res://Assets/Art/enemy/MONSTER_Rotting.png" id="6_vptbb"]
+[ext_resource type="Texture2D" uid="uid://ck7c18eq2qab8" path="res://Assets/Art/enemy/MONSTER_Sleeping.png" id="7_ib0un"]
 [ext_resource type="Script" uid="uid://cidv3rdrxvk6b" path="res://entities/state/enemy_die.gd" id="7_lc015"]
 [ext_resource type="Script" uid="uid://8crtgu8jyn5r" path="res://entities/state/enemy_patrol.gd" id="8_g6jqv"]
 [ext_resource type="WwiseEvent" uid="uid://bo6d0ddtnrt1r" path="res://Wwise/resources/Event/{8F58D8EB-0C92-44DF-8F28-23D699631862}.tres" id="9_fa8nk"]
@@ -19,6 +19,7 @@
 [ext_resource type="WwiseEvent" uid="uid://betj4wim6gmpy" path="res://Wwise/resources/Event/{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}.tres" id="11_ayli3"]
 [ext_resource type="WwiseEvent" uid="uid://bwt4kef65d88k" path="res://Wwise/resources/Event/{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}.tres" id="11_nn0vg"]
 [ext_resource type="WwiseEvent" uid="uid://clkc20yxsjnh1" path="res://Wwise/resources/Event/{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}.tres" id="12_ayli3"]
+[ext_resource type="WwiseEvent" uid="uid://bhsdmydnho26e" path="res://Wwise/resources/Event/{25963E16-278A-4AA9-9E9E-C327141A7CA1}.tres" id="20_4bnwl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_npqr3"]
 resource_local_to_scene = true
@@ -257,7 +258,7 @@ event = ExtResource("10_00f8x")
 [node name="Monster_Damage" type="AkEvent2D" parent="." unique_id=1560557653]
 event = ExtResource("9_fa8nk")
 
-[node name="Monster_ShortAttack" type="AkEvent2D" parent="." unique_id=2142922400]
+[node name="Monster_Roar" type="AkEvent2D" parent="." unique_id=2142922400]
 event = ExtResource("11_ayli3")
 
 [node name="Monster_Sleep" type="AkEvent2D" parent="." unique_id=966605673]
@@ -265,6 +266,11 @@ event = ExtResource("11_nn0vg")
 
 [node name="Monster_Dragging" type="AkEvent2D" parent="." unique_id=1971750477]
 event = ExtResource("12_ayli3")
+
+[node name="Monster_Rot" type="AkEvent2D" parent="." unique_id=1964709060]
+
+[node name="Monster_Attack" type="AkEvent2D" parent="." unique_id=554660069]
+event = ExtResource("20_4bnwl")
 
 [node name="HitFlashAnime" type="AnimationPlayer" parent="." unique_id=1114608078]
 callback_mode_method = 1
