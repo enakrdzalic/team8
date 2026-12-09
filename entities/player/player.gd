@@ -10,7 +10,7 @@ signal dart_count_changed(count: int)
 signal health_changed(health: int)
 
 @export var SPEED = 300.0
-@export var weapon_damage : int = 1
+@export var weapon_damage: float = 1.0
 @export var health: int = 5
 @export var move_factor: float = 2
 @export var camera_zoom_factor: float = 2
@@ -30,7 +30,7 @@ var dragged_body: Node2D = null
 var dragged_body_parent: Node = null
 var drag_axis := Vector2.ZERO
 var drag_sound_playing := false
-var dart_count = max_dart_count
+var dart_count: int
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
@@ -39,6 +39,10 @@ var flashlight: PointLight2D
 
 
 func _ready() -> void:
+	health += GameManager.upgrade_level(GameManager.Upgrade.HEALTH)
+	weapon_damage += GameManager.upgrade_level(GameManager.Upgrade.DAMAGE) * GameManager.DAMAGE_PER_UPGRADE
+	max_dart_count += GameManager.upgrade_level(GameManager.Upgrade.DART)
+	dart_count = max_dart_count
 	hitbox_offset = $AttackHitbox.position
 	$AnimatedSprite2D.frame_changed.connect(_on_frame_changed)
 	flashlight = get_node_or_null("Flashlight") as PointLight2D

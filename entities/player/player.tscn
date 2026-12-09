@@ -745,10 +745,12 @@ scale = Vector2(1.7, 1.7)
 motion_mode = 1
 script = ExtResource("1_sglur")
 SPEED = 150.0
+health = 3
 move_factor = 2.5
 camera_zoom_factor = 1.5
 HudScene = ExtResource("2_26q78")
 Dart = ExtResource("2_sglur")
+max_dart_count = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1911459571]
 texture_filter = 2

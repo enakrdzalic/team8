@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dk5j3g4cgtnxi"]
+
+[ext_resource type="Script" path="res://UI/upgrade_page.gd" id="1_upgrade"]
+[ext_resource type="WwiseEvent" uid="uid://cnww65fn13r57" path="res://Wwise/resources/Event/{9FE2468B-89EB-432A-AE89-F77F319CE2C7}.tres" id="4_m6b74"]
+[ext_resource type="WwiseEvent" uid="uid://blq1de3ge8pfa" path="res://Wwise/resources/Event/{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}.tres" id="5_8fecw"]
+[ext_resource type="WwiseEvent" uid="uid://v5lgpe4yf666" path="res://Wwise/resources/Event/{31708745-AFB8-45B8-AA29-E18C069DD0A8}.tres" id="6_kfrbs"]
+[ext_resource type="WwiseEvent" uid="uid://dr3qkb2l8nnde" path="res://Wwise/resources/Event/{743F443E-F958-4478-8343-15E2E43363E2}.tres" id="7_v2qrg"]
+
+[node name="Upgrading" type="Control" unique_id=554913785]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_upgrade")
+
+[node name="UI_Typing" type="AkEvent2D" parent="." unique_id=1247349961]
+event = ExtResource("4_m6b74")
+
+[node name="UI_Click" type="AkEvent2D" parent="." unique_id=1913931692]
+event = ExtResource("5_8fecw")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2033335470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Coin" type="AkEvent2D" parent="." unique_id=258527622]
+event = ExtResource("6_kfrbs")
+
+[node name="Cash_Register" type="AkEvent2D" parent="." unique_id=100089217]
+event = ExtResource("7_v2qrg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1392261819]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = 100.0
+offset_right = -160.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="HealthUpgrade" type="Button" parent="HBoxContainer" unique_id=1181236931]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Health +1"
+
+[node name="WeaponUpgrade" type="Button" parent="HBoxContainer" unique_id=1706479936]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Damage +0.5"
+
+[node name="DartUpgrade" type="Button" parent="HBoxContainer" unique_id=713602619]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Dart +1"
+
+[node name="LampUpgrade" type="Button" parent="HBoxContainer" unique_id=1964060139]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Lamp +30 sec"
+
+[node name="NextButton" type="Button" parent="." unique_id=1221963051]
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Next Night"
+
+[node name="Label" type="Label" parent="." unique_id=485411891]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_top = 10.0
+offset_right = 137.0
+offset_bottom = 99.0
+grow_horizontal = 2
+text = "Total money"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -55,7 +55,7 @@ metadata/_edit_group_ = true
 script = ExtResource("8_blocks")
 
 [node name="MeatDropZone" parent="." unique_id=2143283859 instance=ExtResource("13_meat")]
-position = Vector2(1328, 1655)
+position = Vector2(1484, 1657)
 
 [node name="Player" parent="." unique_id=1437222079 instance=ExtResource("1_ig7tw")]
 position = Vector2(1482, 1713.9999)

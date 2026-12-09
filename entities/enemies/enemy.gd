@@ -5,10 +5,10 @@ const ZoneCamera = preload("res://maps/zone_camera.gd")
 
 signal butchered
 
-@export var health : int = 5
+@export var health: float = 5.0
 
 var is_dead := false
-var damage_after_death := 0
+var damage_after_death := 0.0
 var home_zone := -1
 var pursuit_zone := -1
 var quality :int = 1
@@ -87,7 +87,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage(damage: int, player: Node2D) -> void:
+func take_damage(damage: float, player: Node2D) -> void:
 	var state = state_machine.current_state
 	if is_dead:
 		if state is EnemyDie and damage > 0 and damage_after_death < state.butchering_hit_count:
