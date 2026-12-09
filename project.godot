@@ -80,6 +80,10 @@ drop={
 ]
 }
 
+[gui]
+
+theme/custom_font="res://UI/fonts/Silkscreen-Regular.ttf"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
