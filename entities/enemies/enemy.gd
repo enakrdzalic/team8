@@ -19,7 +19,7 @@ var current_patrol_index: int = 0
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var state_machine := $StateMachine
-@onready var lable := $Label
+@onready var label := $Label
 
 # Rough footprint used when testing how much of the body sits in the lamp beam.
 const BEAM_HALF_EXTENTS := Vector2(22, 20)
@@ -63,6 +63,9 @@ func mark_dead() -> void:
 func can_be_dragged() -> bool:
 	return is_dead or state_machine.current_state is EnemySleep
 
+func sleep_hint() -> bool:
+	return state_machine.current_state is EnemySleep
+
 func get_zone_away_from_home() -> int:
 	if home_zone == -1 or not is_instance_valid(zone_camera):
 		return -1
@@ -72,7 +75,7 @@ func get_zone_away_from_home() -> int:
 	return zone
 
 func _physics_process(_delta: float) -> void:
-	lable.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
+	label.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
 	if is_dead:
 		return
 
@@ -113,7 +116,7 @@ func take_damage(damage: float, player: Node2D) -> void:
 		print("Enemy health: " + str(health))
 		$HitFlashAnime.play("hit")
 
-	if state is EnemySleep:
+	if damage > 0 and (state is EnemySleep or state is EnemyPatrol):
 		if health <= 0:
 			state.Transitioned.emit(state, "EnemyDie")
 		else:

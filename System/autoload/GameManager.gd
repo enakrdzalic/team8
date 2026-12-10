@@ -11,7 +11,7 @@ enum Upgrade { HEALTH, DAMAGE, DART, LAMP }
 
 const HEALTH_BASE_PRICE := 1.5
 const DAMAGE_BASE_PRICE := 1.0
-const DART_BASE_PRICE := 1.0
+const DART_BASE_PRICE := 2.0
 const LAMP_BASE_PRICE := 1.0
 const UPGRADE_BASE_PRICES := {
 	Upgrade.HEALTH: HEALTH_BASE_PRICE,
@@ -19,12 +19,12 @@ const UPGRADE_BASE_PRICES := {
 	Upgrade.DART: DART_BASE_PRICE,
 	Upgrade.LAMP: LAMP_BASE_PRICE,
 }
-const UPGRADE_COST_MULTIPLIER := 1.5
+const UPGRADE_COST_MULTIPLIER := 2.0
 const DAMAGE_PER_UPGRADE := 0.5
 const LAMP_UPGRADE_SECONDS := 30.0
 
 # One free high-quality pack per night. Extra packs bought early-game are weaker.
-const BASE_FLUID_SECONDS := 100.0
+const BASE_FLUID_SECONDS := 120.0
 const FLICKER_THRESHOLD_SECONDS := 30.0
 
 signal state_changed(new_state: GameState)
@@ -45,6 +45,7 @@ var monsters_killed := 0
 var monsters_dragged := 0
 var total_money: float = 0
 var _upgrade_levels: Dictionary[Upgrade, int] = {}
+var shown_monster_hints: Dictionary[String, bool] = {}
 
 # Lamp oil for the current night, plus packs bought for the next one.
 var lighter_fluid_seconds: float = BASE_FLUID_SECONDS
@@ -57,8 +58,11 @@ var lamp_blackout := false
 func new_game() -> void:
 	night = 1
 	monsters_killed = 0
+	monsters_dragged = 0
 	total_money = 0
+	fade_from_black = false
 	_upgrade_levels.clear()
+	shown_monster_hints.clear()
 	stored_meat.clear()
 	meat_batches.clear()
 	purchased_fluid_seconds = 0.0

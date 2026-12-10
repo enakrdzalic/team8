@@ -76,3 +76,4 @@ func _on_next_pressed() -> void:
 	GameManager.fade_from_black = true
 	GameManager.set_state(GameManager.GameState.PLAYING)
 	SceneManager.change_scene(MAIN_SCENE)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN

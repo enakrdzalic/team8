@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpo7yr3c5nd8a"]
 
-[ext_resource type="Script" uid="uid://dv2iv8xoktsg6" path="res://UI/night_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://dv2iv8xoktsg6" path="res://UI/HUD/night_hud.gd" id="1_hud"]
 [ext_resource type="WwiseEvent" uid="uid://blq1de3ge8pfa" path="res://Wwise/resources/Event/{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}.tres" id="2_0t16h"]
 [ext_resource type="PackedScene" uid="uid://c2hl2wnsrr8n7" path="res://entities/items/heart.tscn" id="3_jqrec"]
 
@@ -105,7 +105,7 @@ offset_top = 70.0
 offset_right = 98.0
 offset_bottom = 118.0
 grow_horizontal = 2
-text = "End night"
+text = "[E] End night"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1420254601]
 anchors_preset = 15

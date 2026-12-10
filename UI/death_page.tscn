@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dj8g5g7rd1cal"]
+
+[ext_resource type="Script" uid="uid://60xgv45khk3j" path="res://UI/death_page.gd" id="1_6msxo"]
+[ext_resource type="WwiseEvent" uid="uid://cnww65fn13r57" path="res://Wwise/resources/Event/{9FE2468B-89EB-432A-AE89-F77F319CE2C7}.tres" id="2_d0lvn"]
+[ext_resource type="WwiseEvent" uid="uid://blq1de3ge8pfa" path="res://Wwise/resources/Event/{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}.tres" id="3_aot4c"]
+[ext_resource type="WwiseBank" uid="uid://bkestvr0rq8bk" path="res://Wwise/resources/SoundBank/{2A20D06E-CCD5-43BD-807E-9D3D62AED106}.tres" id="4_ui_bank"]
+
+[node name="DeathPage" type="Control" unique_id=2064080657]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6msxo")
+
+[node name="Background" type="ColorRect" parent="." unique_id=244403203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ReportScroll" type="ScrollContainer" parent="." unique_id=1690555844]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.25
+offset_top = -32.0
+offset_right = 122.25
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Message" type="Label" parent="ReportScroll" unique_id=668940374]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/line_spacing = 18
+theme_override_font_sizes/font_size = 32
+text = "You Dead"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="." unique_id=342210716]
+visible = false
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -180.0
+offset_right = 160.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BACK TO MAIN"
+
+[node name="AkBank" type="AkBank" parent="."]
+bank = ExtResource("4_ui_bank")
+load_on = 1
+unload_on = 3
+
+[node name="AkListener2D" type="AkListener2D" parent="."]
+
+[node name="UI_Typing" type="AkEvent2D" parent="." unique_id=404147819]
+event = ExtResource("2_d0lvn")
+
+[node name="UI_Click" type="AkEvent2D" parent="." unique_id=1124995803]
+event = ExtResource("3_aot4c")
