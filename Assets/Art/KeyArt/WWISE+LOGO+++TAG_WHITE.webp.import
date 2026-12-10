@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6gd7k0vyqvc8"
-path="res://.godot/imported/Key_art.png-65fe13ff4874b3d0d1f2ace900d410be.ctex"
+uid="uid://1vldvdypdam4"
+path="res://.godot/imported/WWISE+LOGO+++TAG_WHITE.webp-51989d963e01b4b0cabe91d561f2941f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/Key_art.png"
-dest_files=["res://.godot/imported/Key_art.png-65fe13ff4874b3d0d1f2ace900d410be.ctex"]
+source_file="res://Assets/Art/KeyArt/WWISE+LOGO+++TAG_WHITE.webp"
+dest_files=["res://.godot/imported/WWISE+LOGO+++TAG_WHITE.webp-51989d963e01b4b0cabe91d561f2941f.ctex"]
 
 [params]
 

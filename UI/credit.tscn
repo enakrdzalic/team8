@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://rbo03iq7x5t5"]
+
+[ext_resource type="WwiseBank" uid="uid://bkestvr0rq8bk" path="res://Wwise/resources/SoundBank/{2A20D06E-CCD5-43BD-807E-9D3D62AED106}.tres" id="1_exoo2"]
+[ext_resource type="Script" uid="uid://b1d83y5qyx584" path="res://UI/credit.gd" id="1_ymgfl"]
+[ext_resource type="WwiseEvent" uid="uid://blq1de3ge8pfa" path="res://Wwise/resources/Event/{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}.tres" id="2_ymgfl"]
+[ext_resource type="Texture2D" uid="uid://chx1dvbjbvhu3" path="res://Assets/Art/KeyArt/KEY ART_Without logo.png" id="3_w7wdd"]
+[ext_resource type="Texture2D" uid="uid://b5lxi24wiw68a" path="res://Assets/Art/KeyArt/Logo with hax.png" id="4_ykhdr"]
+[ext_resource type="Texture2D" uid="uid://dbqt2w2e3w2cj" path="res://Assets/Art/KeyArt/studio_logo_final.png" id="5_qlfym"]
+[ext_resource type="Texture2D" uid="uid://1vldvdypdam4" path="res://Assets/Art/KeyArt/WWISE+LOGO+++TAG_WHITE.webp" id="6_kv53c"]
+[ext_resource type="Texture2D" uid="uid://bq4a7a0r7m16a" path="res://Assets/Art/KeyArt/logo_vertical_monochrome_dark.png" id="7_wlh6w"]
+
+[node name="Credit" type="Control" unique_id=803544279]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ymgfl")
+
+[node name="AkBank" type="AkBank" parent="." unique_id=434565432]
+bank = ExtResource("1_exoo2")
+load_on = 1
+unload_on = 3
+
+[node name="AkListener2D" type="AkListener2D" parent="." unique_id=59471702]
+
+[node name="UI_Click" type="AkEvent2D" parent="." unique_id=2048834602]
+event = ExtResource("2_ymgfl")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1393359287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.06, 1)
+
+[node name="Button" type="Button" parent="." unique_id=2087881894]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -180.0
+offset_right = 120.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "EXIT"
+
+[node name="GameLogo" type="TextureRect" parent="." unique_id=1968176433]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.00006
+offset_top = 23.0
+offset_right = 1744.0
+offset_bottom = 1103.0
+grow_horizontal = 2
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("4_ykhdr")
+
+[node name="KeyArt" type="TextureRect" parent="." unique_id=593728266]
+visible = false
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_w7wdd")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1353448813]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -290.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=90406504]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=670545925]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "DEVELOP BY"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="StudioLogo" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=206192752]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+texture = ExtResource("5_qlfym")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1716814906]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "Lead Programmer: Paul Li    
+
+Programmer: Ena 
+
+Artist: Valentina Cortes Castellar
+
+Sound Design & Composition: Jesse Shin
+
+Original Game Design: Graham Hamilton
+
+Additional Game Design: Paul Li, Ena, Beckett Van Stralen, Valentina Cortes Castellar
+
+Producer: Beckett Van Stralen
+
+Writer: Beckett Van Stralen
+
+Marketing: Ena
+
+
+"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=849838315]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "POWER BY"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="WwiseLogo" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1947699384]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+texture = ExtResource("6_kv53c")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GodotLogo" type="TextureRect" parent="ScrollContainer/VBoxContainer" unique_id=1200444293]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+texture = ExtResource("7_wlh6w")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
