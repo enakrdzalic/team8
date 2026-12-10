@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bc31imvqqc5dw" path="res://PGC/enemy_spawn_zone.gd" id="15_2cqfq"]
 [ext_resource type="Script" uid="uid://x6omlk01yx3i" path="res://PGC/enemy_spawner.gd" id="16_074og"]
 [ext_resource type="Script" uid="uid://ctp1dd6nfq3i1" path="res://PGC/patrol_route.gd" id="16_yaehf"]
+[ext_resource type="PackedScene" path="res://UI/Menus/pause_menu.tscn" id="17_pause"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_82xsv"]
 atlas = ExtResource("8_cegan")
@@ -360,6 +361,11 @@ toggle_mode = true
 text = "Lamp"
 
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+layer = 127
+
+[node name="PauseMenu" parent="PauseLayer" instance=ExtResource("17_pause")]
 
 [node name="FadeIn" type="CanvasLayer" parent="." unique_id=884726410]
 layer = 128
