@@ -809,6 +809,8 @@ scale = Vector2(1.0000002, 1.0000002)
 callback_mode_method = 1
 libraries/ = SubResource("AnimationLibrary_qiwj3")
 
+[node name="Death" type="AkEvent2D" parent="." unique_id=771882553]
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackHitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_entered" from="DragHitbox" to="." method="_on_drag_hitbox_body_entered"]
