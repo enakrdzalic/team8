@@ -39,7 +39,7 @@ Enemy=""
 
 [gui]
 
-theme/custom_font="res://UI/fonts/Silkscreen-Regular.ttf"
+theme/custom_font="res://UI/Fonts/Silkscreen-Regular.ttf"
 
 [input]
 
