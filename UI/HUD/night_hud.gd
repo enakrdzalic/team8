@@ -1,8 +1,8 @@
 extends CanvasLayer
 
 const UIStyle = preload("res://UI/ui_style.gd")
-const MEAT_TEXTURE := preload("res://assets/art/items/Meat.png")
-const DART_TEXTURE := preload("res://assets/art/items/Dart.png")
+const MEAT_TEXTURE := preload("res://Assets/Art/Items/Meat.png")
+const DART_TEXTURE := preload("res://Assets/Art/Items/Dart.png")
 
 const RESULTS_SCENE := "res://UI/results.tscn"
 const FADE_SECONDS := 0.9

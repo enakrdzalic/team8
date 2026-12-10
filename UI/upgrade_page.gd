@@ -1,7 +1,7 @@
 extends Control
 
 const UIStyle = preload("res://UI/ui_style.gd")
-const PLAYER_SCENE = preload("res://entities/player/player.tscn")
+const PLAYER_SCENE = preload("res://Entities/Player/player.tscn")
 const MAIN_SCENE := "res://main.tscn"
 
 @onready var money_label: Label = $Label
