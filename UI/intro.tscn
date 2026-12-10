@@ -50,15 +50,20 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 160.0
-offset_top = 380.0
+offset_top = 91.0
 offset_right = -160.0
-offset_bottom = -240.0
+offset_bottom = -181.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
 theme_override_constants/line_spacing = 18
 theme_override_font_sizes/font_size = 32
-text = "I was just a butcher living in a simple town, before it got overrun with terrifying monsters that terrorize us after the sun goes down. In order to feed the people of this town, I have taken it upon myself to venture out and harvest their meat."
+text = "5 days ago, an oppressive darkness enveloped the town of Cleaveholm - and within it, terrifying unimaginable horrors thought only to exist in nightmares. 
+
+Those who managed to flee barricaded Cleaveholm's gates behind them. Those left behind hide in the safety of their homes, trapped and growing hungrier by the day. 
+
+Reeve Rainer, the town's only meat butcher, decides to stand up against the forces of darkness. Armed only with his butcher's cleaver, he ventures into the night to slay the roaming monstrosities, feed the hungry townsfolk, and find the source of evil which plagues his once peaceful town.
+"
 autowrap_mode = 3
 
 [node name="ContinueButton" type="Button" parent="." unique_id=1847264204]
@@ -71,9 +76,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -160.0
-offset_top = -148.0
+offset_top = -180.0
 offset_right = 160.0
-offset_bottom = -68.0
+offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Continue."

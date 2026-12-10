@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dct5mpp4jso88"]
+
+[ext_resource type="Script" uid="uid://deq1xaf22ot1c" path="res://Entities/Items/item_data.gd" id="1_5xokv"]
+[ext_resource type="Texture2D" uid="uid://b1p4faiybcvtk" path="res://Assets/Art/Items/Meat.png" id="2_i68n5"]
+
+[resource]
+script = ExtResource("1_5xokv")
+name = "Meat"
+texture = ExtResource("2_i68n5")
+metadata/_custom_type_script = "uid://deq1xaf22ot1c"

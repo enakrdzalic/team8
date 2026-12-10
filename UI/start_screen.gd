@@ -1,8 +1,10 @@
 extends Control
 
 const INTRO_SCENE := "res://UI/intro.tscn"
+const CREDIT_SCENE := "res://UI/credit.tscn"
 
 @onready var button: Button = $BeginButton
+@onready var credit_button: Button = $CreditButton
 
 
 func _ready() -> void:
@@ -45,3 +47,11 @@ func _panel(color: Color) -> StyleBoxFlat:
 	box.content_margin_top = 10
 	box.content_margin_bottom = 10
 	return box
+
+
+func _on_credit_button_pressed() -> void:
+	credit_button.disabled = true
+	$UI_Click.post_event()
+	await get_tree().create_timer(0.2).timeout
+	await get_tree().process_frame
+	SceneManager.change_scene(CREDIT_SCENE)

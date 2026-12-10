@@ -14,6 +14,7 @@ var _last_count := 0
 var _in_money := false
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	report.text = _build_report()
 	report.visible_characters = 0
 	UIStyle.apply_pixel_font(report, 32)
