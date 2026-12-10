@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://c6e8x4ehascf"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_MeatDrop_Main"
+id = 2990724912
+guid = "{2463F55F-2AEC-4931-A913-449331EC2384}"
+dummy = true

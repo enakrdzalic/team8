@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2hl2wnsrr8n7"]
 
-[ext_resource type="Texture2D" uid="uid://1xhhmdgioqj0" path="res://assets/art/items/hearts/heart_spritesheet_16x16.png" id="1_2207s"]
-[ext_resource type="Texture2D" uid="uid://b0mvsp7so0bvh" path="res://assets/art/items/hearts/heart_16x16.png" id="2_ofexs"]
+[ext_resource type="Texture2D" uid="uid://1xhhmdgioqj0" path="res://Assets/Art/items/hearts/heart_spritesheet_16x16.png" id="1_2207s"]
+[ext_resource type="Texture2D" uid="uid://b0mvsp7so0bvh" path="res://Assets/Art/items/hearts/heart_16x16.png" id="2_ofexs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2207s"]
 atlas = ExtResource("1_2207s")

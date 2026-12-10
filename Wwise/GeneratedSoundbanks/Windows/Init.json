@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{2DCF88E2-21FC-5C2F-DE25-D7F6FA1E62F3}",
+    "Hash": "{FF22552A-33A3-742C-BBB2-53F1F208608C}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -85,6 +85,14 @@
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Dying\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{88F9A1B6-ED8D-4D34-8861-8072D345456E}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "280002241",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Heart Beat\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{AB26CCD1-5E79-476E-B731-595D9C90DA7C}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       },
@@ -563,6 +571,20 @@
        "Custom": [
         {
          "Id": "91128888"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3060755425",
+      "Name": "Heart Beat",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Heart Beat",
+      "GUID": "{640A26F1-2BE7-4EBB-A24F-311F357D5E03}",
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "280002241"
         }
        ]
       }
@@ -1313,6 +1335,6 @@
     ]
    }
   ],
-  "FileHash": "{1B705F85-D4AA-2136-8EAA-9CE6081AAD82}"
+  "FileHash": "{9127CDA8-22D6-1F6A-E284-702893704367}"
  }
 }

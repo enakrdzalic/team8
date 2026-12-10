@@ -64,6 +64,8 @@ func _ready() -> void:
 	_refresh_meat(GameManager.collected_meat_count())
 	_refresh_end_button()
 	_display_hearts()
+	heart_list[0].get_child(0).frame_changed.connect(_on_last_heart_frame)   
+
 
 
 func _process(_delta: float) -> void:
@@ -302,3 +304,9 @@ func _on_health_changed(health: int) -> void:
 		heart_list[0].get_child(0).play("danger")
 	elif health > 1:
 		heart_list[0].get_child(0).play("idle")
+
+func _on_last_heart_frame() -> void:
+	var heart_sprite := heart_list[0].get_child(0) as AnimatedSprite2D
+	if heart_sprite.animation == &"danger":
+		if heart_sprite.frame == 1:
+			$HeartBeat.post_event()

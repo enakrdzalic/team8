@@ -21,6 +21,7 @@ namespace AK
         static const AkUniqueID PLAY_COINBAG_MAIN = 3715660239U;
         static const AkUniqueID PLAY_COINMACHINE_MAIN = 2921373780U;
         static const AkUniqueID PLAY_FOOTSTEP_MAIN = 1262687212U;
+        static const AkUniqueID PLAY_HEARTBEAT_MAIN = 1709678634U;
         static const AkUniqueID PLAY_HEAVYATTACK_MAIN = 396585373U;
         static const AkUniqueID PLAY_MA_MAIN = 3609265728U;
         static const AkUniqueID PLAY_MAINTHEME_MAIN = 1648885008U;
@@ -28,6 +29,7 @@ namespace AK
         static const AkUniqueID PLAY_MDAMAGE_MAIN = 1978162964U;
         static const AkUniqueID PLAY_MDRAG_MAIN = 2526232351U;
         static const AkUniqueID PLAY_MEAT_PICKUP_MAIN = 3400975630U;
+        static const AkUniqueID PLAY_MEATDROP_MAIN = 2990724912U;
         static const AkUniqueID PLAY_MOUSE_CLICK_MAIN = 1623423870U;
         static const AkUniqueID PLAY_MR_MAIN = 2346200585U;
         static const AkUniqueID PLAY_MS_MAIN = 1164316878U;
@@ -89,6 +91,7 @@ namespace AK
         static const AkUniqueID COIN = 3603273110U;
         static const AkUniqueID COMBAT_MUSIC = 1932095129U;
         static const AkUniqueID FOOTSTEPS = 2385628198U;
+        static const AkUniqueID HEART_BEAT = 3060755425U;
         static const AkUniqueID INSECT = 3534600765U;
         static const AkUniqueID INTRO_AMBINECE = 2093333966U;
         static const AkUniqueID MAIN_AUDIO_BUS = 2246998526U;

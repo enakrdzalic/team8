@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c2hl2wnsrr8n7" path="res://entities/items/heart.tscn" id="3_jqrec"]
 [ext_resource type="WwiseEvent" uid="uid://irkr86wra0p1" path="res://Wwise/resources/Event/{C7A49A8A-D789-4A72-AAE2-3845E682F025}.tres" id="7_j4jxe"]
 [ext_resource type="WwiseEvent" uid="uid://d1jq48d1suf3" path="res://Wwise/resources/Event/{8FEF6611-2D58-4D68-9727-21AFFD4EB53F}.tres" id="7_ra8bq"]
+[ext_resource type="WwiseEvent" uid="uid://dsjnv4y1dp3vf" path="res://Wwise/resources/Event/{31EE792E-CD2F-4856-AA6B-E5EC64950A6E}.tres" id="9_a20hg"]
 
 [node name="NightHud" type="CanvasLayer" unique_id=714248857]
 layer = 10
@@ -152,7 +153,6 @@ layout_mode = 2
 
 [node name="Heart" parent="HeartContainer/HeartRect" unique_id=1232686231 instance=ExtResource("3_jqrec")]
 position = Vector2(20, 20)
-animation = &"hit"
 frame_progress = 0.0
 
 [node name="PopupSound" type="AkEvent2D" parent="." unique_id=1123845280]
@@ -160,3 +160,6 @@ event = ExtResource("7_ra8bq")
 
 [node name="HintCloseSound" type="AkEvent2D" parent="." unique_id=1653945925]
 event = ExtResource("7_j4jxe")
+
+[node name="HeartBeat" type="AkEvent2D" parent="." unique_id=1302084091]
+event = ExtResource("9_a20hg")

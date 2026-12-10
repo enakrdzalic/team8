@@ -18,7 +18,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{356E334C-13E0-1DBB-6EF8-48DA92DAE04B}",
+    "Hash": "{507D8D76-6102-9970-BF09-F62970D88C88}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -62,6 +62,14 @@
       "Location": "Memory",
       "ShortName": "Alarm_SFX_01.wav",
       "CachePath": "E4/{E4204228-60A2-E1DE-22DC-5D52FD862498}.wem"
+     },
+     {
+      "Id": "62399090",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Meat_SFX_03.wav",
+      "CachePath": "EF/{EFE967FF-6E20-E5D8-599E-721A298BBA69}.wem"
      },
      {
       "Id": "86192214",
@@ -424,6 +432,14 @@
       "CachePath": "7A/{7A6EB096-E01C-F899-8439-B335D27DFC36}.wem"
      },
      {
+      "Id": "516298496",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Meat_SFX_01.wav",
+      "CachePath": "33/{33C47CC7-2E50-7A47-B0EF-484509184962}.wem"
+     },
+     {
       "Id": "530637610",
       "Language": "SFX",
       "Streaming": "false",
@@ -510,6 +526,14 @@
       "Location": "Memory",
       "ShortName": "Timer_SFX_01.wav",
       "CachePath": "A3/{A3BAAC9D-80C9-8A55-B7AE-201185D2291B}.wem"
+     },
+     {
+      "Id": "659317698",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Heart Beat_SFX_02.wav",
+      "CachePath": "FA/{FA647C9E-3EAA-85C2-74BC-F6EB8320D268}.wem"
      },
      {
       "Id": "665600931",
@@ -661,7 +685,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Monster Butcher_ Combat Music_Master2.wav",
-      "CachePath": "7A/{7A3588A7-F96D-E08B-D192-65AE132B7189}.wem"
+      "CachePath": "05/{054627DC-8120-50EF-72E6-4CF541087F85}.wem"
      },
      {
       "Id": "890214870",
@@ -678,6 +702,14 @@
       "Location": "Memory",
       "ShortName": "SFX\\SFX\\Monster\\Monster attack 2\\Monster Short Attack_SFX_07.wav",
       "CachePath": "67/{672EB00E-1A09-31F3-69C5-DF9BA9188F29}.wem"
+     },
+     {
+      "Id": "908201019",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Meat_SFX_02.wav",
+      "CachePath": "08/{08A3816D-5F02-E302-D8B3-CF4E38377470}.wem"
      },
      {
       "Id": "918236435",
@@ -953,6 +985,20 @@
       ]
      },
      {
+      "Id": "1709678634",
+      "Name": "Play_HeartBeat_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Heart Beat\\Play_HeartBeat_Main",
+      "GUID": "{31EE792E-CD2F-4856-AA6B-E5EC64950A6E}",
+      "DurationType": "OneShot",
+      "DurationMin": "1",
+      "DurationMax": "1",
+      "MediaRefs": [
+       {
+        "Id": "659317698"
+       }
+      ]
+     },
+     {
       "Id": "396585373",
       "Name": "Play_HeavyAttack_Main",
       "ObjectPath": "\\Events\\Default Work Unit\\Heavy Attack\\Play_HeavyAttack_Main",
@@ -1107,6 +1153,26 @@
       "MediaRefs": [
        {
         "Id": "619464142"
+       }
+      ]
+     },
+     {
+      "Id": "2990724912",
+      "Name": "Play_MeatDrop_Main",
+      "ObjectPath": "\\Events\\Default Work Unit\\Monster\\Play_MeatDrop_Main",
+      "GUID": "{2463F55F-2AEC-4931-A913-449331EC2384}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.25",
+      "DurationMax": "0.4453125",
+      "MediaRefs": [
+       {
+        "Id": "62399090"
+       },
+       {
+        "Id": "516298496"
+       },
+       {
+        "Id": "908201019"
        }
       ]
      },
@@ -1391,7 +1457,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{E9AB176F-A439-818E-32C5-7F949CA55C9D}",
+    "Hash": "{0F6229C1-908E-A739-98D4-4F0B7CD01870}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -1466,6 +1532,14 @@
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Monster\\Monster_Dying\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{88F9A1B6-ED8D-4D34-8861-8072D345456E}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "280002241",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Heart Beat\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{AB26CCD1-5E79-476E-B731-595D9C90DA7C}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       },
@@ -1944,6 +2018,20 @@
        "Custom": [
         {
          "Id": "91128888"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3060755425",
+      "Name": "Heart Beat",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Heart Beat",
+      "GUID": "{640A26F1-2BE7-4EBB-A24F-311F357D5E03}",
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "280002241"
         }
        ]
       }
@@ -2694,6 +2782,6 @@
     ]
    }
   ],
-  "FileHash": "{BB9D03E8-74F9-621B-350B-7AB1BF4851B0}"
+  "FileHash": "{1DB37277-1259-FE77-7E80-A9F7CB4864B0}"
  }
 }

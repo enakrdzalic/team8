@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://du68dvp5ugv2c" path="res://entities/player/flashlight.gd" id="5_flash"]
 [ext_resource type="Script" uid="uid://bl7qfwxtdrm5y" path="res://UI/night_mode.gd" id="6_night"]
 [ext_resource type="Texture2D" uid="uid://df5j57iwlgk66" path="res://Assets/Art/city_map.png" id="7_city"]
+[ext_resource type="WwiseEvent" uid="uid://c6e8x4ehascf" path="res://Wwise/resources/Event/{2463F55F-2AEC-4931-A913-449331EC2384}.tres" id="8_074og"]
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://maps/city_collision.gd" id="8_blocks"]
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/night_hud.tscn" id="10_hud"]
@@ -55,6 +56,10 @@ script = ExtResource("8_blocks")
 
 [node name="MeatDropZone" parent="." unique_id=2143283859 instance=ExtResource("13_meat")]
 position = Vector2(1484, 1657)
+
+[node name="MeatDrop" type="AkEvent2D" parent="MeatDropZone" unique_id=1875285616]
+event = ExtResource("8_074og")
+position = Vector2(-1484, -1657)
 
 [node name="Player" parent="." unique_id=1437222079 instance=ExtResource("1_ig7tw")]
 position = Vector2(1482, 1713.9999)

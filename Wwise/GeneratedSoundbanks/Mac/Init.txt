@@ -19,6 +19,7 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	2385628198	Footsteps			\Default Work Unit\Main Audio Bus\Character\Footsteps	
 	2564005774	Monster_Drag			\Default Work Unit\Main Audio Bus\Monster\Monster_Drag	
 	2775822200	Tranqillizer			\Default Work Unit\Main Audio Bus\SFX\Tranqillizer	
+	3060755425	Heart Beat			\Default Work Unit\Main Audio Bus\SFX\Heart Beat	
 	3063664761	Monster_Meat			\Default Work Unit\Main Audio Bus\Monster\Monster_Meat	
 	3422627564	Monster_Attack			\Default Work Unit\Main Audio Bus\Monster\Monster_Attack	
 	3497315283	Ambinece			\Default Work Unit\Main Audio Bus\Music\Ambinece	
@@ -43,6 +44,7 @@ Effect plug-ins	ID	Name	Type				Notes
 	166256790	Parametric EQ (Custom)	Wwise Parametric EQ			
 	200908385	Parametric EQ (Custom)	Wwise Parametric EQ			
 	257449546	Parametric EQ (Custom)	Wwise Parametric EQ			
+	280002241	Parametric EQ (Custom)	Wwise Parametric EQ			
 	283941630	Parametric EQ (Custom)	Wwise Parametric EQ			
 	329990254	Parametric EQ (Custom)	Wwise Parametric EQ			
 	378672191	Parametric EQ (Custom)	Wwise Parametric EQ			
