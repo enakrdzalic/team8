@@ -9,6 +9,7 @@
 [ext_resource type="WwiseEvent" uid="uid://tkqhmia7akgh" path="res://Wwise/resources/Event/{BD8E9E9A-7082-4BD4-BDA1-D52C940B1941}.tres" id="4_8fjmc"]
 [ext_resource type="WwiseEvent" uid="uid://bakidqpkpn8ah" path="res://Wwise/resources/Event/{2F14897B-45E4-4DC2-A861-68659BF21D7D}.tres" id="4_fkugw"]
 [ext_resource type="Texture2D" uid="uid://dp5b7ijhw04kj" path="res://Assets/Art/Player/walk_back_spritesheet.png" id="6_lub02"]
+[ext_resource type="WwiseEvent" uid="uid://w0e3sjpv5bhy" path="res://Wwise/resources/Event/{1D73FE61-C5BF-47B3-9911-A3EFA0A72693}.tres" id="9_bectd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ihd5t"]
 shader = ExtResource("3_qiwj3")
