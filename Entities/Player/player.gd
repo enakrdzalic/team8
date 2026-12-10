@@ -3,9 +3,16 @@ extends CharacterBody2D
 const ZoneCamera = preload("res://Maps/zone_camera.gd")
 const DEATH_SCENE := "res://UI/death_page.tscn"
 
-const HINT_SEE := "A monster!\n [J] Attack it with Space or use dart [K] to tranquilize it."
-const HINT_BUTCHER := "Attack 3 times\nto butcher the meat.\nBring it to the house to store it."
-const HINT_DRAG := "[Shift] Drag the sleeping monster to the house\nand store it to get more money from it."
+const HINT_SEE := "Press [J] to slay monsters with your cleaver\n
+or press [K] to shoot ranged sleep darts and put them to sleep."
+
+const HINT_BUTCHER := "Press J 3 times to butcher the monster and collect its meat."
+
+const HINT_DRAG := "Press [Shift] Drag the sleeping monster to the house\nand store it to get more money from it."
+
+const HINT_END_NIGHT := "A thoughtful retreat is a wise strategy.\n
+End your night to upgrade your equipment, enabling yourself to venture even farther into the darkness the next day."
+
 const BEAM_COVERAGE_NEEDED := 0.5
 
 signal dart_count_changed(count: int)
@@ -280,6 +287,7 @@ func monster_hint_text() -> String:
 	var saw_live := false
 	var saw_butcher := false
 	var saw_draggable := false
+	var retreat_hint := false
 	for node in get_tree().get_nodes_in_group(&"Enemy"):
 		if not is_instance_valid(node):
 			continue
@@ -295,7 +303,12 @@ func monster_hint_text() -> String:
 			saw_live = true
 		if node.has_method("sleep_hint") and node.sleep_hint():
 			saw_draggable = true
+	
+	if health == 1 or GameManager.lighter_fluid_seconds < 30.0:
+		retreat_hint = true
 
+	if retreat_hint and not GameManager.shown_monster_hints.has(HINT_END_NIGHT):
+		return HINT_END_NIGHT
 	if saw_butcher and not GameManager.shown_monster_hints.has(HINT_BUTCHER):
 		return HINT_BUTCHER
 	if saw_live and not GameManager.shown_monster_hints.has(HINT_SEE):

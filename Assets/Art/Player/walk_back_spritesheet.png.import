@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mvmqq4k00hlm"
-path="res://.godot/imported/keyart.png-367f51ec9efb507a4758209817ade342.ctex"
+uid="uid://dp5b7ijhw04kj"
+path="res://.godot/imported/walk_back_spritesheet.png-8395588b983fa69d454284122c33649e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/keyart.png"
-dest_files=["res://.godot/imported/keyart.png-367f51ec9efb507a4758209817ade342.ctex"]
+source_file="res://Assets/Art/Player/walk_back_spritesheet.png"
+dest_files=["res://.godot/imported/walk_back_spritesheet.png-8395588b983fa69d454284122c33649e.ctex"]
 
 [params]
 
