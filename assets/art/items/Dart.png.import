@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwc80h65pnhf3"
-path="res://.godot/imported/Dart.png-590bdca233ddaa8df5f01dd7415ddc88.ctex"
+path="res://.godot/imported/Dart.png-3d0c13b3dc5d75df07dac41f0a583b2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/items/Dart.png"
-dest_files=["res://.godot/imported/Dart.png-590bdca233ddaa8df5f01dd7415ddc88.ctex"]
+source_file="res://Assets/Art/items/Dart.png"
+dest_files=["res://.godot/imported/Dart.png-3d0c13b3dc5d75df07dac41f0a583b2a.ctex"]
 
 [params]
 
