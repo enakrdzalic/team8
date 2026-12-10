@@ -21,4 +21,4 @@ func enter() -> void:
 func exit() -> void:
 	var sprite := enemy.get_node("AnimatedSprite2D") as AnimatedSprite2D
 	sprite.stop()
-	enemy.get_node("Monster_Sleep").post_event()
+	enemy.get_node("Monster_Sleep").stop_event()

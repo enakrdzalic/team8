@@ -11,6 +11,7 @@ var player: CharacterBody2D
 
 func enter():
 	player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
+	join_combat()
 
 func physicsUpdate(delta: float) -> void:
 	if enemy.health <= 0:
@@ -29,9 +30,7 @@ func physicsUpdate(delta: float) -> void:
 
 	var offset = player.global_position - enemy.global_position
 	var distance = offset.length()
-	if distance > music_range:
-		leave_combat()
-	elif distance < music_range * 0.75:
+	if distance < music_range * 0.75:
 		join_combat()
 
 	# if distance > lose_range:

@@ -2,7 +2,13 @@ extends Control
 
 const UIStyle = preload("res://UI/ui_style.gd")
 
-const STORY := "I was just a butcher living in a simple town, before it got overrun with terrifying monsters that terrorize us after the sun goes down. In order to feed the people of this town, I have taken it upon myself to venture out and harvest their meat."
+const STORY := "
+5 days ago, an oppressive darkness enveloped the town of Cleaveholm - and within it, terrifying unimaginable horrors thought only to exist in nightmares. 
+
+Those who managed to flee barricaded Cleaveholm's gates behind them. Those left behind hide in the safety of their homes, trapped and growing hungrier by the day. 
+
+Reeve Rainer, the town's only meat butcher, decides to stand up against the forces of darkness. Armed only with his butcher's cleaver, he ventures into the night to slay the roaming monstrosities, feed the hungry townsfolk, and find the source of evil which plagues his once peaceful town.
+"
 const MAIN_SCENE := "res://main.tscn"
 const CHAR_SECONDS := 0.036
 
@@ -60,6 +66,8 @@ func _on_continue_pressed() -> void:
 	GameManager.fade_from_black = true
 	GameManager.set_state(GameManager.GameState.PLAYING)
 	SceneManager.change_scene(MAIN_SCENE)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
 func _process(_delta: float) -> void:
 	var count := story.visible_characters
 	if count > _last_count:

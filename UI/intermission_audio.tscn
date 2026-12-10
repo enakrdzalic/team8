@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="WwiseBank" uid="uid://bkestvr0rq8bk" path="res://Wwise/resources/SoundBank/{2A20D06E-CCD5-43BD-807E-9D3D62AED106}.tres" id="1_bank"]
+[ext_resource type="WwiseEvent" uid="uid://bxo05pxmgfcum" path="res://Wwise/resources/Event/{A3E8C926-611F-4890-BFA9-FF6CCC007383}.tres" id="2_music"]
+
+[node name="IntermissionAudio" type="Node"]
+
+[node name="AkBank" type="AkBank" parent="."]
+bank = ExtResource("1_bank")
+load_on = 1
+unload_on = 3
+
+[node name="AkListener2D" type="AkListener2D" parent="."]
+
+[node name="Intro_Music" type="AkEvent2D" parent="."]
+event = ExtResource("2_music")
+trigger_on = 2
+stop_on = 3

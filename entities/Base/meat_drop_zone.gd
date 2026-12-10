@@ -2,7 +2,6 @@ extends Area2D
 
 @onready var meat_label: Label = $Label
 
-
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
@@ -34,3 +33,4 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _update_label() -> void:
 	meat_label.text = "Meat: %d" % GameManager.stored_meat.size()
+

@@ -175,11 +175,8 @@ guid = "{C1B05901-0E16-41C1-854A-FECA2D37F3D8}"
 id = 1069431850
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_26l8v"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Character"
 children = [SubResource("WwiseTreeObject_o7sea"), SubResource("WwiseTreeObject_lrto0"), SubResource("WwiseTreeObject_i5cxa"), SubResource("WwiseTreeObject_ptp8y")]
-type = 2
 name = "Character"
-guid = "{8250EBB7-3115-4BA7-9207-F9FE0004FEAF}"
 id = 436743010
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hir8t"]
@@ -204,11 +201,8 @@ guid = "{CF5726ED-48D3-4F32-8043-F976149FFF1E}"
 id = 2093333966
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_hssb3"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\Music"
 children = [SubResource("WwiseTreeObject_hir8t"), SubResource("WwiseTreeObject_viedb"), SubResource("WwiseTreeObject_bq6kk")]
-type = 2
 name = "Music"
-guid = "{C6D62AA5-F279-4DEC-A95B-A73152DB1AC1}"
 id = 3991942870
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_0g3k4"]
@@ -254,11 +248,8 @@ guid = "{9844AF66-C830-450F-86AF-60EB3A6BF624}"
 id = 1599183472
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_0hqp2"]
-path = "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX"
 children = [SubResource("WwiseTreeObject_0g3k4"), SubResource("WwiseTreeObject_5ppdk"), SubResource("WwiseTreeObject_l65hi"), SubResource("WwiseTreeObject_63ewg"), SubResource("WwiseTreeObject_myib7"), SubResource("WwiseTreeObject_gv40o")]
-type = 2
 name = "SFX"
-guid = "{E23ACF8A-C5A4-4085-9D98-63162E87A5DC}"
 id = 393239870
 
 [sub_resource type="WwiseTreeObject" id="WwiseTreeObject_h61g6"]

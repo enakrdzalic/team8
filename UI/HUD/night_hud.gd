@@ -32,12 +32,14 @@ const HINT_SLIDE_PX := 36.0
 
 var _ending := false
 var _player: Node2D
-var _last_toasted := ""
 var _hint_tween: Tween
 var _hint_rest_offset_left := 0.0
 var _hint_rest_offset_right := 0.0
 var _toast_id := 0
 var _toast_busy := false
+var can_end := false
+
+var heart_list : Array[TextureRect] = []
 
 
 func _ready() -> void:
@@ -54,17 +56,22 @@ func _ready() -> void:
 	GameManager.meat_gathered.connect(_on_meat_gathered)
 	_player = get_tree().get_first_node_in_group(&"Player") as Node2D
 	_player.dart_count_changed.connect(_on_dart_count_changed)
+	_player.health_changed.connect(_on_health_changed)
 	_refresh_dart(_player.max_dart_count)
 	_hint_rest_offset_left = hint_popup.offset_left
 	_hint_rest_offset_right = hint_popup.offset_right
 	_refresh_fluid()
 	_refresh_meat(GameManager.collected_meat_count())
 	_refresh_end_button()
+	_display_hearts()
 
 
 func _process(_delta: float) -> void:
 	_refresh_fluid()
 	_poll_hint_toast()
+
+	if Input.is_action_pressed("confirm") and can_end:
+		_on_end_night_pressed()
 
 
 func _on_fluid_changed(_remaining: float, _maximum: float) -> void:
@@ -152,10 +159,9 @@ func _on_home_changed(_at_home: bool) -> void:
 
 
 func _refresh_end_button() -> void:
-	var can_end := GameManager.player_at_home and not _ending
+	can_end = GameManager.player_at_home and not _ending
 	end_button.visible = can_end
 	end_button.disabled = not can_end
-
 
 func _style_fluid_label(target: Label) -> void:
 	UIStyle.apply_pixel_font(target, 26)
@@ -199,7 +205,7 @@ func _style_hint_popup() -> void:
 
 
 func _poll_hint_toast() -> void:
-	if _ending:
+	if _ending or _toast_busy:
 		return
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"Player") as Node2D
@@ -207,13 +213,13 @@ func _poll_hint_toast() -> void:
 		return
 
 	var text: String = _player.monster_hint_text()
-	if text.is_empty() or text == _last_toasted:
+	if text.is_empty():
 		return
 	_show_hint_toast(text)
 
 
 func _show_hint_toast(text: String) -> void:
-	_last_toasted = text
+	GameManager.shown_monster_hints[text] = true
 	_toast_id += 1
 	var id := _toast_id
 	_toast_busy = true
@@ -276,3 +282,23 @@ func _on_end_night_pressed() -> void:
 func _show_results() -> void:
 	GameManager.finish_night()
 	SceneManager.change_scene(RESULTS_SCENE)
+
+
+func _display_hearts() -> void:
+	var heart_container: HBoxContainer = $HeartContainer
+	var heart_base_rect: TextureRect = $HeartContainer/HeartRect
+	for heart_number in range(_player.health):
+		var heart := heart_base_rect.duplicate() as TextureRect
+		heart.name = "Heart%d" % heart_number
+		heart.show()
+		heart_container.add_child(heart)
+		heart_list.append(heart)
+
+func _on_health_changed(health: int) -> void:
+	var last_heart_sprite = heart_list[health].get_child(0) as AnimatedSprite2D
+	last_heart_sprite.play("hit")
+
+	if health == 1:
+		heart_list[0].get_child(0).play("danger")
+	elif health > 1:
+		heart_list[0].get_child(0).play("idle")

@@ -5,10 +5,10 @@ const ZoneCamera = preload("res://maps/zone_camera.gd")
 
 signal butchered
 
-@export var health : int = 5
+@export var health: float = 5.0
 
 var is_dead := false
-var damage_after_death := 0
+var damage_after_death := 0.0
 var home_zone := -1
 var pursuit_zone := -1
 var quality :int = 1
@@ -19,7 +19,7 @@ var current_patrol_index: int = 0
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var state_machine := $StateMachine
-@onready var lable := $Label
+@onready var label := $Label
 
 # Rough footprint used when testing how much of the body sits in the lamp beam.
 const BEAM_HALF_EXTENTS := Vector2(22, 20)
@@ -63,6 +63,9 @@ func mark_dead() -> void:
 func can_be_dragged() -> bool:
 	return is_dead or state_machine.current_state is EnemySleep
 
+func sleep_hint() -> bool:
+	return state_machine.current_state is EnemySleep
+
 func get_zone_away_from_home() -> int:
 	if home_zone == -1 or not is_instance_valid(zone_camera):
 		return -1
@@ -72,7 +75,7 @@ func get_zone_away_from_home() -> int:
 	return zone
 
 func _physics_process(_delta: float) -> void:
-	lable.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
+	label.text = "Q: " + str(quality) + " " + "F: " + str(freshness)
 	if is_dead:
 		return
 
@@ -87,7 +90,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage(damage: int, player: Node2D) -> void:
+func take_damage(damage: float, player: Node2D) -> void:
 	var state = state_machine.current_state
 	if is_dead:
 		if state is EnemyDie and damage > 0 and damage_after_death < state.butchering_hit_count:
@@ -113,7 +116,7 @@ func take_damage(damage: int, player: Node2D) -> void:
 		print("Enemy health: " + str(health))
 		$HitFlashAnime.play("hit")
 
-	if state is EnemySleep:
+	if damage > 0 and (state is EnemySleep or state is EnemyPatrol):
 		if health <= 0:
 			state.Transitioned.emit(state, "EnemyDie")
 		else:
@@ -142,7 +145,10 @@ func advance_patrol_target() -> void:
 	) % patrol_points.size()
 
 func needs_butcher() -> bool:
+	var player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 	if not is_dead:
+		return false
+	if GameManager.meat_batches.size() >= player.max_meat_count:
 		return false
 	var state = state_machine.current_state
 	return state is EnemyDie and damage_after_death < state.butchering_hit_count

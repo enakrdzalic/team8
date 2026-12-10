@@ -13,6 +13,7 @@ func enter() -> void:
 	print("dead")
 
 	enemy.quality = enemy.quality / 2
+	enemy.freshness = enemy.freshness - 0.1
 
 	enemy.mark_dead()
 	var sprite := enemy.get_node("AnimatedSprite2D") as AnimatedSprite2D

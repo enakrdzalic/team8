@@ -6,9 +6,9 @@ const BEAM_REACH := 120.0
 const GLOW_RADIUS := 36.0
 
 @export_range(1.0, 30.0, 0.5) var turn_speed: float = 20.0
+@export_range(0.0, 1.0, 0.05) var texture_detail_strength: float = 0.35
 # Base lamp brightness. Flicker multiplies this, like a real oil flame.
 const BASE_ENERGY := 1.55
-const BASE_COLOR := Color(1.0, 0.96, 0.86)
 
 var glow_enabled := false
 var was_enabled := false
@@ -16,7 +16,7 @@ var was_enabled := false
 # The body sits inside the back of the beam, the same way the reference lantern
 # wraps the character, and the bright pool is the stretch of ground in front.
 const CH := 36.0
-const BACK := -1.0
+const BACK := -0.6
 const FRONT := 2.8
 
 # Oil-lamp flicker: mostly steady, then short flutter bursts that deepen
@@ -28,15 +28,16 @@ var _event_intensity := 0.0
 var _dip_phase := 0.0
 var _idle_phase := 0.0
 var _energy_mul := 1.0
+var _base_color: Color
 
 
 func _ready() -> void:
 	# Cancels the player's scale of 2 so texture pixels map 1:1 with world pixels.
 	scale = Vector2.ONE * 0.5
-	texture = _make_beam_texture()
+	texture = _make_beam_texture(texture)
 	texture_scale = 64.0 / CH
 	energy = BASE_ENERGY
-	color = BASE_COLOR
+	_base_color = color
 	blend_mode = Light2D.BLEND_MODE_ADD
 	enabled = false
 	_schedule_next_event(true)
@@ -44,7 +45,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if enabled and not was_enabled:
-		$Torch_SFX.post_event()
 		print("TORCH ON")
 	was_enabled = enabled
 
@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 	# if not enabled:
 	# 	_energy_mul = 1.0
 	# 	energy = BASE_ENERGY
-	# 	color = BASE_COLOR
+	# 	color = _base_color
 	# 	return
 	# var facing: Variant = body.get("last_direction")
 	# var aim := Vector2.RIGHT
@@ -73,7 +73,12 @@ func _process(delta: float) -> void:
 	energy = BASE_ENERGY * _energy_mul
 	# Cooler / thinner when the flame dips, warmer when it recovers.
 	var warmth := lerpf(0.78, 1.0, clampf((_energy_mul - 0.35) / 0.65, 0.0, 1.0))
-	color = Color(BASE_COLOR.r, BASE_COLOR.g * warmth, BASE_COLOR.b * (0.85 + 0.15 * warmth))
+	color = Color(
+		_base_color.r,
+		_base_color.g * warmth,
+		_base_color.b * (0.85 + 0.15 * warmth),
+		_base_color.a,
+	)
 
 
 func set_flicker_strength(strength: float) -> void:
@@ -158,15 +163,27 @@ func _schedule_next_event(initial: bool) -> void:
 	_next_event_in = 0.05 if initial else randf_range(min_gap, max_gap)
 
 
-func _make_beam_texture() -> Texture2D:
+func _make_beam_texture(detail_texture: Texture2D) -> Texture2D:
 	var size := 256
 	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var detail: Image
+	if detail_texture != null and texture_detail_strength > 0.0:
+		detail = detail_texture.get_image()
+		if detail != null and (detail.is_empty() or (detail.is_compressed() and detail.decompress() != OK)):
+			detail = null
+		if detail != null:
+			detail.resize(size, size, Image.INTERPOLATE_BILINEAR)
+
 	var origin := Vector2(size * 0.5, size * 0.5)
 	for y in size:
 		for x in size:
 			var p := (Vector2(x + 0.5, y + 0.5) - origin) / CH
 			var light := _shade(p.x, p.y)
-			image.set_pixel(x, y, Color(light, light, light, light))
+			var pixel := Color(light, light, light, light)
+			if detail != null:
+				var textured_pixel := pixel * detail.get_pixel(x, y)
+				pixel = pixel.lerp(textured_pixel, texture_detail_strength)
+			image.set_pixel(x, y, pixel)
 	return ImageTexture.create_from_image(image)
 
 

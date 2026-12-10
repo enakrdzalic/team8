@@ -1,20 +1,24 @@
 extends CharacterBody2D
 
 const ZoneCamera = preload("res://maps/zone_camera.gd")
+const DEATH_SCENE := "res://UI/death_page.tscn"
 
-const HINT_SEE := "A monster!\nKill it with Space."
-const HINT_BUTCHER := "Attack again\nto butcher the meat."
+const HINT_SEE := "A monster!\n [J] Attack it with Space or use dart [K] to tranquilize it."
+const HINT_BUTCHER := "Attack 3 times\nto butcher the meat.\nBring it to the house to store it."
+const HINT_DRAG := "[Shift] Drag the sleeping monster to the house\nand store it to get more money from it."
 const BEAM_COVERAGE_NEEDED := 0.5
 
 signal dart_count_changed(count: int)
+signal health_changed(health: int)
 
 @export var SPEED = 300.0
-@export var weapon_damage : int = 1
+@export var weapon_damage: float = 1.0
 @export var health: int = 5
 @export var move_factor: float = 2
 @export var camera_zoom_factor: float = 2
 
 @export_category("Resource")
+@export var HudScene: PackedScene
 @export var Dart: PackedScene
 @export var max_meat_count : int = 3
 @export var max_dart_count : int = 3
@@ -28,7 +32,7 @@ var dragged_body: Node2D = null
 var dragged_body_parent: Node = null
 var drag_axis := Vector2.ZERO
 var drag_sound_playing := false
-var dart_count = max_dart_count
+var dart_count: int
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
@@ -37,6 +41,10 @@ var flashlight: PointLight2D
 
 
 func _ready() -> void:
+	health += GameManager.upgrade_level(GameManager.Upgrade.HEALTH)
+	weapon_damage += GameManager.upgrade_level(GameManager.Upgrade.DAMAGE) * GameManager.DAMAGE_PER_UPGRADE
+	max_dart_count += GameManager.upgrade_level(GameManager.Upgrade.DART)
+	dart_count = max_dart_count
 	hitbox_offset = $AttackHitbox.position
 	$AnimatedSprite2D.frame_changed.connect(_on_frame_changed)
 	flashlight = get_node_or_null("Flashlight") as PointLight2D
@@ -201,10 +209,14 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		body.take_damage(weapon_damage, self)
 
 func take_damage(damage: int, attacker: Node2D) -> void:
-	# health = maxi(0, health - damage)
-	print("player get damage: " + str(damage) + " from " + str(attacker.name))
-	$HitFlashAnime.play("hit")
-
+	if health > 0:
+		health = maxi(0, health - damage)
+		print("player get damage: " + str(damage) + " from " + str(attacker.name))
+		$HitFlashAnime.play("hit")
+		emit_signal("health_changed", health)
+		if health == 0:
+			GameManager.set_state(GameManager.GameState.GAME_OVER)
+			SceneManager.change_scene_with_death_fade.call_deferred(DEATH_SCENE)
 
 func _on_drag_hitbox_body_entered(body: Node2D) -> void:
 	if not is_dragging or is_instance_valid(dragged_body) or body == self:
@@ -267,6 +279,7 @@ func monster_hint_text() -> String:
 
 	var saw_live := false
 	var saw_butcher := false
+	var saw_draggable := false
 	for node in get_tree().get_nodes_in_group(&"Enemy"):
 		if not is_instance_valid(node):
 			continue
@@ -280,9 +293,13 @@ func monster_hint_text() -> String:
 			saw_butcher = true
 		elif not bool(node.get("is_dead")):
 			saw_live = true
+		if node.has_method("sleep_hint") and node.sleep_hint():
+			saw_draggable = true
 
-	if saw_butcher:
+	if saw_butcher and not GameManager.shown_monster_hints.has(HINT_BUTCHER):
 		return HINT_BUTCHER
-	if saw_live:
+	if saw_live and not GameManager.shown_monster_hints.has(HINT_SEE):
 		return HINT_SEE
+	if saw_draggable and not GameManager.shown_monster_hints.has(HINT_DRAG):
+		return HINT_DRAG
 	return ""
