@@ -55,7 +55,6 @@ var purchased_fluid_seconds: float = 0.0
 var player_at_home := false
 var lamp_blackout := false
 
-
 func new_game() -> void:
 	night = 1
 	monsters_killed = 0

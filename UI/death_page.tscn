@@ -65,7 +65,7 @@ offset_right = 160.0
 offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "BACK TO MAIN"
+text = "Main Menu"
 
 [node name="AkBank" type="AkBank" parent="." unique_id=1986494206]
 bank = ExtResource("4_ui_bank")
