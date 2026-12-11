@@ -26,7 +26,6 @@ func _input(event: InputEvent) -> void:
 		GameManager.set_state(GameManager.GameState.PAUSED)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		show()
-		resume_button.grab_focus()
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -37,7 +36,7 @@ func _resume_game() -> void:
 	resume_button.release_focus()
 	quit_button.release_focus()
 	hide()
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Input.mouse_mode = previous_mouse_mode
 	GameManager.set_state(GameManager.GameState.PLAYING)
 
 

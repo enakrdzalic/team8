@@ -288,7 +288,7 @@ func _deposit_all_loot() -> void:
 func _on_store_loot_pressed() -> void:
 	if not can_store:
 		return
-	$UI_Click.post_event()
+	$MeatDeposit.post_event()
 	_deposit_all_loot()
 	_refresh_home_actions()
 
@@ -488,6 +488,7 @@ func _pause_for_hint() -> void:
 		return
 	get_tree().paused = true
 	_hint_paused_tree = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _resume_after_hint() -> void:
@@ -498,6 +499,7 @@ func _resume_after_hint() -> void:
 	if GameManager.current_state == GameManager.GameState.PAUSED:
 		return
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
 func _kill_hint_tweens() -> void:
@@ -532,8 +534,8 @@ func _show_hint_toast(text: String) -> void:
 	_toast_id += 1
 	var id := _toast_id
 	_toast_busy = true
-  
-  $PopupSound.post_event()
+
+	$PopupSound.post_event()
 	_kill_hint_tweens()
 	_pause_for_hint()
 	hint_label.text = text
