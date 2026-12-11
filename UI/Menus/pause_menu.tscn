@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ctusc075qlp2x"]
+
+[ext_resource type="Script" uid="uid://bxqa8qlnkygu4" path="res://UI/Menus/pause_menu.gd" id="1_pause"]
+[ext_resource type="WwiseBank" uid="uid://bkestvr0rq8bk" path="res://Wwise/resources/SoundBank/{2A20D06E-CCD5-43BD-807E-9D3D62AED106}.tres" id="2_a0cxc"]
+[ext_resource type="WwiseEvent" uid="uid://blq1de3ge8pfa" path="res://Wwise/resources/Event/{0A45503A-1FB9-4661-A4B6-8EF5E78F111D}.tres" id="3_t3ht7"]
+
+[node name="PauseMenu" type="Control" unique_id=573246298]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Background" type="ColorRect" parent="." unique_id=345407655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.53333336)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1942522258]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -76.0
+offset_right = 180.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=127577512]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer" unique_id=766032650]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "Resume Game"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=879123195]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "Quit to Title"
+
+[node name="AkBank" type="AkBank" parent="." unique_id=1189643486]
+bank = ExtResource("2_a0cxc")
+load_on = 1
+unload_on = 3
+
+[node name="AkListener2D" type="AkListener2D" parent="." unique_id=342060400]
+
+[node name="UI_Click" type="AkEvent2D" parent="." unique_id=859586403]
+event = ExtResource("3_t3ht7")

@@ -83,6 +83,7 @@ offset_right = 934.0
 offset_bottom = -973.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "CREDIT"
+theme_override_font_sizes/font_size = 20
+text = "Credits"
 
 [connection signal="pressed" from="CreditButton" to="." method="_on_credit_button_pressed"]

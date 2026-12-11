@@ -31,28 +31,29 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ReportScroll" type="ScrollContainer" parent="." unique_id=874528762]
+[node name="ReportCenter" type="CenterContainer" parent="." unique_id=874528762]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 160.0
-offset_top = 88.0
-offset_right = -160.0
-offset_bottom = -260.0
+offset_left = 120.0
+offset_top = 40.0
+offset_right = -120.0
+offset_bottom = -220.0
 grow_horizontal = 2
 grow_vertical = 2
-horizontal_scroll_mode = 0
+mouse_filter = 2
 
-[node name="Report" type="Label" parent="ReportScroll" unique_id=1014652199]
+[node name="Report" type="Label" parent="ReportCenter" unique_id=1014652199]
 texture_filter = 1
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
 theme_override_constants/line_spacing = 18
 theme_override_font_sizes/font_size = 32
 text = "Night complete"
-autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 0
 
 [node name="Coin" type="AkEvent2D" parent="." unique_id=258527622]
 event = ExtResource("6_7fh73")
@@ -62,17 +63,17 @@ event = ExtResource("7_51b7j")
 
 [node name="NextButton" type="Button" parent="." unique_id=1221963051]
 visible = false
-custom_minimum_size = Vector2(320, 72)
+custom_minimum_size = Vector2(420, 72)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -160.0
+offset_left = -210.0
 offset_top = -180.0
-offset_right = 160.0
+offset_right = 210.0
 offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "GO TO UPGRADES"
+text = "GO TO UPGRADES [Space]"

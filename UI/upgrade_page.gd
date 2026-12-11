@@ -37,7 +37,20 @@ func _ready() -> void:
 		button.add_theme_color_override("font_disabled_color", Color(UIStyle.CREAM, 0.55))
 		button.pressed.connect(_on_upgrade_pressed.bind(upgrade))
 	_refresh_shop()
+	next_button.text = "Next Night [Space]"
 	next_button.grab_focus()
+
+
+func _input(event: InputEvent) -> void:
+	if not event.is_pressed() or event.is_echo() or next_button.disabled:
+		return
+	if not (event.is_action_pressed("dismiss_hint") or event.is_action_pressed("ui_accept")):
+		return
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus != null and focus != next_button:
+		return
+	get_viewport().set_input_as_handled()
+	_on_next_pressed()
 
 
 func _refresh_shop() -> void:
@@ -70,10 +83,12 @@ func _on_upgrade_pressed(upgrade: GameManager.Upgrade) -> void:
 
 
 func _on_next_pressed() -> void:
+	if next_button.disabled:
+		return
 	next_button.disabled = true
 	$UI_Click.post_event()
 	GameManager.start_next_night()
 	GameManager.fade_from_black = true
 	GameManager.set_state(GameManager.GameState.PLAYING)
 	SceneManager.change_scene(MAIN_SCENE)
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

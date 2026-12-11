@@ -33,6 +33,7 @@ signal lighter_fluid_depleted
 signal player_home_changed(at_home: bool)
 signal meat_count_changed(count: int)
 signal meat_gathered(world_position: Vector2, count: int)
+signal storage_changed(meat_count: int, monster_count: int)
 
 var current_state: GameState = GameState.MAIN_MENU
 var fade_from_black := false
@@ -69,6 +70,7 @@ func new_game() -> void:
 	player_at_home = false
 	_refill_lighter_fluid()
 	meat_count_changed.emit(0)
+	_emit_storage_changed()
 
 
 func record_kill() -> void:
@@ -76,19 +78,50 @@ func record_kill() -> void:
 
 
 func deposit_meat() -> void:
+	if meat_batches.is_empty():
+		return
 	stored_meat.append_array(meat_batches)
 	meat_batches.clear()
 	print("Deposited meat. Total stored: %d" % stored_meat.size())
 	for batch in stored_meat:
-		print("Batch quality: %d, freshness: %.2f" % [batch.quality, batch.freshness])
+		print("Batch quality: %d, freshness: %.2f, source: %s" % [batch.quality, batch.freshness, batch.source])
 	meat_count_changed.emit(collected_meat_count())
+	_emit_storage_changed()
+
+
+func store_dragged_monster(batch: MeatData) -> void:
+	batch.source = MeatData.Source.DRAGGED
+	stored_meat.append(batch)
+	monsters_dragged += 1
+	_emit_storage_changed()
 
 
 func collected_meat_count() -> int:
 	return meat_batches.size()
 
 
+func stored_butchered_count() -> int:
+	var n := 0
+	for batch in stored_meat:
+		if batch.source == MeatData.Source.BUTCHERED:
+			n += 1
+	return n
+
+
+func stored_monster_count() -> int:
+	var n := 0
+	for batch in stored_meat:
+		if batch.source == MeatData.Source.DRAGGED:
+			n += 1
+	return n
+
+
+func _emit_storage_changed() -> void:
+	storage_changed.emit(stored_butchered_count(), stored_monster_count())
+
+
 func gather_meat(batch: MeatData, world_position: Vector2) -> void:
+	batch.source = MeatData.Source.BUTCHERED
 	meat_batches.append(batch)
 	var count := collected_meat_count()
 	meat_count_changed.emit(count)
@@ -114,6 +147,7 @@ func start_next_night() -> void:
 	player_at_home = false
 	_refill_lighter_fluid()
 	meat_count_changed.emit(0)
+	_emit_storage_changed()
 
 
 func set_player_at_home(at_home: bool) -> void:
