@@ -9,10 +9,12 @@ const CREDIT_SCENE := "res://UI/credit.tscn"
 
 
 func _ready() -> void:
-	_style_button(button)
-	_style_button(quit_button)
+	_style_button(button, 28)
+	_style_button(credit_button, 20)
+	_style_button(quit_button, 20)
 	button.pressed.connect(_on_begin_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+
 
 func _on_begin_pressed() -> void:
 	button.disabled = true
@@ -31,8 +33,8 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 
-func _style_button(target: Button) -> void:
-	target.add_theme_font_size_override("font_size", 28)
+func _style_button(target: Button, font_size: int = 28) -> void:
+	target.add_theme_font_size_override("font_size", font_size)
 	target.add_theme_color_override("font_color", Color(0.96, 0.94, 0.88))
 	target.add_theme_color_override("font_hover_color", Color.WHITE)
 	target.add_theme_color_override("font_pressed_color", Color.WHITE)
