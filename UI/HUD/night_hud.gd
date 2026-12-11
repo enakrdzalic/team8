@@ -14,7 +14,29 @@ const HINT_FADE_IN := 0.25
 const HINT_HOLD := 10.0
 const HINT_FADE_OUT := 0.4
 
-const START_CAPTION := "The townsfolk are starving.\nI should head out and find some monsters."
+const START_CAPTIONS := [
+	"", # unused — nights are 1-based
+	"The townsfolk are starving.\nI should find and butcher the monsters.",
+	"This darkness is thick, like a heavy smoke.",
+	"Are the distant screams from these monstrosities, or my neighbours?",
+	"There are whispers that the darkness is alien to our realm. I intend to find out.",
+	"These terrors still roam the streets. Yet, I am filled with hope - it's as if a higher power guides the swing of my cleaver, and steps of my feet.",
+	"Some claim the darkness came from the Church. Perhaps Archbishop Cladius may know something about its genesis.",
+	"I still live. And those who eat the meat I butcher live as well.",
+	"A sharp cleaver is a monster's greatest foil.",
+	"No one has seen the Archbishop in days. His timely disappearance leaves me curious.",
+	"Do I dare admit I find myself yearning for nutrious, leafy greens?",
+	"My thoughts clouded my judgement yesterday night. I adore the taste of bloody red meat. ",
+	"I hope my efforts will not be in vain.",
+	"Reality and nightmare blend more and more together. ",
+	"I am ashamed to admit this, but perhaps I do miss a juicy stick of celery.",
+	"I will be as unrelenting as the night which oppresses us.",
+	"I quiver at the thought that someone might think this is the incubation of some game...",
+	"If only there was a shop open 7 days a week, 11 hours a night, that sold seaweed-wrapped delicacies from the East...",
+	"I shall rename my own shop to Seven... Eleven. Actually, perhaps not. That's too 'on the nose'.",
+	"Cleaveholm will endure. I will make sure of it.",
+	"This unrelenting terror has rendered me speechless.",
+]
 const START_CAPTION_DELAY := 2.8
 const START_CAPTION_FADE_IN := 1.4
 const START_CAPTION_HOLD := 3.5
@@ -249,16 +271,21 @@ func _style_store_loot_button() -> void:
 	store_button.custom_minimum_size = Vector2(300, 56)
 
 
-func _on_store_loot_pressed() -> void:
-	if not can_store:
-		return
-	$UI_Click.post_event()
+## Bank inventory meat, a hauled body, and any storable monsters near the shop.
+func _deposit_all_loot() -> void:
 	GameManager.deposit_meat()
 	if is_instance_valid(_player) and _player.has_method("store_drag_loot_at_home"):
 		_player.store_drag_loot_at_home()
 	var zone := get_tree().get_first_node_in_group(&"MeatDropZone")
 	if zone != null and zone.has_method("store_overlapping_sleepers"):
 		zone.store_overlapping_sleepers()
+
+
+func _on_store_loot_pressed() -> void:
+	if not can_store:
+		return
+	$UI_Click.post_event()
+	_deposit_all_loot()
 	_refresh_home_actions()
 
 
@@ -274,10 +301,21 @@ func _style_start_caption() -> void:
 	start_caption.visible = false
 
 
+func _caption_for_night() -> String:
+	var i := GameManager.night
+	if i < 0 or i >= START_CAPTIONS.size():
+		return ""
+	return START_CAPTIONS[i]
+
+
 func _maybe_show_start_caption() -> void:
-	if GameManager.shown_monster_hints.has(START_CAPTION_KEY):
+	var text := _caption_for_night()
+	if text.is_empty():
 		return
-	GameManager.shown_monster_hints[START_CAPTION_KEY] = true
+	var key := "%s_%d" % [START_CAPTION_KEY, GameManager.night]
+	if GameManager.shown_monster_hints.has(key):
+		return
+	GameManager.shown_monster_hints[key] = true
 	# Wait out the night fade-in, then sit in silence before the caption appears.
 	while get_tree().paused and not _ending:
 		await get_tree().create_timer(0.1, true, false, true).timeout
@@ -289,7 +327,7 @@ func _maybe_show_start_caption() -> void:
 		return
 	_start_caption_showing = true
 	_refresh_end_button()
-	start_caption.text = START_CAPTION
+	start_caption.text = text
 	start_caption.visible = true
 	start_caption.modulate.a = 0.0
 	# Sit just above the bottom edge, then ease up slightly while fading in.
@@ -539,6 +577,8 @@ func _on_end_night_pressed() -> void:
 	$UI_Click.post_event()
 	_ending = true
 	_toast_id += 1
+	# Same sweep as Store Loot — don't leave meat/monsters on the table.
+	_deposit_all_loot()
 	_refresh_home_actions()
 	_dismiss_hint()
 	# The fade also swallows clicks while the screen goes dark.

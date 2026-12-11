@@ -645,7 +645,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fnibl"]
 radius = 7.058824
-height = 18.823532
+height = 16.17647
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pjgsu"]
 size = Vector2(13.5, 23.529411)
@@ -726,7 +726,7 @@ sprite_frames = SubResource("SpriteFrames_f3rpb")
 animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520099011]
-position = Vector2(-7.1054274e-15, 7.6470585)
+position = Vector2(0, 13.529411)
 shape = SubResource("CapsuleShape2D_fnibl")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=1748556280]
