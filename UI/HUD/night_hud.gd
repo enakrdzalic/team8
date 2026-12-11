@@ -25,7 +25,7 @@ const START_CAPTIONS := [
 	"I still live. And those who eat the meat I butcher live as well.",
 	"A sharp cleaver is a monster's greatest foil.",
 	"No one has seen the Archbishop in days. His timely disappearance leaves me curious.",
-	"Do I dare admit I find myself yearning for nutrious, leafy greens?",
+	"Do I dare admit I find myself yearning for nutritious, leafy greens?",
 	"My thoughts clouded my judgement yesterday night. I adore the taste of bloody red meat. ",
 	"I hope my efforts will not be in vain.",
 	"Reality and nightmare blend more and more together. ",
