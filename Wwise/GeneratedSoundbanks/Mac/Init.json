@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{1FB6DDCF-0282-D55A-83BC-E0E991895917}",
+    "Hash": "{C15913B6-F04C-50F5-C511-A18D43E50925}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -197,6 +197,14 @@
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{C62DE2D1-1952-4CD3-9068-F20207354268}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "676787219",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{6B1B0002-3B93-467E-91B6-5E5B5B5FEE1B}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       },
@@ -789,7 +797,14 @@
       "Name": "BG Ambience",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience",
       "GUID": "{1537F813-708E-419E-B99F-B9627D9E7C1B}",
-      "Color": "10"
+      "Color": "10",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "676787219"
+        }
+       ]
+      }
      },
      {
       "Id": "3920142940",
@@ -1397,6 +1412,6 @@
     ]
    }
   ],
-  "FileHash": "{8ABEDBF4-4BFD-B55F-6414-193D672BB59B}"
+  "FileHash": "{616A6F91-95F3-1F01-D015-59E637885FB1}"
  }
 }

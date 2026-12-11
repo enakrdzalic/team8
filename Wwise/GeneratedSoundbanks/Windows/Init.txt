@@ -60,6 +60,7 @@ Effect plug-ins	ID	Name	Type				Notes
 	643970022	Parametric EQ (Custom)	Wwise Parametric EQ			
 	653712915	Parametric EQ (Custom)	Wwise Parametric EQ			
 	667264596	Parametric EQ (Custom)	Wwise Parametric EQ			
+	676787219	Parametric EQ (Custom)	Wwise Parametric EQ			
 	730376442	Hall_Large_Dark (Custom)	Wwise RoomVerb			
 	785577621	Parametric EQ (Custom)	Wwise Parametric EQ			
 	799335361	Parametric EQ (Custom)	Wwise Parametric EQ			

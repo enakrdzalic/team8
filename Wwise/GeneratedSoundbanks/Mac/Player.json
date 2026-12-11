@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{2A20D06E-CCD5-43BD-807E-9D3D62AED106}",
     "Language": "SFX",
-    "Hash": "{EE5EFCD7-8907-F4A2-2BBA-A3DA935F3FBB}",
+    "Hash": "{D2E3B138-051E-BA0C-F441-6C7E28BDA97A}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -192,6 +192,14 @@
       "CachePath": "AF/{AFDC4208-8551-CCC4-3B48-511BDE27AB56}.wem"
      },
      {
+      "Id": "210834119",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_04 - Copy.wav",
+      "CachePath": "5B/{5B31E4FC-3482-AD64-8805-F3BE6F5F944D}.wem"
+     },
+     {
       "Id": "211012503",
       "Language": "SFX",
       "Streaming": "false",
@@ -286,6 +294,14 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_05.wav",
       "CachePath": "1B/{1BCB6E5A-550A-40E5-DF1E-B7BF5BEFC09B}.wem"
+     },
+     {
+      "Id": "279586654",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_01.wav",
+      "CachePath": "BA/{BABA1D7A-2954-F2FF-05F6-C2E1FF51B785}.wem"
      },
      {
       "Id": "300733812",
@@ -424,12 +440,28 @@
       "CachePath": "DA/{DA61E930-2955-6B9F-E3B5-ABC694C42DA3}.wem"
      },
      {
+      "Id": "397499752",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_03.wav",
+      "CachePath": "EC/{EC5084E3-048F-00DD-EF39-4183DDADB939}.wem"
+     },
+     {
       "Id": "405662320",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Owl_SFX_03.wav",
       "CachePath": "B1/{B1DEB879-5CA5-8A7C-D9A1-BC3770C17266}.wem"
+     },
+     {
+      "Id": "420280662",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_01 - Copy.wav",
+      "CachePath": "BA/{BABA1D7A-2954-F2FF-05F6-C2E1FF51B785}.wem"
      },
      {
       "Id": "428222530",
@@ -440,12 +472,28 @@
       "CachePath": "D1/{D19AF318-18C0-EAF1-850E-13DE29B02CBD}.wem"
      },
      {
+      "Id": "433293381",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_07.wav",
+      "CachePath": "0C/{0C741FD7-39DD-EA90-7472-266331540AF7}.wem"
+     },
+     {
       "Id": "434481883",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Insect_SFX_01.wav",
       "CachePath": "1D/{1D911F35-1D0E-9E45-5B58-16CA4EDFC1CF}.wem"
+     },
+     {
+      "Id": "434953367",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_02.wav",
+      "CachePath": "FF/{FF73FB7E-D2A3-6065-060A-57A2B0891C64}.wem"
      },
      {
       "Id": "437741399",
@@ -494,6 +542,14 @@
       "Location": "Memory",
       "ShortName": "Typing_SFX_11.wav",
       "CachePath": "7A/{7A6EB096-E01C-F899-8439-B335D27DFC36}.wem"
+     },
+     {
+      "Id": "503458576",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_04.wav",
+      "CachePath": "5B/{5B31E4FC-3482-AD64-8805-F3BE6F5F944D}.wem"
      },
      {
       "Id": "508282993",
@@ -592,6 +648,14 @@
       "CachePath": "CF/{CF668063-5128-CACC-F335-7C7ECEAB00A7}.wem"
      },
      {
+      "Id": "594250527",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_05.wav",
+      "CachePath": "6A/{6A56A097-C7E9-B9F5-7DFC-D9223A793B62}.wem"
+     },
+     {
       "Id": "601360182",
       "Language": "SFX",
       "Streaming": "false",
@@ -678,6 +742,14 @@
       "Location": "Memory",
       "ShortName": "Monster_Dying_04.wav",
       "CachePath": "C0/{C02E209C-5710-2538-A45D-68DD856C8117}.wem"
+     },
+     {
+      "Id": "783012075",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_02 - Copy.wav",
+      "CachePath": "FF/{FF73FB7E-D2A3-6065-060A-57A2B0891C64}.wem"
      },
      {
       "Id": "791021478",
@@ -808,6 +880,14 @@
       "CachePath": "6F/{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem"
      },
      {
+      "Id": "933678183",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_06.wav",
+      "CachePath": "3D/{3D1C8B5B-C499-DDCA-E3B0-13309EA90D3C}.wem"
+     },
+     {
       "Id": "935340956",
       "Language": "SFX",
       "Streaming": "false",
@@ -840,6 +920,14 @@
       "CachePath": "8C/{8CA14A84-8A88-7FF0-F0C5-F5B139DEC395}.wem"
      },
      {
+      "Id": "991452370",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_08.wav",
+      "CachePath": "FF/{FFFB1B00-03F1-5E85-60ED-B16BCA43021F}.wem"
+     },
+     {
       "Id": "995998401",
       "Language": "SFX",
       "Streaming": "false",
@@ -862,6 +950,14 @@
       "Location": "Memory",
       "ShortName": "Monster_Taking Damage_(02)SFX_01.wav",
       "CachePath": "89/{8902B468-1721-0FE9-B04B-1673C48AF7F0}.wem"
+     },
+     {
+      "Id": "1016150590",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Silents_SFX_03 - Copy.wav",
+      "CachePath": "EC/{EC5084E3-048F-00DD-EF39-4183DDADB939}.wem"
      },
      {
       "Id": "1042949853",
@@ -980,7 +1076,13 @@
         "Id": "191091389"
        },
        {
+        "Id": "210834119"
+       },
+       {
         "Id": "239624767"
+       },
+       {
+        "Id": "279586654"
        },
        {
         "Id": "354602367"
@@ -989,16 +1091,37 @@
         "Id": "355232814"
        },
        {
+        "Id": "397499752"
+       },
+       {
         "Id": "405662320"
+       },
+       {
+        "Id": "420280662"
+       },
+       {
+        "Id": "433293381"
        },
        {
         "Id": "434481883"
        },
        {
+        "Id": "434953367"
+       },
+       {
         "Id": "437741399"
        },
        {
+        "Id": "503458576"
+       },
+       {
+        "Id": "594250527"
+       },
+       {
         "Id": "601360182"
+       },
+       {
+        "Id": "783012075"
        },
        {
         "Id": "835511529"
@@ -1008,6 +1131,15 @@
        },
        {
         "Id": "875338398"
+       },
+       {
+        "Id": "933678183"
+       },
+       {
+        "Id": "991452370"
+       },
+       {
+        "Id": "1016150590"
        },
        {
         "Id": "1065204959"
@@ -1621,6 +1753,6 @@
     ]
    }
   ],
-  "FileHash": "{56614594-436D-D29E-1A85-A4768869EE48}"
+  "FileHash": "{73C2E7B4-D2C1-FFE9-4DBA-B4AB43D5A7D0}"
  }
 }
