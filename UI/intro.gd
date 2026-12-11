@@ -61,6 +61,7 @@ func _on_continue_pressed() -> void:
 	$UI_Click.post_event()
 	Wwise.post_event("Stop_Intro_BG", $Intro_Music) 
 	await get_tree().create_timer(0.5).timeout 
+	await get_tree().process_frame
 	button.disabled = true
 	GameManager.new_game()
 	GameManager.fade_from_black = true
