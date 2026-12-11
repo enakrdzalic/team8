@@ -115,10 +115,13 @@ func process_movement() -> void:
 
 func _drag_face_dir() -> Vector2:
 	# Look at the body you're hauling so the walk reads as backwards.
+	# Snap to a cardinal axis — a diagonal grab offset was yawing the lamp sideways.
 	if is_instance_valid(dragged_body):
 		var to_body := dragged_body.position
 		if to_body.length_squared() > 0.0001:
-			return to_body
+			if absf(to_body.x) >= absf(to_body.y):
+				return Vector2(signf(to_body.x), 0.0)
+			return Vector2(0.0, signf(to_body.y))
 	return last_direction
 
 
