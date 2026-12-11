@@ -9,60 +9,109 @@ process_mode = 3
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="MeatPanel" type="PanelContainer" parent="." unique_id=51642615]
+[node name="InventoryBox" type="PanelContainer" parent="." unique_id=51642615]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -266.0
-offset_top = 21.0
-offset_right = -100.0
-offset_bottom = 73.0
+offset_left = -300.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 178.0
 grow_horizontal = 0
-scale = Vector2(1.3, 1.3)
 
-[node name="MeatRow" type="HBoxContainer" parent="MeatPanel" unique_id=205247651]
+[node name="InventoryBody" type="VBoxContainer" parent="InventoryBox" unique_id=51642616]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InventoryTitle" type="Label" parent="InventoryBox/InventoryBody" unique_id=51642617]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="MeatRow" type="HBoxContainer" parent="InventoryBox/InventoryBody" unique_id=205247651]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="MeatIcon" type="TextureRect" parent="MeatPanel/MeatRow" unique_id=326150125]
-custom_minimum_size = Vector2(36, 36)
+[node name="MeatIcon" type="TextureRect" parent="InventoryBox/InventoryBody/MeatRow" unique_id=326150125]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MeatCount" type="Label" parent="MeatPanel/MeatRow" unique_id=1668375571]
+[node name="MeatCount" type="Label" parent="InventoryBox/InventoryBody/MeatRow" unique_id=1668375571]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Meat  0/0"
 vertical_alignment = 1
 
-[node name="DartPanel" type="PanelContainer" parent="." unique_id=1554724319]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -265.99988
-offset_top = 122.0
-offset_right = -99.99988
-offset_bottom = 174.0
-grow_horizontal = 0
-scale = Vector2(1.3, 1.3)
-
-[node name="DartRow" type="HBoxContainer" parent="DartPanel" unique_id=386413707]
+[node name="DartRow" type="HBoxContainer" parent="InventoryBox/InventoryBody" unique_id=386413707]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="DartIcon" type="TextureRect" parent="DartPanel/DartRow" unique_id=1125623243]
-custom_minimum_size = Vector2(36, 36)
+[node name="DartIcon" type="TextureRect" parent="InventoryBox/InventoryBody/DartRow" unique_id=1125623243]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_vertical = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DartLeft" type="Label" parent="DartPanel/DartRow" unique_id=540604042]
+[node name="DartLeft" type="Label" parent="InventoryBox/InventoryBody/DartRow" unique_id=540604042]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Darts 0/0"
+vertical_alignment = 1
+
+[node name="StorageBox" type="PanelContainer" parent="." unique_id=1554724319]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 198.0
+offset_right = -24.0
+offset_bottom = 358.0
+grow_horizontal = 0
+
+[node name="StorageBody" type="VBoxContainer" parent="StorageBox" unique_id=1554724320]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StorageTitle" type="Label" parent="StorageBox/StorageBody" unique_id=1554724321]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Storage"
+horizontal_alignment = 1
+
+[node name="MonsterRow" type="HBoxContainer" parent="StorageBox/StorageBody" unique_id=1554724322]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MonsterCount" type="Label" parent="StorageBox/StorageBody/MonsterRow" unique_id=1554724323]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Monsters  0"
+vertical_alignment = 1
+
+[node name="StoredMeatRow" type="HBoxContainer" parent="StorageBox/StorageBody" unique_id=1554724324]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StoredMeatCount" type="Label" parent="StorageBox/StorageBody/StoredMeatRow" unique_id=1554724325]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Meat  0"
 vertical_alignment = 1
 
 [node name="HintDim" type="ColorRect" parent="." unique_id=869162707]
@@ -166,21 +215,33 @@ horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
 
-[node name="EndNightButton" type="Button" parent="." unique_id=2134253559]
-visible = false
+[node name="HomeActions" type="HBoxContainer" parent="." unique_id=2134253562]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -110.0
-offset_top = -92.0
-offset_right = 110.0
+offset_left = -360.0
+offset_top = -108.0
+offset_right = 360.0
 offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(110, 32)
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="StoreLootButton" type="Button" parent="HomeActions" unique_id=2134253561]
+visible = false
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[Q] Store loot"
+
+[node name="EndNightButton" type="Button" parent="HomeActions" unique_id=2134253559]
+visible = false
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "[E] End night"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1420254601]

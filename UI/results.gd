@@ -5,7 +5,7 @@ const UIStyle = preload("res://UI/ui_style.gd")
 const UPGRADE_SCENE := "res://UI/upgrade_page.tscn"
 const CHAR_SECONDS := 0.03
 
-@onready var report: Label = $ReportScroll/Report
+@onready var report: Label = $ReportCenter/Report
 @onready var button: Button = $NextButton
 
 var _tween: Tween
@@ -15,6 +15,8 @@ var _in_money := false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	report.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	report.autowrap_mode = TextServer.AUTOWRAP_OFF
 	report.text = _build_report()
 	report.visible_characters = 0
 	UIStyle.apply_pixel_font(report, 32)
@@ -32,26 +34,38 @@ func _build_report() -> String:
 		"Night %d complete" % GameManager.night,
 		"",
 	]
-	for index in GameManager.stored_meat.size():
-		var batch := GameManager.stored_meat[index]
-		lines.append("Meat %d: Freshness %.0f%% | Quality %d | $%.2f" % [
-			index + 1, batch.freshness * 100.0, batch.quality, batch.earnings(),
-		])
-	if not GameManager.stored_meat.is_empty():
+	var tonight := 0.0
+	if GameManager.stored_meat.is_empty():
+		lines.append("No loot tonight.")
 		lines.append("")
-	lines.append("Total money: $%.2f" % GameManager.total_money)
+	else:
+		for index in GameManager.stored_meat.size():
+			var batch := GameManager.stored_meat[index]
+			tonight += batch.earnings()
+			var kind := "Monster" if batch.is_monster() else "Meat"
+			lines.append("%s %d: Freshness %.0f%% | Quality %d | $%.2f" % [
+				kind, index + 1, batch.freshness * 100.0, batch.quality, batch.earnings(),
+			])
+		lines.append("")
+	lines.append("Tonight: $%.2f" % tonight)
+	lines.append("Total: $%.2f" % GameManager.total_money)
 	return "\n".join(lines)
 
 
 func _input(event: InputEvent) -> void:
-	if _done or not event.is_pressed() or event.is_echo():
+	if not event.is_pressed() or event.is_echo():
 		return
-	var finish: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT
-	finish = finish or event.is_action_pressed("ui_accept")
-	if not finish:
+	var space: bool = event.is_action_pressed("dismiss_hint") or event.is_action_pressed("ui_accept")
+	var click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT
+	if not _done:
+		if not space and not click:
+			return
+		get_viewport().set_input_as_handled()
+		_finish_typing()
 		return
-	_finish_typing()
-	get_viewport().set_input_as_handled()
+	if space and not button.disabled:
+		get_viewport().set_input_as_handled()
+		_on_upgrade_pressed()
 
 
 func _finish_typing() -> void:
@@ -61,6 +75,7 @@ func _finish_typing() -> void:
 	if _tween != null and _tween.is_running():
 		_tween.kill()
 	report.visible_characters = report.text.length()
+	button.text = "GO TO UPGRADES [Space]"
 	button.visible = true
 	button.modulate.a = 0.0
 	button.grab_focus()
@@ -69,6 +84,8 @@ func _finish_typing() -> void:
 
 
 func _on_upgrade_pressed() -> void:
+	if button.disabled:
+		return
 	button.disabled = true
 	$UI_Click.post_event()
 	SceneManager.change_scene(UPGRADE_SCENE)

@@ -7,8 +7,8 @@ const PAGES: PackedStringArray = [
 	"Those who managed to flee barricaded Cleaveholm's gates behind them. Those left behind hide in the safety of their homes, trapped and growing hungrier by the day.",
 	"Reeve Rainer, the town's only meat butcher, decides to stand up against the forces of darkness. Armed only with his butcher's cleaver, he ventures into the night to slay the roaming monstrosities, feed the hungry townsfolk, and find the source of evil which plagues his once peaceful town.",
 ]
-const NEXT_LABEL := "Next"
-const BEGIN_LABEL := "Begin first night"
+const NEXT_LABEL := "Next [Space]"
+const BEGIN_LABEL := "Begin first night [Space]"
 const MAIN_SCENE := "res://main.tscn"
 const CHAR_SECONDS := 0.036
 const SIDE_PAD := 180.0
@@ -58,14 +58,19 @@ func _fit_story_width() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _done or _starting or not event.is_pressed() or event.is_echo():
+	if _starting or not event.is_pressed() or event.is_echo():
 		return
-	var finish: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT
-	finish = finish or event.is_action_pressed("ui_accept")
-	if not finish:
+	var space: bool = event.is_action_pressed("dismiss_hint") or event.is_action_pressed("ui_accept")
+	var click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT
+	if not _done:
+		if not space and not click:
+			return
+		get_viewport().set_input_as_handled()
+		_finish_typing()
 		return
-	_finish_typing()
-	get_viewport().set_input_as_handled()
+	if space and not button.disabled:
+		get_viewport().set_input_as_handled()
+		_on_continue_pressed()
 
 
 func _show_page(index: int) -> void:

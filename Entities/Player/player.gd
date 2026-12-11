@@ -3,16 +3,15 @@ extends CharacterBody2D
 const ZoneCamera = preload("res://Maps/zone_camera.gd")
 const DEATH_SCENE := "res://UI/death_page.tscn"
 
-const HINT_SEE := "A monster!\nPress [J] to slay monsters with your cleaver\nor press [K] to shoot ranged sleep darts and put them to sleep."
+const HINT_SEE := "A monster! Press [J] to slay monsters with your cleaver, or press [K] to shoot ranged sleep darts to collect fresher, more expensive meat."
 
-const HINT_BUTCHER := "Press J 3 times to butcher the monster and collect its meat."
+const HINT_BUTCHER := "Press [J] 3 times to butcher the monster and collect its meat. Or, press [Shift] to drag it back to the shop and collect even more meat."
 
-const HINT_DRAG := "Hold [Shift] to drag the sleeping monster to the house\nand store it to get more money."
+const HINT_END_NIGHT := "A thoughtful retreat is a wise strategy. End your night to upgrade your equipment, enabling yourself to venture even farther into the darkness the next night."
 
-const HINT_END_NIGHT := "A thoughtful retreat is a wise strategy.\n
-End your night to upgrade your equipment, enabling yourself to venture even farther into the darkness the next day."
+const HINT_FIRST_HIT := "These monsters are strong. You should try to dodge their attacks if you want to survive."
 
-const HINT_FIRST_HIT := "These monsters are strong.\nI need to dodge their attacks if I want to survive."
+const HINT_INVENTORY_FULL := "Your inventory is full. You should go back to the butcher shop to deposit the meat."
 
 const BEAM_COVERAGE_NEEDED := 0.5
 
@@ -98,7 +97,8 @@ func process_movement() -> void:
 	
 	if direction != Vector2.ZERO:
 		last_direction = direction
-		if is_dragging:
+		# Only the actual haul is slow — holding Shift alone shouldn't encumber you.
+		if is_instance_valid(dragged_body):
 			velocity = direction * (SPEED / move_factor)
 		else:
 			velocity = direction * SPEED
@@ -111,13 +111,54 @@ func process_movement() -> void:
 		drag_sound_playing = true
 	elif not moving_body and drag_sound_playing:
 		stop_drag_sound()
+
+
+func _drag_face_dir() -> Vector2:
+	# Look at the body you're hauling so the walk reads as backwards.
+	if is_instance_valid(dragged_body):
+		var to_body := dragged_body.position
+		if to_body.length_squared() > 0.0001:
+			return to_body
+	return last_direction
+
+
+func get_look_direction() -> Vector2:
+	if is_instance_valid(dragged_body):
+		return _drag_face_dir()
+	return last_direction
+
+
+func has_storable_drag_loot() -> bool:
+	return (
+		is_instance_valid(dragged_body)
+		and dragged_body.has_method("can_be_dragged")
+		and dragged_body.can_be_dragged()
+	)
+
+
+## Bank a hauled sleeper/corpse at the butcher shop. Caller should only use this at home.
+func store_drag_loot_at_home() -> bool:
+	if not has_storable_drag_loot():
+		return false
+	var body := dragged_body
+	var batch := MeatData.new()
+	batch.quality = body.quality
+	batch.freshness = clampf(body.freshness, 0.0, 1.0)
+	is_dragging = false
+	release()
+	GameManager.store_dragged_monster(batch)
+	body.queue_free()
+	return true
+
+
 func process_animation() -> void:
 	if is_attacking:
 		return
+	var face := get_look_direction()
 	if velocity != Vector2.ZERO:
-		play_animation("run", last_direction)
+		play_animation("run", face)
 	else:
-		play_animation("idle", last_direction)
+		play_animation("idle", face)
 	
 func play_animation(prefix: String, dir: Vector2) -> void:
 	# Use the dominant axis so tiny diagonal input doesn't flip left/right vs up/down
@@ -285,6 +326,29 @@ func shoot() -> void:
 
 ## Tutorial hints (NightHud displays these above the darkness) ##
 
+func queue_inventory_full_hint() -> void:
+	if not GameManager.shown_monster_hints.has(HINT_INVENTORY_FULL):
+		_pending_hint = HINT_INVENTORY_FULL
+
+
+func queue_butcher_hint() -> void:
+	if not GameManager.shown_monster_hints.has(HINT_BUTCHER):
+		_pending_hint = HINT_BUTCHER
+
+
+## Hints pause the tree mid-action; clear locks so movement isn't stuck afterward.
+func restore_after_hint() -> void:
+	if is_attacking:
+		is_attacking = false
+		$AttackHitbox/CollisionShape2D.set_deferred("disabled", true)
+	is_shooting = false
+	if not is_instance_valid(dragged_body):
+		is_dragging = false
+		if zone_camera != null and not zone_camera.zoom.is_equal_approx(zone_camera_zoom):
+			var tween := create_tween()
+			tween.tween_property(zone_camera, "zoom", zone_camera_zoom, 0.1)
+
+
 func monster_hint_text() -> String:
 	if not _pending_hint.is_empty() and not GameManager.shown_monster_hints.has(_pending_hint):
 		var pending := _pending_hint
@@ -298,7 +362,6 @@ func monster_hint_text() -> String:
 
 	var saw_live := false
 	var saw_butcher := false
-	var saw_draggable := false
 	var retreat_hint := false
 	for node in get_tree().get_nodes_in_group(&"Enemy"):
 		if not is_instance_valid(node):
@@ -311,20 +374,21 @@ func monster_hint_text() -> String:
 			continue
 		if node.has_method("needs_butcher") and node.needs_butcher():
 			saw_butcher = true
+		elif node.has_method("sleep_hint") and node.sleep_hint():
+			saw_butcher = true
 		elif not bool(node.get("is_dead")):
 			saw_live = true
-		if node.has_method("sleep_hint") and node.sleep_hint():
-			saw_draggable = true
 	
 	if health == 1 or GameManager.lighter_fluid_seconds < 30.0:
 		retreat_hint = true
 
+	if GameManager.collected_meat_count() >= max_meat_count \
+			and not GameManager.shown_monster_hints.has(HINT_INVENTORY_FULL):
+		return HINT_INVENTORY_FULL
 	if retreat_hint and not GameManager.shown_monster_hints.has(HINT_END_NIGHT):
 		return HINT_END_NIGHT
 	if saw_butcher and not GameManager.shown_monster_hints.has(HINT_BUTCHER):
 		return HINT_BUTCHER
 	if saw_live and not GameManager.shown_monster_hints.has(HINT_SEE):
 		return HINT_SEE
-	if saw_draggable and not GameManager.shown_monster_hints.has(HINT_DRAG):
-		return HINT_DRAG
 	return ""

@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ctusc075qlp2x" path="res://UI/Menus/pause_menu.tscn" id="17_pause"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xktcw"]
-size = Vector2(136.2956, 142.25241)
+size = Vector2(136.2956, 110.22836)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_82xsv"]
 atlas = ExtResource("8_cegan")
@@ -282,11 +282,11 @@ position = Vector2(1483.0001, 1887)
 scale = Vector2(0.9418605, 0.9450549)
 texture = ExtResource("5_ryguw")
 
-[node name="Area2D" type="Area2D" parent="Updated City Map" unique_id=1245796508]
+[node name="Butcher Shop" type="StaticBody2D" parent="Updated City Map" unique_id=1245796508]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Updated City Map/Area2D" unique_id=518099958]
-position = Vector2(-6.814575, -186.18347)
-scale = Vector2(0.9999998, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Updated City Map/Butcher Shop" unique_id=518099958]
+position = Vector2(-6.814575, -202.19556)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_xktcw")
 
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
@@ -301,7 +301,7 @@ metadata/_edit_group_ = true
 script = ExtResource("8_blocks")
 
 [node name="Player" parent="." unique_id=1437222079 instance=ExtResource("1_ig7tw")]
-position = Vector2(1497.9999, 1746.9999)
+position = Vector2(1478, 1767)
 metadata/_edit_group_ = true
 
 [node name="AkListener2D" type="AkListener2D" parent="Player" unique_id=344281900]
