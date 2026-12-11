@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://dhrrhk2rdof61"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_Meat_Main"
+id = 2700424089
+guid = "{688E951F-0FB7-4193-B81B-8A01FF2523A9}"
+dummy = true

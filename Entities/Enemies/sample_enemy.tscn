@@ -19,6 +19,7 @@
 [ext_resource type="WwiseEvent" uid="uid://betj4wim6gmpy" path="res://Wwise/resources/Event/{31C1EEEB-BA7F-4BEA-B81B-A94D82686B33}.tres" id="11_ayli3"]
 [ext_resource type="WwiseEvent" uid="uid://bwt4kef65d88k" path="res://Wwise/resources/Event/{C88C9D0B-5880-4E5A-AF57-77F68EFDB2D5}.tres" id="11_nn0vg"]
 [ext_resource type="WwiseEvent" uid="uid://clkc20yxsjnh1" path="res://Wwise/resources/Event/{CAFDFB58-2079-4CAD-A416-B8A1BCCB3C91}.tres" id="12_ayli3"]
+[ext_resource type="WwiseEvent" uid="uid://bhsdmydnho26e" path="res://Wwise/resources/Event/{25963E16-278A-4AA9-9E9E-C327141A7CA1}.tres" id="20_4bnwl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_npqr3"]
 resource_local_to_scene = true
@@ -252,7 +253,7 @@ event = ExtResource("10_00f8x")
 [node name="Monster_Damage" type="AkEvent2D" parent="." unique_id=1560557653]
 event = ExtResource("9_fa8nk")
 
-[node name="Monster_ShortAttack" type="AkEvent2D" parent="." unique_id=2142922400]
+[node name="Monster_Roar" type="AkEvent2D" parent="." unique_id=2142922400]
 event = ExtResource("11_ayli3")
 
 [node name="Monster_Sleep" type="AkEvent2D" parent="." unique_id=966605673]
@@ -260,6 +261,11 @@ event = ExtResource("11_nn0vg")
 
 [node name="Monster_Dragging" type="AkEvent2D" parent="." unique_id=1971750477]
 event = ExtResource("12_ayli3")
+
+[node name="Monster_Rot" type="AkEvent2D" parent="." unique_id=1964709060]
+
+[node name="Monster_Attack" type="AkEvent2D" parent="." unique_id=554660069]
+event = ExtResource("20_4bnwl")
 
 [node name="HitFlashAnime" type="AnimationPlayer" parent="." unique_id=1114608078]
 callback_mode_method = 1

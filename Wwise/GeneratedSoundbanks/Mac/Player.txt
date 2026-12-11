@@ -4,21 +4,33 @@ Event	ID	Name			Wwise Object Path	Notes
 	970928956	Stop_Combat_Music			\Default Work Unit\Music\Stop_Combat_Music	
 	1164316878	Play_MS_Main			\Default Work Unit\Monster\Play_MS_Main	
 	1262687212	Play_Footstep_Main			\Default Work Unit\Footsteps\Play_Footstep_Main	
+	1315022119	Play_Timer_Main			\Default Work Unit\Timer\Play_Timer_Main	
 	1327240191	Play_MD_Main			\Default Work Unit\Monster\Play_MD_Main	
+	1486146424	Play__Alarm_Main			\Default Work Unit\Timer\Play__Alarm_Main	
 	1488234343	Intro_BG_Main			\Default Work Unit\Intro_BG\Intro_BG_Main	
 	1614763749	Play_Music_Main			\Default Work Unit\Music\Play_Music_Main	
 	1623423870	Play_Mouse_Click_Main			\Default Work Unit\Mouse Click\Play_Mouse_Click_Main	
+	1648885008	Play_MainTheme_Main			\Default Work Unit\Main music\Play_MainTheme_Main	
+	1680549947	Play_TakingDamage_Main			\Default Work Unit\Character\Play_TakingDamage_Main	
+	1709678634	Play_HeartBeat_Main			\Default Work Unit\Heart Beat\Play_HeartBeat_Main	
 	1871703286	Play_Amb_Main			\Default Work Unit\Ambience\Play_Amb_Main	
+	1893437840	Play_Popup_Main			\Default Work Unit\Popup\Play_Popup_Main	
 	1978162964	Play_MDamage_Main			\Default Work Unit\Monster Damage\Play_MDamage_Main	
 	2025845440	Play_Torch			\Default Work Unit\Torch\Play_Torch	
 	2197227248	Stop_Intro_BG			\Default Work Unit\Intro_BG\Stop_Intro_BG	
+	2346200585	Play_MR_Main			\Default Work Unit\Monster\Play_MR_Main	
 	2526232351	Play_MDrag_Main			\Default Work Unit\Monster\Play_MDrag_Main	
 	2535968479	Play_Coin_Main			\Default Work Unit\Coin\Play_Coin_Main	
+	2792417232	Play_PopupClosed_Main			\Default Work Unit\Popup\Play_PopupClosed_Main	
 	2921373780	Play_CoinMachine_Main			\Default Work Unit\Coin\Play_CoinMachine_Main	
+	2990724912	Play_MeatDrop_Main			\Default Work Unit\Monster\Play_MeatDrop_Main	
 	3024457733	Play_Tranqillizer_Main			\Default Work Unit\Tranqillizer\Play_Tranqillizer_Main	
+	3334313580	Play_Death_Main			\Default Work Unit\Character\Play_Death_Main	
+	3400975630	Play_Meat_Pickup_Main			\Default Work Unit\Item\Play_Meat_Pickup_Main	
 	3609265728	Play_MA_Main			\Default Work Unit\Monster\Play_MA_Main	
 	3715660239	Play_CoinBag_Main			\Default Work Unit\Coin\Play_CoinBag_Main	
 	3981986209	Play_BG_Main			\Default Work Unit\BG\Play_BG_Main	
+	4097517355	Play_Hitwall_Main			\Default Work Unit\Character\Play_Hitwall_Main	
 
 Switch Group	ID	Name			Wwise Object Path	Notes
 	2835351336	Groundtype			\Default Work Unit\Groundtype	
@@ -29,85 +41,128 @@ Switch	ID	Name	Switch Group			Notes
 
 Effect plug-ins	ID	Name	Type				Notes
 	69798558	Parametric_EQ (Custom)	Wwise Parametric EQ			
+	667567084	Parametric EQ (Custom)	Wwise Parametric EQ			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	4276921	Owl_SFX_04	.cache\C7\{C7756A90-AD2E-3462-8102-4CCA6E4CB1C3}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Owl_SFX_04		495474
+	16365109	Death_SFX_02	.cache\25\{25C05004-99F1-16E9-2C36-5FB44B0CC804}.wem		\Containers\Default Work Unit\SFX\Character\Death\Death_SFX_02		286746
 	18032275	Pink nosie_SFX_01	.cache\B6\{B6B4C242-DEC3-6861-6451-922F7383F624}.wem		\Containers\Default Work Unit\SFX\BG\BG\Pink nosie_SFX_01		11750500
 	19486188	tranquilizer_SFX_03	.cache\3C\{3CFF64AE-B32E-3B76-1054-B29A70F70D14}.wem		\Containers\Default Work Unit\SFX\SFX\Tranqillizer\Tranqillizer_SFX\tranquilizer_SFX_03		55480
-	27727235	Monster_Taking Damage_SFX_06	.cache\E4\{E4981ABD-79D1-26FC-E546-ED604067C21F}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_06		23174
-	31901788	Heavy Footsteps_Concrete_SFX_3	.cache\7C\{7C4E9A92-122D-C2CB-FBB1-9B76EA789D61}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_3		37020
+	27470102	Monster_SFX_02	.cache\3F\{3FBF6B72-BEFF-CBAB-7394-EB6087B44565}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_02		110346
+	31901788	Heavy Footsteps_Concrete_SFX_3	.cache\89\{8943F11A-01D5-1E00-1BDB-91B9B647D036}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_3		24904
+	35362175	Alarm_SFX_01	.cache\E4\{E4204228-60A2-E1DE-22DC-5D52FD862498}.wem		\Containers\Default Work Unit\SFX\SFX\Alarm\Alarm_SFX_01		93810
+	62399090	Meat_SFX_03	.cache\EF\{EFE967FF-6E20-E5D8-599E-721A298BBA69}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Meatdrop\Meat_SFX_03		30096
+	73235527	Death_SFX_01	.cache\DD\{DD71E13E-F64F-5341-0808-BA164B76AAC2}.wem		\Containers\Default Work Unit\SFX\Character\Death\Death_SFX_01		110346
 	86192214	Typing_SFX_08	.cache\16\{1614D498-50C8-AAC3-59FA-96EE46AB3523}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_08		15846
 	94170573	Insect_SFX_02	.cache\FC\{FCC967B7-50D1-4D83-FBAB-DA33C353DC92}.wem		\Containers\Default Work Unit\SFX\BG\Insect\Insect\Insect_SFX_02		601722
 	115704002	Typing_SFX_07	.cache\6A\{6A9CC0C2-4B0D-E61E-3BE0-1BA77197DF3C}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_07		36096
-	149486299	Ambince music 01	.cache\1A\{1A24336A-7844-2FC2-F34C-1E186F204CBF}.wem		\Containers\Default Work Unit\SFX\Music\Ambience music\Ambince music 01		29622956
-	150963477	Heavy Footsteps_Concrete_SFX_1	.cache\AD\{AD226BAF-46A7-F2D7-ED02-09B3CEEF5711}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_1		37020
+	121835775	Popup_Closed_SFX_01	.cache\05\{05AF0FF5-CFDC-BBA4-3BD2-A15A2C895213}.wem		\Containers\Default Work Unit\SFX\SFX\Pop up\Popup_Closed_SFX_01		46052
+	132770651	Monster_SFX_06	.cache\44\{44F1C51A-DA90-8557-DC5E-519C746C0618}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_06		352896
+	150963477	Heavy Footsteps_Concrete_SFX_1	.cache\DB\{DB9BBC5E-9F1C-DCC7-F1ED-F3BA77D7A9DF}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_1		24300
 	158677212	Coin bag_SFX_04	.cache\7E\{7EAF261C-2C1B-0BC8-828E-405DDD800EB9}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_04		120096
 	172710663	tranquilizer_SFX_04	.cache\10\{10487BAA-6227-FF3B-A90F-1C798C153169}.wem		\Containers\Default Work Unit\SFX\SFX\Tranqillizer\Tranqillizer_SFX\tranquilizer_SFX_04		63416
+	191091389	Monster_SFX_01	.cache\41\{41C77EF9-B604-3143-FD85-1604F073D6B0}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_01		121372
 	192096856	Heavy Monster_Sleeping_01	.cache\AD\{AD5DF088-A78B-B482-2FCB-5C02EDF9B803}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Sleep\Heavy Monster_Sleeping_01		1624686
 	196794876	Monster_Dying_01	.cache\2F\{2F5D5C0B-C574-0284-C70A-12828E034245}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Dying\Monster_Dying_01		150636
+	202318169	Character_Taking Damge_SFX_01	.cache\0D\{0DE8E13B-D225-9766-1817-DDF30965EF07}.wem		\Containers\Default Work Unit\SFX\Character\Character_Taking Damage\Taking Damage\Character_Taking Damge_SFX_01		44196
 	202383047	Typing_SFX_01	.cache\AF\{AFDC4208-8551-CCC4-3B48-511BDE27AB56}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_01		16596
+	210834119	Silents_SFX_04 - Copy	.cache\5B\{5B31E4FC-3482-AD64-8805-F3BE6F5F944D}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Silents_SFX_04 - Copy		1407072
 	211012503	Typing_SFX_09	.cache\D2\{D2EEEA65-BBE5-9FBC-6352-822E70377A28}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_09		36096
 	220076888	Typing_SFX_12	.cache\9B\{9B83848A-40DB-C38A-FBF4-8773525FCA77}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_12		16596
-	243504755	Monster_Drag_02	.cache\8A\{8A1DDAB1-8E80-64AA-BF33-BF4D6E5747E5}.wem		\Containers\Default Work Unit\SFX\Character\Monster_Drag\Monster_Drag_02		295476
+	226141681	Monster_Taking Damage_(02)SFX_03	.cache\3A\{3AC9BC3B-FD78-2E37-769C-D1A4E0FCDA0E}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_03		18096
+	239624767	Monster_SFX_07	.cache\FB\{FBDF4CD5-FF49-93C8-FE42-53738CD99427}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_07		705696
+	242241050	Monster Claw attack_SFX_01	.cache\38\{3800BE0C-5ED9-C6A1-AABB-2A905F43F40B}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Attack\Monster Claw attack_SFX_01		30096
+	243504755	Monster_Drag_02	.cache\8A\{8A1DDAB1-8E80-64AA-BF33-BF4D6E5747E5}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Drag\Monster_Drag_02		295476
 	243556386	Typing_SFX_02	.cache\E0\{E0119C26-537F-EC10-4F70-1190BA159A7A}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_02		19596
 	248804481	Torch_SFX_02	.cache\ED\{ED6A4704-525C-E766-C4FF-8AAFB13836CB}.wem		\Containers\Default Work Unit\SFX\SFX\Torch\Torch_SFX\Torch_SFX_02		104758
 	250376658	Torch_SFX_01	.cache\0E\{0E6C2AA1-EBEA-4E73-2252-35EEA2E5CEB1}.wem		\Containers\Default Work Unit\SFX\SFX\Torch\Torch_SFX\Torch_SFX_01		92452
-	259190848	Monster Short Attack_SFX_05	.cache\55\{55D11DA9-1479-09A3-5FCE-67C0D4D32D09}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_05		246248
+	259190848	Monster Short Attack_SFX_05	.cache\55\{55D11DA9-1479-09A3-5FCE-67C0D4D32D09}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_05		246248
+	266650504	Monster Claw attack_SFX_02	.cache\56\{561F337C-29FE-7F06-E9FB-83E32E6D9582}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Attack\Monster Claw attack_SFX_02		37596
 	277333294	Typing_SFX_05	.cache\1B\{1BCB6E5A-550A-40E5-DF1E-B7BF5BEFC09B}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_05		13596
+	279586654	Silents_SFX_01	.cache\BA\{BABA1D7A-2954-F2FF-05F6-C2E1FF51B785}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_01		529296
+	300733812	Monster_Taking Damage_(02)SFX_04	.cache\C9\{C94F5BBC-2B1B-CFD4-4892-5E2D646CFF2B}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_04		28222
 	310536284	Typing_SFX_04	.cache\40\{400BEE07-4709-1A6C-B9E8-EE2150028DBE}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_04		15096
-	314941114	Monster_Taking Damage_SFX_08	.cache\F4\{F40E0522-9004-487F-3D9C-D3A3C3B946AD}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_08		27788
+	315531878	Monster_Taking Damage_(02)SFX_07	.cache\51\{51FAB2F5-44AE-0D5C-2994-EB6092A25236}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_07		21096
 	321148512	Typing_SFX_10	.cache\2A\{2A73AD28-AEA8-8DB6-D5E3-49975B065364}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_10		27096
-	331792790	Monster_Taking Damage_SFX_05	.cache\7F\{7FD08131-70FE-C3BF-732F-B2A43DE513CF}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_05		12404
 	333146565	Typing_SFX_03	.cache\11\{11859BF3-6358-C47F-720D-FD05E85EBD1D}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_03		24846
 	334316413	Heavy Swing Attack_SFX_04	.cache\C4\{C4B7BF31-348B-17DD-0A26-2888E5B179BD}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_04		30164
-	354167331	Combat_Music	.cache\22\{22C68FED-E817-26A5-0D92-6D6D77387875}.wem		\Containers\Default Work Unit\SFX\Music\Combat Music\Combat_Music		59436608
 	354602367	Insect_SFX_04	.cache\34\{34F86B16-BB30-7F8C-C86D-698521CAF954}.wem		\Containers\Default Work Unit\SFX\BG\Insect\Insect\Insect_SFX_04		1181616
+	355232814	Monster_SFX_03	.cache\FD\{FD49D027-A4F1-0BFC-EAA6-3A4DB196E042}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_03		132444
 	356491074	Coin bag_SFX_03	.cache\4F\{4F22EDE9-2723-5F97-AE64-135ED1883EE4}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_03		120096
 	356571215	Heavy Swing Attack_SFX_01	.cache\60\{60187730-4D40-15A0-7619-3A561B872D06}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_01		35814
 	366869268	Typing_SFX_14	.cache\56\{56FA4E5B-872A-2327-685E-7C9795F97B48}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_14		21096
 	376734161	Coin bag_SFX_01	.cache\71\{71F2DE24-35F6-C792-0481-4B0461D96C4C}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_01		144096
-	378802375	Monster Short Attack_SFX_02	.cache\A1\{A1ED643C-63E9-61EF-F04C-0CE6EB74FCFA}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_02		147788
+	378802375	Monster Short Attack_SFX_02	.cache\A1\{A1ED643C-63E9-61EF-F04C-0CE6EB74FCFA}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_02		147788
+	382235213	Character_Taking Damge_SFX_02	.cache\0D\{0DB6D970-5577-533B-2F80-8F2504D37BE3}.wem		\Containers\Default Work Unit\SFX\Character\Character_Taking Damage\Taking Damage\Character_Taking Damge_SFX_02		35928
 	386318904	Heavy Swing Attack_SFX_06	.cache\D7\{D7FBDD3A-AB41-5E54-B643-4A2BE0C849AA}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_06		21310
+	386813581	Death_SFX_03	.cache\9E\{9EFF1D86-05A7-97CF-0B56-112E4BEA190B}.wem		\Containers\Default Work Unit\SFX\Character\Death\Death_SFX_03		264696
 	389350283	Monster_Dying_02	.cache\DA\{DA61E930-2955-6B9F-E3B5-ABC694C42DA3}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Dying\Monster_Dying_02		150636
+	397499752	Silents_SFX_03	.cache\EC\{EC5084E3-048F-00DD-EF39-4183DDADB939}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_03		529296
 	405662320	Owl_SFX_03	.cache\B1\{B1DEB879-5CA5-8A7C-D9A1-BC3770C17266}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Owl_SFX_03		701624
-	428612936	Monster_Taking Damage_SFX_02	.cache\03\{03888EA8-CF1A-6B4A-DA9C-2B11BC97DDEB}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_02		37020
+	420280662	Silents_SFX_01 - Copy	.cache\BA\{BABA1D7A-2954-F2FF-05F6-C2E1FF51B785}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Silents_SFX_01 - Copy		529296
+	428222530	Monster_Taking Damage_(02)SFX_06	.cache\D1\{D19AF318-18C0-EAF1-850E-13DE29B02CBD}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_06		26628
+	433293381	Silents_SFX_07	.cache\0C\{0C741FD7-39DD-EA90-7472-266331540AF7}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_07		1407072
 	434481883	Insect_SFX_01	.cache\1D\{1D911F35-1D0E-9E45-5B58-16CA4EDFC1CF}.wem		\Containers\Default Work Unit\SFX\BG\Insect\Insect\Insect_SFX_01		1181616
+	434953367	Silents_SFX_02	.cache\FF\{FF73FB7E-D2A3-6065-060A-57A2B0891C64}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_02		529296
 	437741399	Insect_SFX_03	.cache\9F\{9F61E18B-5529-4CE1-9B08-C532EA728717}.wem		\Containers\Default Work Unit\SFX\BG\Insect\Insect\Insect_SFX_03		984696
-	458323661	Heavy Footsteps_Concrete_SFX_4	.cache\4F\{4F4687BA-081F-201B-96C6-FFFC1734062C}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_4		49326
-	464298544	Heavy Footsteps_Concrete_SFX_5	.cache\0F\{0F6BDC8D-CB41-EE33-1BE2-7A1A271E479F}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_5		49326
-	471139807	Monster_Taking Damage_SFX_03	.cache\21\{21ACA9E9-02D9-EF2F-BCA7-57A36553A99D}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_03		33942
+	458323661	Heavy Footsteps_Concrete_SFX_4	.cache\98\{98CCF5C7-F33B-D6A5-E1AC-C233C112ECC3}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_4		22146
+	464298544	Heavy Footsteps_Concrete_SFX_5	.cache\35\{358F3021-EE9C-6244-7698-3EBA00530F69}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_5		22146
+	464368241	Ambince music 01	.cache\08\{0888149D-4A1D-FA0E-88B0-A337A25BD5BE}.wem		\Containers\Default Work Unit\SFX\Music\Ambience music\Ambince music 01		27820896
+	485661337	Monster Butcher_Main Theme_Master 3	.cache\77\{77B66771-BA34-FB41-95F2-6F042EFC576A}.wem		\Containers\Default Work Unit\SFX\Music\Main theme\Monster Butcher_Main Theme_Master 3		22377696
 	491922370	Typing_SFX_11	.cache\7A\{7A6EB096-E01C-F899-8439-B335D27DFC36}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_11		21096
+	503458576	Silents_SFX_04	.cache\5B\{5B31E4FC-3482-AD64-8805-F3BE6F5F944D}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_04		1407072
+	508282993	HIt wall_SFX_03	.cache\F6\{F62511A3-C731-1F3D-FECE-A1C0BCF60D19}.wem		\Containers\Default Work Unit\SFX\Character\Attack\HItwall\HIt wall_SFX_03		22146
+	508783778	HIt wall_SFX_04	.cache\4C\{4CC42E57-1460-9A6D-AB01-531D8E6A9351}.wem		\Containers\Default Work Unit\SFX\Character\Attack\HItwall\HIt wall_SFX_04		13964
+	516298496	Meat_SFX_01	.cache\33\{33C47CC7-2E50-7A47-B0EF-484509184962}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Meatdrop\Meat_SFX_01		24096
 	530637610	Heavy Swing Attack_SFX_05	.cache\47\{470B4AFB-D66D-2411-867B-E0A9C5B540B4}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_05		30130
 	539053491	Heavy Swing Attack_SFX_03	.cache\94\{94F7F40E-9546-2B8C-2B8E-149059FAC40F}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_03		25126
 	545319319	Torch_SFX_03	.cache\B4\{B425430F-AF77-9683-D85D-45A4F83A08A1}.wem		\Containers\Default Work Unit\SFX\SFX\Torch\Torch_SFX\Torch_SFX_03		84728
-	559815180	Heavy Footsteps_Concrete_SFX_7	.cache\D3\{D3330DE8-D1FF-81BC-63B4-CA5BB2D17E5D}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_7		49326
+	559815180	Heavy Footsteps_Concrete_SFX_7	.cache\45\{459E2D39-13DD-6E70-775C-64FF13FB9E2A}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_7		22146
 	561361336	Monster_Dying_03	.cache\0B\{0BA3460C-00ED-4C52-13F1-D6065E0AA820}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Dying\Monster_Dying_03		139056
+	561937828	HIt wall_SFX_01	.cache\F7\{F79D243C-8E52-94DD-4E08-3DC5A9E028B7}.wem		\Containers\Default Work Unit\SFX\Character\Attack\HItwall\HIt wall_SFX_01		22492
 	567586919	Mouse_Click_SFX_01	.cache\08\{08E226E0-9478-B68C-CC77-5AF693DF0969}.wem		\Containers\Default Work Unit\SFX\SFX\Mouse_Click\Mouse_Click_SFX_01		19552
-	570848412	Heavy Footsteps_Concrete_SFX_6	.cache\8A\{8A9CA77E-CA76-0FEC-93DA-8D322238DAF4}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_6		37020
-	595690244	Monster_Taking Damage_SFX_04	.cache\55\{55846FC0-4FBB-3C2A-65AC-36BA2FE6EA4C}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_04		30866
+	570848412	Heavy Footsteps_Concrete_SFX_6	.cache\23\{23D2758F-759F-DDCE-7568-7E6C70656269}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_6		22146
+	581771089	Pop up_SFX_02	.cache\CF\{CF668063-5128-CACC-F335-7C7ECEAB00A7}.wem		\Containers\Default Work Unit\SFX\SFX\Pop up\Pop up_SFX_02		44546
+	594250527	Silents_SFX_05	.cache\6A\{6A56A097-C7E9-B9F5-7DFC-D9223A793B62}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_05		1407072
 	601360182	Owl_SFX_01	.cache\29\{29FE1B11-7224-4328-A13C-5BBB91FA37C2}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Owl_SFX_01		787776
-	672200095	Monster Short Attack_SFX_04	.cache\89\{897DE346-EC9F-372D-71CB-6568802C482B}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_04		170004
+	619464142	Picking up_SFX_01	.cache\F3\{F3C4801E-6518-9F6A-2614-7AC3CE585050}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Meat Pickup\Picking up_SFX_01		14332
+	630832922	Timer_SFX_01	.cache\A3\{A3BAAC9D-80C9-8A55-B7AE-201185D2291B}.wem		\Containers\Default Work Unit\SFX\SFX\Timer\Timer SFX\Timer_SFX_01		7015352
+	659317698	Heart Beat_SFX_02	.cache\FA\{FA647C9E-3EAA-85C2-74BC-F6EB8320D268}.wem		\Containers\Default Work Unit\SFX\SFX\HeartBeat\Heart Beat_SFX_02		88296
+	665600931	Character_Taking Damge_SFX_04	.cache\87\{87782647-1477-019E-7880-3FF76F29BEDC}.wem		\Containers\Default Work Unit\SFX\Character\Character_Taking Damage\Taking Damage\Character_Taking Damge_SFX_04		30416
+	672200095	Monster Short Attack_SFX_04	.cache\89\{897DE346-EC9F-372D-71CB-6568802C482B}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_04		170004
 	673111649	Heavy Monster_Sleeping_02	.cache\8F\{8F10F3DA-0FC7-72D0-F311-E7FC204771FD}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Sleep\Heavy Monster_Sleeping_02		1649302
-	690440610	Heavy Footsteps_Concrete_SFX_2	.cache\B3\{B30E27AA-931B-D255-AB03-E493FEFE3D94}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_2		49326
+	690440610	Heavy Footsteps_Concrete_SFX_2	.cache\97\{9798928A-4155-E39B-F0D4-526B1B75AF2E}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_2		24386
 	745087370	Coin_SFX_04	.cache\3D\{3D53E6F4-6177-1A5C-F627-677DBCE8CC36}.wem		\Containers\Default Work Unit\SFX\SFX\Coin\Coin_Ram\Coin_SFX_04		138096
-	746145737	Monster_Taking Damage_SFX_01	.cache\C5\{C5D9F3E9-0DB7-B3D8-3A98-B0BA98F7C796}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_01		37020
 	768524929	Intro_Ambience_roomtone_SFX_01	.cache\03\{03935AC4-DA1F-0EC1-4CC3-84121E31174D}.wem		\Containers\Default Work Unit\SFX\BG\Intro_BG\Intro_Ambience_roomtone_SFX_01		44772024
-	771801313	Monster_Taking Damage_SFX_07	.cache\C7\{C7557DC7-5A24-8FB2-BD1E-13E814133D08}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_SFX_07		30866
 	777475319	Monster_Dying_04	.cache\C0\{C02E209C-5710-2538-A45D-68DD856C8117}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Dying\Monster_Dying_04		139056
+	783012075	Silents_SFX_02 - Copy	.cache\FF\{FF73FB7E-D2A3-6065-060A-57A2B0891C64}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Silents_SFX_02 - Copy		529296
+	791021478	Monster_Taking Damage_(02)SFX_05	.cache\FD\{FDC4C433-C05F-D94A-45BE-AEA164001301}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_05		22596
 	800486418	Coin_SFX_03	.cache\EE\{EE5E49C8-59E9-1143-9671-03C84E06FE2B}.wem		\Containers\Default Work Unit\SFX\SFX\Coin\Coin_Ram\Coin_SFX_03		138096
+	811549970	Monster Claw attack_SFX_03	.cache\C3\{C3EDAFF3-06F6-049F-39E5-9961A3AAC6BE}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Attack\Monster Claw attack_SFX_03		30096
 	818453510	Typing_SFX_06	.cache\B2\{B24C58FB-A1C1-FA2D-13C4-959B91AE7FC4}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_06		27096
 	822342776	Heavy Swing Attack_SFX_02	.cache\E4\{E4CE70AF-28C8-4053-8B72-6675E074320E}.wem		\Containers\Default Work Unit\SFX\Character\Attack\Heavy Attack_SFX\Heavy Swing Attack_SFX_02		30808
-	832371534	Monster Short Attack_SFX_03	.cache\00\{00AEDCD0-6D40-FE1A-C793-26770ACD9FB5}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_03		295476
+	832371534	Monster Short Attack_SFX_03	.cache\00\{00AEDCD0-6D40-FE1A-C793-26770ACD9FB5}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_03		295476
+	835511529	Monster_SFX_04	.cache\C4\{C4E92D90-02E5-A896-88ED-9729EE854780}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_04		705744
 	835930381	Owl_SFX_02	.cache\8F\{8FC8EFFA-2C6D-649F-AFB8-149C2A4CC0E9}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Owl_SFX_02		664702
+	841035781	Monster_Taking Damage_(02)SFX_02	.cache\02\{0227D90E-CAA7-DD87-733B-DF89AA8F407C}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_02		19596
+	856509737	Combat_Music	.cache\CF\{CFE6B27D-E333-FB7E-0075-E919BE08AE94}.wem		\Containers\Default Work Unit\SFX\Music\Combat Music\Combat_Music		16934496
 	860491940	tranquilizer_SFX_02	.cache\BE\{BE62C767-FAA9-D4BB-1311-465F6B1E0CDF}.wem		\Containers\Default Work Unit\SFX\SFX\Tranqillizer\Tranqillizer_SFX\tranquilizer_SFX_02		73942
 	875338398	Wind Noise_SFX_01	.cache\AD\{AD16CAE7-BBB8-A0A9-8133-34FD1BC933E1}.wem		\Containers\Default Work Unit\SFX\BG\BG\Wind Noise_SFX_01		11815296
-	890214870	Heavy Footsteps_Concrete_SFX_8	.cache\E7\{E70BBD0D-52F1-5AD4-5231-84FFAE45FE5D}.wem		\Containers\Default Work Unit\Footsteps\Footsteps_Concrete_01\Heavy Footsteps_Concrete_SFX_8		43174
-	891077320	Monster Short Attack_SFX_07	.cache\67\{672EB00E-1A09-31F3-69C5-DF9BA9188F29}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_07		172404
+	890214870	Heavy Footsteps_Concrete_SFX_8	.cache\FF\{FF5924D5-78A0-3DBB-A983-B9BCDF01161C}.wem		\Containers\Default Work Unit\SFX\Footsteps\Footsteps_Concrete\Heavy Footsteps_Concrete_SFX_8		22146
+	891077320	Monster Short Attack_SFX_07	.cache\67\{672EB00E-1A09-31F3-69C5-DF9BA9188F29}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_07		172404
+	908201019	Meat_SFX_02	.cache\08\{08A3816D-5F02-E302-D8B3-CF4E38377470}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Meatdrop\Meat_SFX_02		42846
 	918236435	Coin_SFX_02	.cache\6F\{6F8F1C4C-E114-2C5C-CBD3-9E6D008801B9}.wem		\Containers\Default Work Unit\SFX\SFX\Coin\Coin_Ram\Coin_SFX_02		156096
-	936935450	Monster Short Attack_SFX_01	.cache\E8\{E8F96234-8863-AD6F-B9CE-5D650BB636BD}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Short Attack 1\Monster Short Attack_SFX_01		197016
+	933678183	Silents_SFX_06	.cache\3D\{3D1C8B5B-C499-DDCA-E3B0-13309EA90D3C}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_06		1407072
+	935340956	Monster_Drag_01	.cache\D0\{D06107DD-1678-CC72-D5E3-2AD86463697F}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Drag\Monster_Drag_01		335476
+	936935450	Monster Short Attack_SFX_01	.cache\C9\{C9DDC7AF-9A9B-3366-61D4-4F6715E2F32D}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Roar\Monster Short Attack_SFX_01		197064
 	938792546	tranquilizer_SFX_01	.cache\79\{79190F26-EE0A-3514-C22B-082D9685E778}.wem		\Containers\Default Work Unit\SFX\SFX\Tranqillizer\Tranqillizer_SFX\tranquilizer_SFX_01		73942
 	975084610	Coin bag_SFX_02	.cache\8C\{8CA14A84-8A88-7FF0-F0C5-F5B139DEC395}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Bag\Coin_Bag_Ram\Coin bag_SFX_02		156096
+	991452370	Silents_SFX_08	.cache\FF\{FFFB1B00-03F1-5E85-60ED-B16BCA43021F}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Silents_SFX_08		1407072
 	995998401	Coin_SFX_01	.cache\EF\{EF65CB27-F6B7-C174-BAC5-2BEFB6AFAB79}.wem		\Containers\Default Work Unit\SFX\SFX\Coin\Coin_Ram\Coin_SFX_01		120096
 	1004416732	Coin machine_SFX_01	.cache\F8\{F8FEBCE7-BE05-055C-6052-D817F0E50D54}.wem		\Containers\Default Work Unit\SFX\SFX\Coin_Machine\Coin machine_SFX_01		162096
+	1014673084	Monster_Taking Damage_(02)SFX_01	.cache\89\{8902B468-1721-0FE9-B04B-1673C48AF7F0}.wem		\Containers\Default Work Unit\SFX\Character\Monster\Monster_Damage\Monster_Taking Damage_(02)SFX_01		21894
+	1016150590	Silents_SFX_03 - Copy	.cache\EC\{EC5084E3-048F-00DD-EF39-4183DDADB939}.wem		\Containers\Default Work Unit\SFX\BG\Owl\Owl_SFX\Silents_SFX_03 - Copy		529296
 	1042949853	Typing_SFX_13	.cache\28\{28E57C54-8C4E-9EC9-F16E-EAD9D73B5AD9}.wem		\Containers\Default Work Unit\SFX\SFX\Typing\Type_Ram\Typing_SFX_13		24096
+	1051762025	HIt wall_SFX_02	.cache\82\{829AAC37-A587-61DC-F233-BFF0659E4668}.wem		\Containers\Default Work Unit\SFX\Character\Attack\HItwall\HIt wall_SFX_02		26282
+	1065204959	Monster_SFX_05	.cache\61\{61CAB802-F57C-1E72-59B7-9F421CD60F35}.wem		\Containers\Default Work Unit\SFX\BG\Monster Noise\MonsterNoise_SFX\Monster_SFX_05		882096
 

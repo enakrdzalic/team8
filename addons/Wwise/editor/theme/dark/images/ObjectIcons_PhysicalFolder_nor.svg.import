@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brq0yscqpprxy"
-path="res://.godot/imported/ObjectIcons_PhysicalFolder_nor.svg-82468feabfe69096fd40fca0a8b27873.ctex"
+path="res://.godot/imported/ObjectIcons_PhysicalFolder_nor.svg-fe1760182da787e91c04458750d3cd3e.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/Wwise/editor/theme/dark/images/ObjectIcons_PhysicalFolder_nor.svg"
-dest_files=["res://.godot/imported/ObjectIcons_PhysicalFolder_nor.svg-82468feabfe69096fd40fca0a8b27873.ctex"]
+source_file="res://addons/Wwise/editor/theme/dark/images/ObjectIcons_PhysicalFolder_nor.svg"
+dest_files=["res://.godot/imported/ObjectIcons_PhysicalFolder_nor.svg-fe1760182da787e91c04458750d3cd3e.ctex"]
 
 [params]
 

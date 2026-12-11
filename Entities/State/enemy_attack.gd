@@ -7,6 +7,7 @@ class_name EnemyAttack
 
 var player: CharacterBody2D
 var hit_player_this_swing := false
+var hit_sound_played := false
 @onready var sprite := enemy.get_node("AnimatedSprite2D") as AnimatedSprite2D
 @onready var hitbox := enemy.get_node_or_null("AttackHitbox") as Area2D
 
@@ -29,6 +30,9 @@ func physicsUpdate(_delta: float) -> void:
 		return
 
 	if sprite.animation == &"enemy_attack" and sprite.is_playing():
+		if not hit_sound_played and sprite.frame >= 3:
+			hit_sound_played = true
+			enemy.get_node("Monster_Attack").post_event()
 		try_damage_player()
 		return
 
@@ -53,9 +57,10 @@ func update_hitbox_offset(direction: Vector2) -> void:
 	hitbox.rotation = angle
 
 func attack() -> void:
-	hit_player_this_swing = false
+	hit_player_this_swing = false 
+	hit_sound_played = false 
 	sprite.play(&"enemy_attack")
-	enemy.get_node("Monster_ShortAttack").post_event()
+	enemy.get_node("Monster_Roar").post_event()
 
 func try_damage_player() -> void:
 	if hit_player_this_swing or hitbox == null or not is_instance_valid(player):

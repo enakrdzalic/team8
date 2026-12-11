@@ -1,8 +1,14 @@
 Audio Bus	ID	Name			Wwise Object Path	Notes
+	63796330	Main_music			\Default Work Unit\Main Audio Bus\Music\Main_music	
 	180661997	Attack			\Default Work Unit\Main Audio Bus\Character\Attack	
 	393239870	SFX			\Default Work Unit\Main Audio Bus\SFX	
 	436743010	Character			\Default Work Unit\Main Audio Bus\Character	
+	596876398	Monster_noise			\Default Work Unit\Main Audio Bus\BG Ambience\Monster_noise	
 	679047689	Owl			\Default Work Unit\Main Audio Bus\BG Ambience\Owl	
+	779278001	Death			\Default Work Unit\Main Audio Bus\Character\Death	
+	855317084	Alarm			\Default Work Unit\Main Audio Bus\SFX\Alarm	
+	880978523	Monster_Dying			\Default Work Unit\Main Audio Bus\Monster\Monster_Dying	
+	988657033	Monster_Sleep			\Default Work Unit\Main Audio Bus\Monster\Monster_Sleep	
 	1069431850	Player			\Default Work Unit\Main Audio Bus\Character\Player	
 	1599183472	Typing			\Default Work Unit\Main Audio Bus\SFX\Typing	
 	1870080928	BG			\Default Work Unit\Main Audio Bus\BG Ambience\BG	
@@ -10,22 +16,64 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	1932095129	Combat_Music			\Default Work Unit\Main Audio Bus\Music\Combat_Music	
 	2093333966	Intro_Ambinece			\Default Work Unit\Main Audio Bus\Music\Intro_Ambinece	
 	2246998526	Main Audio Bus			\Default Work Unit\Main Audio Bus	
-	2376328173	Monster			\Default Work Unit\Main Audio Bus\Character\Monster	
+	2376328173	Monster			\Default Work Unit\Main Audio Bus\Monster	
 	2385628198	Footsteps			\Default Work Unit\Main Audio Bus\Character\Footsteps	
+	2564005774	Monster_Drag			\Default Work Unit\Main Audio Bus\Monster\Monster_Drag	
+	2642424130	Popout			\Default Work Unit\Main Audio Bus\SFX\Popout	
 	2775822200	Tranqillizer			\Default Work Unit\Main Audio Bus\SFX\Tranqillizer	
+	3060755425	Heart Beat			\Default Work Unit\Main Audio Bus\SFX\Heart Beat	
+	3063664761	Monster_Meat			\Default Work Unit\Main Audio Bus\Monster\Monster_Meat	
+	3422627564	Monster_Attack			\Default Work Unit\Main Audio Bus\Monster\Monster_Attack	
 	3497315283	Ambinece			\Default Work Unit\Main Audio Bus\Music\Ambinece	
+	3498479171	Monster_Damage			\Default Work Unit\Main Audio Bus\Monster\Monster_Damage	
+	3531164372	Monster_Roar			\Default Work Unit\Main Audio Bus\Monster\Monster_Roar	
 	3534600765	Insect			\Default Work Unit\Main Audio Bus\BG Ambience\Insect	
 	3603273110	Coin			\Default Work Unit\Main Audio Bus\SFX\Coin	
 	3695522715	Mouse_Click			\Default Work Unit\Main Audio Bus\SFX\Mouse_Click	
 	3773007966	Open_Bag			\Default Work Unit\Main Audio Bus\SFX\Open_Bag	
 	3883537504	BG Ambience			\Default Work Unit\Main Audio Bus\BG Ambience	
+	3920142940	Timer			\Default Work Unit\Main Audio Bus\SFX\Timer	
+	3982101491	Monster_Meat Pickup			\Default Work Unit\Main Audio Bus\Monster\Monster_Meat Pickup	
 	3991942870	Music			\Default Work Unit\Main Audio Bus\Music	
 
 Effect plug-ins	ID	Name	Type				Notes
+	11483223	Parametric EQ (Custom)	Wwise Parametric EQ			
+	57091489	Parametric EQ (Custom)	Wwise Parametric EQ			
+	76150981	Parametric EQ (Custom)	Wwise Parametric EQ			
+	86219914	Parametric EQ (Custom)	Wwise Parametric EQ			
+	91128888	Parametric EQ (Custom)	Wwise Parametric EQ			
+	109587162	Parametric EQ (Custom)	Wwise Parametric EQ			
+	166256790	Parametric EQ (Custom)	Wwise Parametric EQ			
+	200908385	Parametric EQ (Custom)	Wwise Parametric EQ			
+	257449546	Parametric EQ (Custom)	Wwise Parametric EQ			
+	280002241	Parametric EQ (Custom)	Wwise Parametric EQ			
+	283941630	Parametric EQ (Custom)	Wwise Parametric EQ			
+	329990254	Parametric EQ (Custom)	Wwise Parametric EQ			
+	378672191	Parametric EQ (Custom)	Wwise Parametric EQ			
+	379156257	Parametric EQ (Custom)	Wwise Parametric EQ			
+	399382180	Parametric EQ (Custom)	Wwise Parametric EQ			
+	401506040	Parametric EQ (Custom)	Wwise Parametric EQ			
+	478701701	Parametric EQ (Custom)	Wwise Parametric EQ			
+	513936578	Parametric EQ (Custom)	Wwise Parametric EQ			
 	584108288	Parametric EQ (Custom)	Wwise Parametric EQ			
-	596671754	Hall_Large_Dark (Custom)	Wwise RoomVerb			
+	632180767	Parametric EQ (Custom)	Wwise Parametric EQ			
+	643970022	Parametric EQ (Custom)	Wwise Parametric EQ			
+	653712915	Parametric EQ (Custom)	Wwise Parametric EQ			
+	667264596	Parametric EQ (Custom)	Wwise Parametric EQ			
+	676787219	Parametric EQ (Custom)	Wwise Parametric EQ			
+	730376442	Hall_Large_Dark (Custom)	Wwise RoomVerb			
+	785577621	Parametric EQ (Custom)	Wwise Parametric EQ			
+	799335361	Parametric EQ (Custom)	Wwise Parametric EQ			
 	801331279	Parametric EQ (Custom)	Wwise Parametric EQ			
+	833505636	Parametric EQ (Custom)	Wwise Parametric EQ			
+	846527044	Parametric EQ (Custom)	Wwise Parametric EQ			
+	902802768	Hall_Large_Dark (Custom)	Wwise RoomVerb			
 	914994510	Parametric EQ (Custom)	Wwise Parametric EQ			
+	944687577	Parametric EQ (Custom)	Wwise Parametric EQ			
+	946241498	Parametric EQ (Custom)	Wwise Parametric EQ			
+	960892908	Parametric EQ (Custom)	Wwise Parametric EQ			
+	972670282	Parametric EQ (Custom)	Wwise Parametric EQ			
+	1055955400	Hall_Large_Dark (Custom)	Wwise RoomVerb			
 	2141574376	Parametric_EQ	Wwise Parametric EQ			
 
 Audio Devices	ID	Name	Type				Notes

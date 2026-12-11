@@ -67,12 +67,12 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "BACK TO MAIN"
 
-[node name="AkBank" type="AkBank" parent="."]
+[node name="AkBank" type="AkBank" parent="." unique_id=1986494206]
 bank = ExtResource("4_ui_bank")
 load_on = 1
 unload_on = 3
 
-[node name="AkListener2D" type="AkListener2D" parent="."]
+[node name="AkListener2D" type="AkListener2D" parent="." unique_id=1682003010]
 
 [node name="UI_Typing" type="AkEvent2D" parent="." unique_id=404147819]
 event = ExtResource("2_d0lvn")

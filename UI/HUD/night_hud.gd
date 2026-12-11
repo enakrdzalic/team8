@@ -112,6 +112,8 @@ func _ready() -> void:
 	_refresh_storage(GameManager.stored_butchered_count(), GameManager.stored_monster_count())
 	_refresh_home_actions()
 	_display_hearts()
+	heart_list[0].get_child(0).frame_changed.connect(_on_last_heart_frame)   
+
 	_style_start_caption()
 	_maybe_show_start_caption()
 
@@ -166,6 +168,7 @@ func _on_meat_gathered(world_position: Vector2, count: int) -> void:
 
 
 func _fly_meat_to_panel(world_position: Vector2) -> void:
+	print("FLY MEAT")
 	var start := get_viewport().get_canvas_transform() * world_position
 	var hover := start + Vector2(0, -42)
 	var target := meat_icon.get_global_rect().get_center()
@@ -200,6 +203,7 @@ func _fly_meat_to_panel(world_position: Vector2) -> void:
 
 
 func _pulse_meat_icon() -> void:
+	$MeatPickup.post_event()
 	var tween := create_tween()
 	tween.tween_property(meat_icon, "scale", Vector2(1.2, 1.2), 0.08)
 	tween.tween_property(meat_icon, "scale", Vector2.ONE, 0.12)
@@ -528,7 +532,8 @@ func _show_hint_toast(text: String) -> void:
 	_toast_id += 1
 	var id := _toast_id
 	_toast_busy = true
-
+  
+  $PopupSound.post_event()
 	_kill_hint_tweens()
 	_pause_for_hint()
 	hint_label.text = text
@@ -559,7 +564,7 @@ func _show_hint_toast(text: String) -> void:
 		if id == _toast_id:
 			_dismiss_hint()
 		return
-
+	$HintCloseSound.post_event()
 	_hint_tween = create_tween()
 	_hint_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_hint_tween.set_parallel(true)
@@ -611,3 +616,9 @@ func _on_health_changed(health: int) -> void:
 		heart_list[0].get_child(0).play("danger")
 	elif health > 1:
 		heart_list[0].get_child(0).play("idle")
+
+func _on_last_heart_frame() -> void:
+	var heart_sprite := heart_list[0].get_child(0) as AnimatedSprite2D
+	if heart_sprite.animation == &"danger":
+		if heart_sprite.frame == 1:
+			$HeartBeat.post_event()

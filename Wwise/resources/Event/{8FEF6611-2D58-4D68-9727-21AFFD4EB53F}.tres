@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://d1jq48d1suf3"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_Popup_Main"
+id = 1893437840
+guid = "{8FEF6611-2D58-4D68-9727-21AFFD4EB53F}"
+dummy = true

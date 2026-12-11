@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://21x5pr7udrgr"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_Timer_Main"
+id = 1315022119
+guid = "{6B48AF9E-3F75-4806-BA81-64172BB3E405}"
+dummy = true

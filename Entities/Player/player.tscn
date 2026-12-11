@@ -9,6 +9,9 @@
 [ext_resource type="WwiseEvent" uid="uid://tkqhmia7akgh" path="res://Wwise/resources/Event/{BD8E9E9A-7082-4BD4-BDA1-D52C940B1941}.tres" id="4_8fjmc"]
 [ext_resource type="WwiseEvent" uid="uid://bakidqpkpn8ah" path="res://Wwise/resources/Event/{2F14897B-45E4-4DC2-A861-68659BF21D7D}.tres" id="4_fkugw"]
 [ext_resource type="Texture2D" uid="uid://dp5b7ijhw04kj" path="res://Assets/Art/Player/walk_back_spritesheet.png" id="6_lub02"]
+[ext_resource type="WwiseEvent" uid="uid://w0e3sjpv5bhy" path="res://Wwise/resources/Event/{1D73FE61-C5BF-47B3-9911-A3EFA0A72693}.tres" id="9_bectd"]
+[ext_resource type="WwiseEvent" uid="uid://cepltp08pxutp" path="res://Wwise/resources/Event/{8C0DB267-E3D9-44CF-96DA-76B2FF1BAF3E}.tres" id="11_7thud"]
+[ext_resource type="WwiseEvent" uid="uid://boyo6jmmwtuom" path="res://Wwise/resources/Event/{FA31A852-E920-4992-96B8-CB405C2B73C0}.tres" id="12_a1qjk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ihd5t"]
 shader = ExtResource("3_qiwj3")
@@ -684,20 +687,6 @@ tracks/0/keys = {
 "update": 1,
 "values": [true, false]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Monster_Damage")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"post_event"
-}]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qiwj3"]
 _data = {
@@ -765,9 +754,19 @@ event = ExtResource("3_bls4j")
 [node name="HeavyAttack" type="AkEvent2D" parent="." unique_id=612970416]
 event = ExtResource("4_fkugw")
 
+[node name="TakingDamage" type="AkEvent2D" parent="." unique_id=33421272]
+event = ExtResource("9_bectd")
+scale = Vector2(1.0000002, 1.0000002)
+
 [node name="HitFlashAnime" type="AnimationPlayer" parent="." unique_id=2010751256]
 callback_mode_method = 1
 libraries/ = SubResource("AnimationLibrary_qiwj3")
+
+[node name="Death" type="AkEvent2D" parent="." unique_id=98676254]
+event = ExtResource("11_7thud")
+
+[node name="Hitwall" type="AkEvent2D" parent="." unique_id=1344701510]
+event = ExtResource("12_a1qjk")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackHitbox" to="." method="_on_hitbox_body_entered"]
