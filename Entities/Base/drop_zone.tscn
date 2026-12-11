@@ -35,6 +35,7 @@ position = Vector2(1.5, -2)
 shape = SubResource("RectangleShape2D_f3rpb")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1751212463]
+visible = false
 position = Vector2(0, 0.1250049)
 scale = Vector2(0.14015152, 0.17759149)
 occluder = SubResource("OccluderPolygon2D_pvswy")

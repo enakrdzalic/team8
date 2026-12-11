@@ -41,6 +41,12 @@ func _ready() -> void:
 	blend_mode = Light2D.BLEND_MODE_ADD
 	enabled = false
 	_schedule_next_event(true)
+	# Snap to the player's starting facing so the beam doesn't swing from +X.
+	var body := get_parent() as CharacterBody2D
+	if body != null:
+		var facing: Variant = body.get("last_direction")
+		if facing is Vector2 and facing.length_squared() >= 0.001:
+			rotation = facing.angle()
 
 
 func _process(delta: float) -> void:
@@ -71,14 +77,7 @@ func _process(delta: float) -> void:
 
 	_update_flicker(delta)
 	energy = BASE_ENERGY * _energy_mul
-	# Cooler / thinner when the flame dips, warmer when it recovers.
-	var warmth := lerpf(0.78, 1.0, clampf((_energy_mul - 0.35) / 0.65, 0.0, 1.0))
-	color = Color(
-		_base_color.r,
-		_base_color.g * warmth,
-		_base_color.b * (0.85 + 0.15 * warmth),
-		_base_color.a,
-	)
+	color = _base_color
 
 
 func set_flicker_strength(strength: float) -> void:

@@ -30,7 +30,7 @@ signal health_changed(health: int)
 @export var max_meat_count : int = 3
 @export var max_dart_count : int = 3
 
-var last_direction := Vector2.RIGHT
+var last_direction := Vector2.DOWN
 var is_attacking: bool = false
 var is_dragging: bool = false
 var is_shooting: bool = false
@@ -118,16 +118,18 @@ func process_animation() -> void:
 		play_animation("idle", last_direction)
 	
 func play_animation(prefix: String, dir: Vector2) -> void:
-	if dir.x > 0:
-		$AnimatedSprite2D.play(prefix + "_right")
-	elif dir.x < 0:
-		$AnimatedSprite2D.play(prefix + "_left")
-	elif dir.y > 0:
-		$AnimatedSprite2D.play(prefix + "_down")
-	elif dir.y < 0:
-		$AnimatedSprite2D.play(prefix + "_up")
+	# Use the dominant axis so tiny diagonal input doesn't flip left/right vs up/down
+	# every frame (that restarts the anim and looks like flickering).
+	var anim := prefix
+	if absf(dir.x) > absf(dir.y):
+		anim += "_right" if dir.x > 0.0 else "_left"
+	elif absf(dir.y) > 0.0:
+		anim += "_down" if dir.y > 0.0 else "_up"
 	else:
 		$AnimatedSprite2D.stop()
+		return
+	if $AnimatedSprite2D.animation != anim or not $AnimatedSprite2D.is_playing():
+		$AnimatedSprite2D.play(anim)
 
 ## Handling Attacking ##
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtihfe1f2wood"
-path="res://.godot/imported/ObjectIcons_State_nor.svg-fe321c6257c5e6f0e9589a7e6eff443a.ctex"
+path="res://.godot/imported/ObjectIcons_State_nor.svg-421dc207de3de7b254e608d45cb07c27.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/Wwise/editor/theme/dark/images/ObjectIcons_State_nor.svg"
-dest_files=["res://.godot/imported/ObjectIcons_State_nor.svg-fe321c6257c5e6f0e9589a7e6eff443a.ctex"]
+source_file="res://addons/Wwise/editor/theme/dark/images/ObjectIcons_State_nor.svg"
+dest_files=["res://.godot/imported/ObjectIcons_State_nor.svg-421dc207de3de7b254e608d45cb07c27.ctex"]
 
 [params]
 

@@ -33,4 +33,3 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _update_label() -> void:
 	meat_label.text = "Meat: %d" % GameManager.stored_meat.size()
-
