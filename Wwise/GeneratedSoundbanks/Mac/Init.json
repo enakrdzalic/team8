@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{0F6229C1-908E-A739-98D4-4F0B7CD01870}",
+    "Hash": "{1FB6DDCF-0282-D55A-83BC-E0E991895917}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -107,7 +107,7 @@
       {
        "Id": "329990254",
        "Name": "Parametric EQ (Custom)",
-       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monste_noise\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monster_noise\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{2A1020F3-9DED-42F4-9B6A-A4E91D5EFC25}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
@@ -137,6 +137,14 @@
        "LibId": "6881283"
       },
       {
+       "Id": "401506040",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Death\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{C885186A-033A-429C-8C66-B424415D3812}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "478701701",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music\\Ambinece\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -161,18 +169,18 @@
        "LibId": "6881283"
       },
       {
-       "Id": "596671754",
-       "Name": "Hall_Large_Dark (Custom)",
-       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\[Effect Slot [0]: (RoomVerb)]\\Hall_Large_Dark (Custom)",
-       "GUID": "{4955D6DC-7330-4F0F-9D87-1196D963D4FA}",
-       "LibName": "Wwise RoomVerb",
-       "LibId": "7733251"
-      },
-      {
        "Id": "632180767",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{0CA45E3C-B482-4852-B2B9-F95F8DB67BB8}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "643970022",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Popout\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{0D5CF2F5-EECA-4FB9-AF94-CBB29D2F15D1}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       },
@@ -191,6 +199,14 @@
        "GUID": "{C62DE2D1-1952-4CD3-9068-F20207354268}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
+      },
+      {
+       "Id": "730376442",
+       "Name": "Hall_Large_Dark (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl\\[Effect Slot [1]: (RoomVerb)]\\Hall_Large_Dark (Custom)",
+       "GUID": "{0B12826F-6CC3-4EAA-AC8F-53F6C3E61BD0}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
       },
       {
        "Id": "785577621",
@@ -233,6 +249,14 @@
        "LibId": "6881283"
       },
       {
+       "Id": "902802768",
+       "Name": "Hall_Large_Dark (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Insect\\[Effect Slot [1]: (RoomVerb)]\\Hall_Large_Dark (Custom)",
+       "GUID": "{C98BC0BA-234B-416F-A78F-C1735A13CB2D}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      },
+      {
        "Id": "914994510",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Footsteps\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -271,6 +295,14 @@
        "GUID": "{4D14CAE8-E5D3-4CAE-9000-BD63C7B88E7C}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
+      },
+      {
+       "Id": "1055955400",
+       "Name": "Hall_Large_Dark (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monster_noise\\[Effect Slot [1]: (RoomVerb)]\\Hall_Large_Dark (Custom)",
+       "GUID": "{ABD0BE87-F910-46D3-AD1D-842F0BDDCBAE}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
       }
      ],
      "ShareSets": [
@@ -360,6 +392,23 @@
       }
      },
      {
+      "Id": "596876398",
+      "Name": "Monster_noise",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monster_noise",
+      "GUID": "{4D20D616-6870-4A94-B8F8-DF6BCADCA59B}",
+      "Color": "10",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "329990254"
+        },
+        {
+         "Id": "1055955400"
+        }
+       ]
+      }
+     },
+     {
       "Id": "679047689",
       "Name": "Owl",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Owl",
@@ -369,6 +418,23 @@
        "Custom": [
         {
          "Id": "632180767"
+        },
+        {
+         "Id": "730376442"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "779278001",
+      "Name": "Death",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Character\\Death",
+      "GUID": "{35B42248-3AB4-4D4B-B9F6-B6504023E262}",
+      "Color": "11",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "401506040"
         }
        ]
       }
@@ -425,20 +491,6 @@
        "Custom": [
         {
          "Id": "200908385"
-        }
-       ]
-      }
-     },
-     {
-      "Id": "1320854278",
-      "Name": "Monste_noise",
-      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience\\Monste_noise",
-      "GUID": "{4D20D616-6870-4A94-B8F8-DF6BCADCA59B}",
-      "Color": "10",
-      "PluginRefs": {
-       "Custom": [
-        {
-         "Id": "329990254"
         }
        ]
       }
@@ -562,6 +614,20 @@
       }
      },
      {
+      "Id": "2642424130",
+      "Name": "Popout",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Popout",
+      "GUID": "{7CF0F444-15ED-4358-BC22-8751265BDBAC}",
+      "Color": "4",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "643970022"
+        }
+       ]
+      }
+     },
+     {
       "Id": "2775822200",
       "Name": "Tranqillizer",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX\\Tranqillizer",
@@ -669,6 +735,9 @@
        "Custom": [
         {
          "Id": "166256790"
+        },
+        {
+         "Id": "902802768"
         }
        ]
       }
@@ -720,14 +789,7 @@
       "Name": "BG Ambience",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\BG Ambience",
       "GUID": "{1537F813-708E-419E-B99F-B9627D9E7C1B}",
-      "Color": "10",
-      "PluginRefs": {
-       "Custom": [
-        {
-         "Id": "596671754"
-        }
-       ]
-      }
+      "Color": "10"
      },
      {
       "Id": "3920142940",
@@ -1335,6 +1397,6 @@
     ]
    }
   ],
-  "FileHash": "{3C180454-3E6A-6A4E-B168-DA5AC42FF858}"
+  "FileHash": "{8ABEDBF4-4BFD-B55F-6414-193D672BB59B}"
  }
 }

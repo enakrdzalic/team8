@@ -1,0 +1,8 @@
+[gd_resource type="WwiseEvent" format=3 uid="uid://boyo6jmmwtuom"]
+
+[resource]
+is_in_user_defined_sound_bank = true
+name = "Play_Hitwall_Main"
+id = 4097517355
+guid = "{FA31A852-E920-4992-96B8-CB405C2B73C0}"
+dummy = true

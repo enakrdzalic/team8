@@ -16,6 +16,7 @@ func _on_body_entered(body: Node2D) -> void:
 		_update_label()
 		if GameManager.stored_meat.size() > before:          
 			$MeatDrop.post_event()
+		
 	elif body.is_in_group(&"Enemy"):
 		var enemy_state = body.state_machine.current_state
 		if enemy_state is EnemySleep:

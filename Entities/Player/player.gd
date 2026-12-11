@@ -40,6 +40,7 @@ var dragged_body_parent: Node = null
 var drag_axis := Vector2.ZERO
 var drag_sound_playing := false
 var dart_count: int
+var hit_wall_this_swing := false
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
@@ -133,6 +134,7 @@ func play_animation(prefix: String, dir: Vector2) -> void:
 
 func attack() -> void:
 	$HeavyAttack.post_event()
+	hit_wall_this_swing = false
 	is_attacking = true
 	$AttackHitbox/CollisionShape2D.set_deferred("disabled", false)
 	play_animation("attack", last_direction)
@@ -214,12 +216,18 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_attacking and body.is_in_group("Enemy"):
 		print(body.name + " hit")
 		body.take_damage(weapon_damage, self)
+	elif is_attacking and body != self and not hit_wall_this_swing:      
+		hit_wall_this_swing = true                                      
+		$Hitwall.post_event()   
 
 func take_damage(damage: int, attacker: Node2D) -> void:
 	if health > 0:
 		health = maxi(0, health - damage)
 		print("player get damage: " + str(damage) + " from " + str(attacker.name))
-		$TakingDamage.post_event()
+		if health == 0:                      
+			$Death.post_event()               
+		else:          
+			$TakingDamage.post_event()
 		$HitFlashAnime.play("hit")
 		emit_signal("health_changed", health)
 		if health == 0:

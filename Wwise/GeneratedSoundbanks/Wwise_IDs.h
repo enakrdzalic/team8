@@ -20,9 +20,11 @@ namespace AK
         static const AkUniqueID PLAY_COIN_MAIN = 2535968479U;
         static const AkUniqueID PLAY_COINBAG_MAIN = 3715660239U;
         static const AkUniqueID PLAY_COINMACHINE_MAIN = 2921373780U;
+        static const AkUniqueID PLAY_DEATH_MAIN = 3334313580U;
         static const AkUniqueID PLAY_FOOTSTEP_MAIN = 1262687212U;
         static const AkUniqueID PLAY_HEARTBEAT_MAIN = 1709678634U;
         static const AkUniqueID PLAY_HEAVYATTACK_MAIN = 396585373U;
+        static const AkUniqueID PLAY_HITWALL_MAIN = 4097517355U;
         static const AkUniqueID PLAY_MA_MAIN = 3609265728U;
         static const AkUniqueID PLAY_MAINTHEME_MAIN = 1648885008U;
         static const AkUniqueID PLAY_MD_MAIN = 1327240191U;
@@ -90,13 +92,13 @@ namespace AK
         static const AkUniqueID CHARACTER = 436743010U;
         static const AkUniqueID COIN = 3603273110U;
         static const AkUniqueID COMBAT_MUSIC = 1932095129U;
+        static const AkUniqueID DEATH = 779278001U;
         static const AkUniqueID FOOTSTEPS = 2385628198U;
         static const AkUniqueID HEART_BEAT = 3060755425U;
         static const AkUniqueID INSECT = 3534600765U;
         static const AkUniqueID INTRO_AMBINECE = 2093333966U;
         static const AkUniqueID MAIN_AUDIO_BUS = 2246998526U;
         static const AkUniqueID MAIN_MUSIC = 63796330U;
-        static const AkUniqueID MONSTE_NOISE = 1320854278U;
         static const AkUniqueID MONSTER = 2376328173U;
         static const AkUniqueID MONSTER_ATTACK = 3422627564U;
         static const AkUniqueID MONSTER_DAMAGE = 3498479171U;
@@ -104,6 +106,7 @@ namespace AK
         static const AkUniqueID MONSTER_DYING = 880978523U;
         static const AkUniqueID MONSTER_MEAT = 3063664761U;
         static const AkUniqueID MONSTER_MEAT_PICKUP = 3982101491U;
+        static const AkUniqueID MONSTER_NOISE = 596876398U;
         static const AkUniqueID MONSTER_ROAR = 3531164372U;
         static const AkUniqueID MONSTER_SLEEP = 988657033U;
         static const AkUniqueID MOUSE_CLICK = 3695522715U;
@@ -111,6 +114,7 @@ namespace AK
         static const AkUniqueID OPEN_BAG = 3773007966U;
         static const AkUniqueID OWL = 679047689U;
         static const AkUniqueID PLAYER = 1069431850U;
+        static const AkUniqueID POPOUT = 2642424130U;
         static const AkUniqueID SFX = 393239870U;
         static const AkUniqueID TIMER = 3920142940U;
         static const AkUniqueID TORCH = 1904864137U;

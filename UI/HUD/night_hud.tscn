@@ -5,10 +5,10 @@
 [ext_resource type="WwiseEvent" uid="uid://chcg4q7dt5moa" path="res://Wwise/resources/Event/{4B793C91-D186-4259-9683-C1F5988948F9}.tres" id="2_3yx6e"]
 [ext_resource type="WwiseEvent" uid="uid://21x5pr7udrgr" path="res://Wwise/resources/Event/{6B48AF9E-3F75-4806-BA81-64172BB3E405}.tres" id="2_ved35"]
 [ext_resource type="WwiseEvent" uid="uid://cu0r2bponkx4n" path="res://Wwise/resources/Event/{B4845F7A-9FE6-49D7-BAE6-07876E983C55}.tres" id="3_3yx6e"]
+[ext_resource type="PackedScene" uid="uid://c2hl2wnsrr8n7" path="res://Entities/Items/heart.tscn" id="3_jqrec"]
 [ext_resource type="WwiseEvent" uid="uid://irkr86wra0p1" path="res://Wwise/resources/Event/{C7A49A8A-D789-4A72-AAE2-3845E682F025}.tres" id="7_j4jxe"]
 [ext_resource type="WwiseEvent" uid="uid://d1jq48d1suf3" path="res://Wwise/resources/Event/{8FEF6611-2D58-4D68-9727-21AFFD4EB53F}.tres" id="7_ra8bq"]
 [ext_resource type="WwiseEvent" uid="uid://dsjnv4y1dp3vf" path="res://Wwise/resources/Event/{31EE792E-CD2F-4856-AA6B-E5EC64950A6E}.tres" id="9_a20hg"]
-[ext_resource type="PackedScene" uid="uid://c2hl2wnsrr8n7" path="res://Entities/Items/heart.tscn" id="3_jqrec"]
 
 [node name="NightHud" type="CanvasLayer" unique_id=714248857]
 layer = 10
