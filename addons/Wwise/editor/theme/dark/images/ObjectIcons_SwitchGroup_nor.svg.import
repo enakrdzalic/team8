@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6xeh0phqt10x"
-path="res://.godot/imported/ObjectIcons_SwitchGroup_nor.svg-b03ee2869b21f859b93550a6cd8b24e8.ctex"
+path="res://.godot/imported/ObjectIcons_SwitchGroup_nor.svg-71114365cfe169cc102f4ac36125ac27.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/Wwise/editor/theme/dark/images/ObjectIcons_SwitchGroup_nor.svg"
-dest_files=["res://.godot/imported/ObjectIcons_SwitchGroup_nor.svg-b03ee2869b21f859b93550a6cd8b24e8.ctex"]
+source_file="res://Addons/Wwise/editor/theme/dark/images/ObjectIcons_SwitchGroup_nor.svg"
+dest_files=["res://.godot/imported/ObjectIcons_SwitchGroup_nor.svg-71114365cfe169cc102f4ac36125ac27.ctex"]
 
 [params]
 
