@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bq4a7a0r7m16a" path="res://Assets/Art/KeyArt/logo_vertical_monochrome_dark.png" id="7_wlh6w"]
 
 [node name="Credit" type="Control" unique_id=803544279]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
