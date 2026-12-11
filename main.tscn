@@ -18,7 +18,6 @@
 [ext_resource type="Script" uid="uid://b7n3fadeblack" path="res://UI/fade_in.gd" id="9_fade"]
 [ext_resource type="Script" uid="uid://hdgwjtwsbpkx" path="res://Entities/Base/light_flicker.gd" id="10_82xsv"]
 [ext_resource type="PackedScene" uid="uid://dpo7yr3c5nd8a" path="res://UI/HUD/night_hud.tscn" id="10_hud"]
-[ext_resource type="WwiseEvent" uid="uid://c6e8x4ehascf" path="res://Wwise/resources/Event/{2463F55F-2AEC-4931-A913-449331EC2384}.tres" id="11_getpj"]
 [ext_resource type="PackedScene" uid="uid://dqc6jn5waeu6n" path="res://Entities/Base/drop_zone.tscn" id="13_meat"]
 [ext_resource type="Script" uid="uid://bc31imvqqc5dw" path="res://PGC/enemy_spawn_zone.gd" id="15_2cqfq"]
 [ext_resource type="Script" uid="uid://x6omlk01yx3i" path="res://PGC/enemy_spawner.gd" id="16_074og"]
@@ -780,7 +779,7 @@ flicker_speed = 4.0
 
 [node name="Lamp3" type="AnimatedSprite2D" parent="LampGroup" unique_id=661896427]
 z_index = -1
-position = Vector2(1656, 1642)
+position = Vector2(1600, 1827)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
 frame = 11
@@ -844,7 +843,7 @@ flicker_speed = 5.0
 
 [node name="Lamp7" type="AnimatedSprite2D" parent="LampGroup" unique_id=347452871]
 z_index = -1
-position = Vector2(1428, 1958)
+position = Vector2(1364, 1820)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
 frame = 11
