@@ -8,6 +8,7 @@
 [ext_resource type="WwiseEvent" uid="uid://0x7707i050qb" path="res://Wwise/resources/Event/{3AC7AC22-1C5C-4589-B056-0473EDDA5B1D}.tres" id="3_efxa6"]
 [ext_resource type="Script" uid="uid://bgq4nemio4wyn" path="res://Maps/zone_camera.gd" id="4_zones"]
 [ext_resource type="Script" uid="uid://du68dvp5ugv2c" path="res://Entities/Player/flashlight.gd" id="5_flash"]
+[ext_resource type="Texture2D" uid="uid://ymqt7srwhqje" path="res://Assets/Art/new_bg.png" id="5_ryguw"]
 [ext_resource type="Script" uid="uid://bl7qfwxtdrm5y" path="res://UI/HUD/night_mode.gd" id="6_night"]
 [ext_resource type="Texture2D" uid="uid://df5j57iwlgk66" path="res://Assets/Art/city_map.png" id="7_city"]
 [ext_resource type="Script" uid="uid://dur3xre0b0h23" path="res://Maps/city_collision.gd" id="8_blocks"]
@@ -20,7 +21,10 @@
 [ext_resource type="Script" uid="uid://bc31imvqqc5dw" path="res://PGC/enemy_spawn_zone.gd" id="15_2cqfq"]
 [ext_resource type="Script" uid="uid://x6omlk01yx3i" path="res://PGC/enemy_spawner.gd" id="16_074og"]
 [ext_resource type="Script" uid="uid://ctp1dd6nfq3i1" path="res://PGC/patrol_route.gd" id="16_yaehf"]
-[ext_resource type="PackedScene" path="res://UI/Menus/pause_menu.tscn" id="17_pause"]
+[ext_resource type="PackedScene" uid="uid://ctusc075qlp2x" path="res://UI/Menus/pause_menu.tscn" id="17_pause"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xktcw"]
+size = Vector2(136.2956, 110.22836)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_82xsv"]
 atlas = ExtResource("8_cegan")
@@ -272,7 +276,21 @@ stop_fade_time = 3000
 [node name="Stop_Combat_Music" type="AkEvent2D" parent="." unique_id=1676568059]
 stop_fade_time = 2000
 
+[node name="Updated City Map" type="Sprite2D" parent="." unique_id=1335005410]
+z_index = -2
+position = Vector2(1483.0001, 1887)
+scale = Vector2(0.9418605, 0.9450549)
+texture = ExtResource("5_ryguw")
+
+[node name="Butcher Shop" type="StaticBody2D" parent="Updated City Map" unique_id=1245796508]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Updated City Map/Butcher Shop" unique_id=518099958]
+position = Vector2(-6.814575, -202.19556)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_xktcw")
+
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
+modulate = Color(1, 1, 1, 0)
 z_index = -2
 texture_filter = 1
 texture = ExtResource("7_city")
@@ -283,14 +301,13 @@ metadata/_edit_group_ = true
 script = ExtResource("8_blocks")
 
 [node name="Player" parent="." unique_id=1437222079 instance=ExtResource("1_ig7tw")]
-position = Vector2(1488, 1640.9999)
+position = Vector2(1478, 1767)
 metadata/_edit_group_ = true
 
 [node name="AkListener2D" type="AkListener2D" parent="Player" unique_id=344281900]
 
 [node name="Flashlight" type="PointLight2D" parent="Player" unique_id=614478455]
 scale = Vector2(0.405, 0.405)
-color = Color(1, 0.50600004, 0.24000001, 1)
 shadow_enabled = true
 shadow_filter = 1
 shadow_filter_smooth = 4.4
@@ -298,16 +315,17 @@ texture = ExtResource("9_074og")
 script = ExtResource("5_flash")
 
 [node name="MeatDropZone" parent="." unique_id=2143283859 instance=ExtResource("13_meat")]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(1486, 1739)
 
 [node name="FillLight" type="PointLight2D" parent="MeatDropZone" unique_id=580502336]
-color = Color(1, 0.85, 0.68, 1)
+enabled = false
 energy = 0.2
 texture = ExtResource("9_074og")
 texture_scale = 0.35
 
 [node name="Lamp" type="AnimatedSprite2D" parent="." unique_id=1018972108]
-position = Vector2(1344, 1731)
+position = Vector2(1344, 1720)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
 frame = 11
@@ -316,14 +334,13 @@ metadata/_edit_group_ = true
 
 [node name="dropZoneLight" type="PointLight2D" parent="Lamp" unique_id=1318511401]
 scale = Vector2(1.5, 1.5)
-color = Color(0.94509804, 0.47058824, 0.22352941, 1)
 shadow_enabled = true
 texture = ExtResource("9_074og")
 script = ExtResource("10_82xsv")
 flicker_speed = 5.0
 
 [node name="Lamp2" type="AnimatedSprite2D" parent="." unique_id=1871128138]
-position = Vector2(1621, 1726)
+position = Vector2(1637, 1720)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
 frame_progress = 0.36930382
@@ -331,7 +348,6 @@ metadata/_edit_group_ = true
 
 [node name="dropZoneLight" type="PointLight2D" parent="Lamp2" unique_id=1351708141]
 scale = Vector2(1.5, 1.5)
-color = Color(0.94509804, 0.47058824, 0.22352941, 1)
 shadow_enabled = true
 texture = ExtResource("9_074og")
 script = ExtResource("10_82xsv")
@@ -362,10 +378,10 @@ text = "Lamp"
 
 [node name="NightHud" parent="." unique_id=1712135717 instance=ExtResource("10_hud")]
 
-[node name="PauseLayer" type="CanvasLayer" parent="."]
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1654623587]
 layer = 127
 
-[node name="PauseMenu" parent="PauseLayer" instance=ExtResource("17_pause")]
+[node name="PauseMenu" parent="PauseLayer" unique_id=394423793 instance=ExtResource("17_pause")]
 
 [node name="FadeIn" type="CanvasLayer" parent="." unique_id=884726410]
 layer = 128

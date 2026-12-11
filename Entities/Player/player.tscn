@@ -723,7 +723,7 @@ texture_filter = 2
 material = SubResource("ShaderMaterial_ihd5t")
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_f3rpb")
-animation = &"idle_right"
+animation = &"idle_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1520099011]
 position = Vector2(-7.1054274e-15, 7.6470585)
