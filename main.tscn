@@ -287,7 +287,7 @@ texture = ExtResource("5_ryguw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Updated City Map/Butcher Shop" unique_id=518099958]
 position = Vector2(-6.814575, -202.19556)
-scale = Vector2(0.9999998, 0.9999998)
+scale = Vector2(0.9999998, 0.9999997)
 shape = SubResource("RectangleShape2D_xktcw")
 
 [node name="City" type="Sprite2D" parent="." unique_id=611701136]
@@ -334,35 +334,6 @@ enabled = false
 energy = 0.2
 texture = ExtResource("9_074og")
 texture_scale = 0.35
-
-[node name="Lamp" type="AnimatedSprite2D" parent="." unique_id=1018972108]
-position = Vector2(1344, 1720)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_f3rpb")
-frame = 11
-frame_progress = 0.97078484
-metadata/_edit_group_ = true
-
-[node name="dropZoneLight" type="PointLight2D" parent="Lamp" unique_id=1318511401]
-scale = Vector2(1.5, 1.5)
-shadow_enabled = true
-texture = ExtResource("9_074og")
-script = ExtResource("10_82xsv")
-flicker_speed = 5.0
-
-[node name="Lamp2" type="AnimatedSprite2D" parent="." unique_id=1871128138]
-position = Vector2(1637, 1720)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_f3rpb")
-frame_progress = 0.36930382
-metadata/_edit_group_ = true
-
-[node name="dropZoneLight" type="PointLight2D" parent="Lamp2" unique_id=1351708141]
-scale = Vector2(1.5, 1.5)
-shadow_enabled = true
-texture = ExtResource("9_074og")
-script = ExtResource("10_82xsv")
-flicker_speed = 4.0
 
 [node name="SampleEnemy" parent="." unique_id=1827295212 instance=ExtResource("2_0xm2m")]
 
@@ -414,11 +385,11 @@ enemy_container = NodePath("..")
 script = ExtResource("15_2cqfq")
 min_enemies = 2
 min_quality = 2
-max_quality = 3
+max_quality = 2
 enemy_scene = ExtResource("2_0xm2m")
 
 [node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneA" unique_id=1866828306]
-position = Vector2(1151, 2485)
+position = Vector2(1121, 2453)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -428,7 +399,7 @@ metadata/_edit_group_ = true
 position = Vector2(228, 2)
 
 [node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneA" unique_id=1182804133]
-position = Vector2(1151, 2238.365)
+position = Vector2(1110, 2253)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -451,7 +422,7 @@ position = Vector2(6, 247)
 script = ExtResource("15_2cqfq")
 min_enemies = 3
 max_enemies = 4
-max_quality = 5
+max_quality = 4
 enemy_scene = ExtResource("2_0xm2m")
 
 [node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneB" unique_id=1946472783]
@@ -512,7 +483,7 @@ min_quality = 5
 enemy_scene = ExtResource("2_0xm2m")
 
 [node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=962794661]
-position = Vector2(396, 3061)
+position = Vector2(394, 3049)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -522,7 +493,7 @@ metadata/_edit_group_ = true
 position = Vector2(4, 285)
 
 [node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1195975290]
-position = Vector2(554, 3288)
+position = Vector2(553, 3304)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -532,7 +503,7 @@ metadata/_edit_group_ = true
 position = Vector2(183, 0)
 
 [node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1705138739]
-position = Vector2(909, 3317)
+position = Vector2(896, 3250)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -542,7 +513,7 @@ metadata/_edit_group_ = true
 position = Vector2(-1, -194)
 
 [node name="PatrolRoute4" type="Node2D" parent="EnemySpawner/ZoneC" unique_id=1377219759]
-position = Vector2(608, 3049)
+position = Vector2(587, 3044)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -553,12 +524,13 @@ position = Vector2(183, 0)
 
 [node name="ZoneD" type="Node" parent="EnemySpawner" unique_id=1688967703]
 script = ExtResource("15_2cqfq")
-max_enemies = 2
+min_enemies = 2
+max_enemies = 4
 min_quality = 2
 enemy_scene = ExtResource("2_0xm2m")
 
 [node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneD" unique_id=1242507135]
-position = Vector2(321, 2176)
+position = Vector2(478, 2269)
 script = ExtResource("16_yaehf")
 metadata/_edit_group_ = true
 
@@ -576,3 +548,311 @@ metadata/_edit_group_ = true
 
 [node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute2" unique_id=136800830]
 position = Vector2(122, 160)
+
+[node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneD" unique_id=1986194740]
+position = Vector2(1096, 1302)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute3" unique_id=646510759]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute3" unique_id=569128178]
+position = Vector2(778, 185)
+
+[node name="PatrolRoute4" type="Node2D" parent="EnemySpawner/ZoneD" unique_id=103501511]
+position = Vector2(676, 1648)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute4" unique_id=1110847869]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneD/PatrolRoute4" unique_id=1209105635]
+position = Vector2(6, 332)
+
+[node name="ZoneE" type="Node" parent="EnemySpawner" unique_id=585272946]
+script = ExtResource("15_2cqfq")
+min_enemies = 3
+max_enemies = 4
+min_quality = 6
+enemy_scene = ExtResource("2_0xm2m")
+
+[node name="PatrolRoute1" type="Node2D" parent="EnemySpawner/ZoneE" unique_id=1831680158]
+position = Vector2(1520, 3255)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute1" unique_id=1884408631]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute1" unique_id=1710228746]
+position = Vector2(11, -366)
+
+[node name="PatrolRoute2" type="Node2D" parent="EnemySpawner/ZoneE" unique_id=838663590]
+position = Vector2(1139, 3255)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute2" unique_id=337576804]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute2" unique_id=1774753594]
+position = Vector2(11, -366)
+
+[node name="PatrolRoute3" type="Node2D" parent="EnemySpawner/ZoneE" unique_id=826816717]
+position = Vector2(1343, 3260)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute3" unique_id=390721846]
+position = Vector2(11, -366)
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute3" unique_id=1951791378]
+
+[node name="PatrolRoute4" type="Node2D" parent="EnemySpawner/ZoneE" unique_id=265727911]
+position = Vector2(1556, 3076)
+script = ExtResource("16_yaehf")
+metadata/_edit_group_ = true
+
+[node name="PointA" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute4" unique_id=323816746]
+
+[node name="PointB" type="Marker2D" parent="EnemySpawner/ZoneE/PatrolRoute4" unique_id=668974279]
+position = Vector2(-419, -5)
+
+[node name="LightGroup" type="Node" parent="." unique_id=304051149]
+
+[node name="HouseLight13" type="PointLight2D" parent="LightGroup" unique_id=923014934]
+position = Vector2(1125.4, 2565.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight14" type="PointLight2D" parent="LightGroup" unique_id=113375478]
+position = Vector2(1180.4, 2565.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight" type="PointLight2D" parent="LightGroup" unique_id=1206269334]
+position = Vector2(366, 2680)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight2" type="PointLight2D" parent="LightGroup" unique_id=132170152]
+position = Vector2(286, 2680)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight3" type="PointLight2D" parent="LightGroup" unique_id=102211317]
+position = Vector2(1004, 2782)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight4" type="PointLight2D" parent="LightGroup" unique_id=1666670835]
+position = Vector2(1059, 2782)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight5" type="PointLight2D" parent="LightGroup" unique_id=1280565904]
+position = Vector2(1353.4, 2798.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight6" type="PointLight2D" parent="LightGroup" unique_id=1307872140]
+position = Vector2(1408.4, 2798.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight7" type="PointLight2D" parent="LightGroup" unique_id=998110673]
+position = Vector2(1548.4, 2776.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight8" type="PointLight2D" parent="LightGroup" unique_id=88327982]
+position = Vector2(1603.4, 2776.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight9" type="PointLight2D" parent="LightGroup" unique_id=1645909145]
+position = Vector2(614.4, 2933.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight10" type="PointLight2D" parent="LightGroup" unique_id=1944668019]
+position = Vector2(669.4, 2933.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight11" type="PointLight2D" parent="LightGroup" unique_id=1953010691]
+position = Vector2(1001.4, 3206.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="HouseLight12" type="PointLight2D" parent="LightGroup" unique_id=1006464796]
+position = Vector2(1056.4, 3206.9)
+scale = Vector2(0.3703125, 0.38203126)
+color = Color(0.16078432, 0.14901961, 0.25882354, 1)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="LampGroup" type="Node" parent="." unique_id=1934436993]
+
+[node name="Lamp" type="AnimatedSprite2D" parent="LampGroup" unique_id=1018972108]
+z_index = -1
+position = Vector2(1413, 1770)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp" unique_id=1318511401]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="Lamp2" type="AnimatedSprite2D" parent="LampGroup" unique_id=1871128138]
+z_index = -1
+position = Vector2(1540, 1770)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame_progress = 0.36930382
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp2" unique_id=1351708141]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 4.0
+
+[node name="Lamp3" type="AnimatedSprite2D" parent="LampGroup" unique_id=661896427]
+z_index = -1
+position = Vector2(1656, 1642)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp3" unique_id=552620417]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="Lamp4" type="AnimatedSprite2D" parent="LampGroup" unique_id=710636467]
+z_index = -1
+position = Vector2(1732, 1378)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp4" unique_id=1944648220]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="Lamp5" type="AnimatedSprite2D" parent="LampGroup" unique_id=1303464597]
+z_index = -1
+position = Vector2(1543, 1324)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp5" unique_id=1099027076]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="Lamp6" type="AnimatedSprite2D" parent="LampGroup" unique_id=940983963]
+z_index = -1
+position = Vector2(1350, 1290)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp6" unique_id=1452374941]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
+
+[node name="Lamp7" type="AnimatedSprite2D" parent="LampGroup" unique_id=347452871]
+z_index = -1
+position = Vector2(1428, 1958)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_f3rpb")
+frame = 11
+frame_progress = 0.97078484
+metadata/_edit_group_ = true
+
+[node name="dropZoneLight" type="PointLight2D" parent="LampGroup/Lamp7" unique_id=1694202271]
+scale = Vector2(1.2, 1.2)
+shadow_enabled = true
+texture = ExtResource("9_074og")
+script = ExtResource("10_82xsv")
+flicker_speed = 5.0
