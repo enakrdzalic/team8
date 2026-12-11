@@ -10,10 +10,16 @@ const MEAT_POP_SECONDS := 0.12
 const MEAT_HOVER_SECONDS := 0.16
 const MEAT_FLY_SECONDS := 0.38
 
-const HINT_SLIDE_IN := 0.28
-const HINT_HOLD := 5.0
-const HINT_FADE_OUT := 0.45
-const HINT_SLIDE_PX := 36.0
+const HINT_FADE_IN := 0.25
+const HINT_HOLD := 10.0
+const HINT_FADE_OUT := 0.4
+
+const START_CAPTION := "The townsfolk are starving.\nI should head out and find some monsters."
+const START_CAPTION_DELAY := 2.8
+const START_CAPTION_FADE_IN := 1.4
+const START_CAPTION_HOLD := 3.5
+const START_CAPTION_FADE_OUT := 1.2
+const START_CAPTION_KEY := "start_caption"
 
 @onready var end_button: Button = $EndNightButton
 @onready var fluid_label: Label = $FluidLabel
@@ -26,29 +32,37 @@ const HINT_SLIDE_PX := 36.0
 @onready var dart_icon: TextureRect = $DartPanel/DartRow/DartIcon
 @onready var dart_count_label: Label = $DartPanel/DartRow/DartLeft
 
-@onready var hint_popup: PanelContainer = $HintPopup
-@onready var hint_label: Label = $HintPopup/HintLabel
+@onready var hint_dim: ColorRect = $HintDim
+@onready var hint_root: VBoxContainer = $HintRoot
+@onready var hint_timer_bar: ProgressBar = $HintRoot/HintTimerBar
+@onready var hint_popup: PanelContainer = $HintRoot/HintPopup
+@onready var hint_label: Label = $HintRoot/HintPopup/HintBody/HintLabel
+@onready var got_it_button: Button = $HintRoot/HintPopup/HintBody/GotItButton
+@onready var start_caption: Label = $StartCaption
 @onready var fade: ColorRect = $Fade
 
 var _ending := false
 var _player: Node2D
 var _hint_tween: Tween
-var _hint_rest_offset_left := 0.0
-var _hint_rest_offset_right := 0.0
+var _timer_tween: Tween
 var _toast_id := 0
 var _toast_busy := false
+var _hint_paused_tree := false
+var _end_flash_tween: Tween
+var _has_left_home := false
 var can_end := false
 
 var heart_list : Array[TextureRect] = []
 
 
 func _ready() -> void:
-	UIStyle.style_button(end_button)
-	end_button.focus_mode = Control.FOCUS_NONE
+	_style_end_night_button()
 	_style_fluid_label(fluid_label)
 	_style_meat_panel()
 	_style_dart_panel()
 	_style_hint_popup()
+	if got_it_button != null:
+		got_it_button.pressed.connect(_on_got_it_pressed)
 	end_button.pressed.connect(_on_end_night_pressed)
 	GameManager.player_home_changed.connect(_on_home_changed)
 	GameManager.lighter_fluid_changed.connect(_on_fluid_changed)
@@ -58,17 +72,21 @@ func _ready() -> void:
 	_player.dart_count_changed.connect(_on_dart_count_changed)
 	_player.health_changed.connect(_on_health_changed)
 	_refresh_dart(_player.max_dart_count)
-	_hint_rest_offset_left = hint_popup.offset_left
-	_hint_rest_offset_right = hint_popup.offset_right
 	_refresh_fluid()
 	_refresh_meat(GameManager.collected_meat_count())
 	_refresh_end_button()
 	_display_hearts()
+	_style_start_caption()
+	_maybe_show_start_caption()
 
 
 func _process(_delta: float) -> void:
 	_refresh_fluid()
 	_poll_hint_toast()
+
+	if _toast_busy and Input.is_action_just_pressed("dismiss_hint"):
+		_on_got_it_pressed()
+		return
 
 	if Input.is_action_pressed("confirm") and can_end:
 		_on_end_night_pressed()
@@ -154,14 +172,83 @@ func _pulse_dart_icon() -> void:
 	tween.tween_property(dart_icon, "scale", Vector2(1.2, 1.2), 0.08)
 	tween.tween_property(dart_icon, "scale", Vector2.ONE, 0.12)
 
-func _on_home_changed(_at_home: bool) -> void:
+func _on_home_changed(at_home: bool) -> void:
+	if not at_home:
+		_has_left_home = true
 	_refresh_end_button()
 
 
 func _refresh_end_button() -> void:
-	can_end = GameManager.player_at_home and not _ending
+	var was_visible := end_button.visible
+	# Only after the player has left base once — not at night start while still home.
+	can_end = _has_left_home and GameManager.player_at_home and not _ending
 	end_button.visible = can_end
 	end_button.disabled = not can_end
+	if can_end and not was_visible:
+		_flash_end_button()
+
+
+func _style_end_night_button() -> void:
+	# Match meat/dart panel look: bordered dark panel, cream text, larger scale.
+	UIStyle.style_button(end_button, 22, true)
+	end_button.focus_mode = Control.FOCUS_NONE
+	end_button.custom_minimum_size = Vector2(220, 52)
+
+
+func _style_start_caption() -> void:
+	UIStyle.apply_pixel_font(start_caption, 24)
+	start_caption.add_theme_color_override("font_color", UIStyle.CREAM)
+	start_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	start_caption.add_theme_constant_override("outline_size", 6)
+	start_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	start_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	start_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	start_caption.modulate.a = 0.0
+	start_caption.visible = false
+
+
+func _maybe_show_start_caption() -> void:
+	if GameManager.shown_monster_hints.has(START_CAPTION_KEY):
+		return
+	GameManager.shown_monster_hints[START_CAPTION_KEY] = true
+	# Wait out the night fade-in, then sit in silence before the caption appears.
+	while get_tree().paused and not _ending:
+		await get_tree().create_timer(0.1, true, false, true).timeout
+	if _ending:
+		return
+	await get_tree().create_timer(START_CAPTION_DELAY, true, false, true).timeout
+	if _ending or _toast_busy:
+		# If a real hint stole the moment, skip — don't stack.
+		return
+	start_caption.text = START_CAPTION
+	start_caption.visible = true
+	start_caption.modulate.a = 0.0
+	# Sit just above the bottom edge, then ease up slightly while fading in.
+	start_caption.offset_top = -54.0
+	start_caption.offset_bottom = -8.0
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.set_parallel(true)
+	tween.tween_property(start_caption, "modulate:a", 1.0, START_CAPTION_FADE_IN).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(start_caption, "offset_top", -78.0, START_CAPTION_FADE_IN).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(start_caption, "offset_bottom", -16.0, START_CAPTION_FADE_IN).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tween.finished
+	await get_tree().create_timer(START_CAPTION_HOLD, true, false, true).timeout
+	var fade_out := create_tween()
+	fade_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade_out.tween_property(start_caption, "modulate:a", 0.0, START_CAPTION_FADE_OUT).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await fade_out.finished
+	start_caption.visible = false
+
+
+func _flash_end_button() -> void:
+	# Soft fade-in only — no bright yellow pulses.
+	if _end_flash_tween != null and _end_flash_tween.is_valid():
+		_end_flash_tween.kill()
+	end_button.modulate = Color(1, 1, 1, 0.35)
+	_end_flash_tween = create_tween()
+	_end_flash_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_end_flash_tween.tween_property(end_button, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _style_fluid_label(target: Label) -> void:
 	UIStyle.apply_pixel_font(target, 26)
@@ -196,16 +283,44 @@ func _style_dart_panel() -> void:
 	dart_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 func _style_hint_popup() -> void:
+	if hint_popup == null or hint_label == null or got_it_button == null or hint_root == null:
+		push_error("NightHud hint nodes missing — check HintRoot paths in night_hud.tscn")
+		return
 	UIStyle.style_panel(hint_popup, true)
-	hint_label.custom_minimum_size = Vector2(220, 0)
-	UIStyle.style_hint_label(hint_label, 16)
-	hint_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Roomier inner padding than the default menu panel.
+	var panel := hint_popup.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	if panel != null:
+		panel.content_margin_left = 28
+		panel.content_margin_right = 28
+		panel.content_margin_top = 24
+		panel.content_margin_bottom = 22
+		hint_popup.add_theme_stylebox_override("panel", panel)
+	hint_label.custom_minimum_size = Vector2(760, 0)
+	UIStyle.style_hint_label(hint_label, 28)
+	hint_label.add_theme_constant_override("line_spacing", 10)
+	UIStyle.style_button(got_it_button, 26, true)
+	got_it_button.text = "Got it [Space]"
+	got_it_button.focus_mode = Control.FOCUS_ALL
 	hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hint_popup.modulate.a = 0.0
+	hint_root.modulate.a = 0.0
+	hint_dim.modulate.a = 0.0
+	hint_timer_bar.max_value = 1.0
+	hint_timer_bar.value = 1.0
+	hint_timer_bar.show_percentage = false
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = UIStyle.CREAM
+	fill.set_corner_radius_all(4)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.12, 0.12, 0.14, 0.95)
+	bg.set_corner_radius_all(4)
+	hint_timer_bar.add_theme_stylebox_override("fill", fill)
+	hint_timer_bar.add_theme_stylebox_override("background", bg)
 
 
 func _poll_hint_toast() -> void:
 	if _ending or _toast_busy:
+		return
+	if get_tree().paused:
 		return
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group(&"Player") as Node2D
@@ -218,47 +333,94 @@ func _poll_hint_toast() -> void:
 	_show_hint_toast(text)
 
 
+func _pause_for_hint() -> void:
+	if get_tree().paused:
+		return
+	get_tree().paused = true
+	_hint_paused_tree = true
+
+
+func _resume_after_hint() -> void:
+	if not _hint_paused_tree:
+		return
+	_hint_paused_tree = false
+	# Don't unpause over the real pause menu.
+	if GameManager.current_state == GameManager.GameState.PAUSED:
+		return
+	get_tree().paused = false
+
+
+func _kill_hint_tweens() -> void:
+	if _hint_tween != null and _hint_tween.is_valid():
+		_hint_tween.kill()
+	if _timer_tween != null and _timer_tween.is_valid():
+		_timer_tween.kill()
+
+
+func _on_got_it_pressed() -> void:
+	if not _toast_busy or _ending:
+		return
+	$UI_Click.post_event()
+	_toast_id += 1
+	_dismiss_hint()
+
+
+func _dismiss_hint() -> void:
+	_kill_hint_tweens()
+	hint_root.visible = false
+	hint_dim.visible = false
+	hint_root.modulate.a = 0.0
+	hint_dim.modulate.a = 0.0
+	_toast_busy = false
+	_resume_after_hint()
+
+
 func _show_hint_toast(text: String) -> void:
 	GameManager.shown_monster_hints[text] = true
 	_toast_id += 1
 	var id := _toast_id
 	_toast_busy = true
 
-	if _hint_tween != null and _hint_tween.is_valid():
-		_hint_tween.kill()
-
+	_kill_hint_tweens()
+	_pause_for_hint()
 	hint_label.text = text
-	hint_popup.visible = true
-	hint_popup.reset_size()
-	hint_popup.modulate.a = 0.0
-	# Start parked off the right edge, then slide into the resting top-right slot.
-	hint_popup.offset_left = _hint_rest_offset_left + HINT_SLIDE_PX + 80.0
-	hint_popup.offset_right = _hint_rest_offset_right + HINT_SLIDE_PX + 80.0
+	hint_timer_bar.value = 1.0
+	hint_dim.visible = true
+	hint_root.visible = true
+	hint_root.modulate.a = 0.0
+	hint_dim.modulate.a = 0.0
+	got_it_button.disabled = false
+	got_it_button.grab_focus()
 
 	_hint_tween = create_tween()
+	_hint_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_hint_tween.set_parallel(true)
-	_hint_tween.tween_property(hint_popup, "modulate:a", 1.0, HINT_SLIDE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_hint_tween.tween_property(hint_popup, "offset_left", _hint_rest_offset_left, HINT_SLIDE_IN).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_hint_tween.tween_property(hint_popup, "offset_right", _hint_rest_offset_right, HINT_SLIDE_IN).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_hint_tween.tween_property(hint_dim, "modulate:a", 1.0, HINT_FADE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_hint_tween.tween_property(hint_root, "modulate:a", 1.0, HINT_FADE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await _hint_tween.finished
 	if id != _toast_id or _ending:
+		if id == _toast_id:
+			_dismiss_hint()
 		return
 
-	# Hard hold — independent of tween chaining, so it can't get skipped.
-	await get_tree().create_timer(HINT_HOLD).timeout
+	_timer_tween = create_tween()
+	_timer_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_timer_tween.tween_property(hint_timer_bar, "value", 0.0, HINT_HOLD).set_trans(Tween.TRANS_LINEAR)
+	await _timer_tween.finished
 	if id != _toast_id or _ending:
+		if id == _toast_id:
+			_dismiss_hint()
 		return
 
 	_hint_tween = create_tween()
+	_hint_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_hint_tween.set_parallel(true)
-	_hint_tween.tween_property(hint_popup, "modulate:a", 0.0, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_hint_tween.tween_property(hint_popup, "offset_left", _hint_rest_offset_left + HINT_SLIDE_PX, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_hint_tween.tween_property(hint_popup, "offset_right", _hint_rest_offset_right + HINT_SLIDE_PX, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_hint_tween.tween_property(hint_dim, "modulate:a", 0.0, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_hint_tween.tween_property(hint_root, "modulate:a", 0.0, HINT_FADE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await _hint_tween.finished
 	if id != _toast_id:
 		return
-	hint_popup.visible = false
-	_toast_busy = false
+	_dismiss_hint()
 
 
 func _on_end_night_pressed() -> void:
@@ -268,10 +430,7 @@ func _on_end_night_pressed() -> void:
 	_ending = true
 	_toast_id += 1
 	_refresh_end_button()
-	if _hint_tween != null and _hint_tween.is_valid():
-		_hint_tween.kill()
-	hint_popup.visible = false
-	_toast_busy = false
+	_dismiss_hint()
 	# The fade also swallows clicks while the screen goes dark.
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween := create_tween()

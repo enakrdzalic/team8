@@ -3,15 +3,16 @@ extends CharacterBody2D
 const ZoneCamera = preload("res://Maps/zone_camera.gd")
 const DEATH_SCENE := "res://UI/death_page.tscn"
 
-const HINT_SEE := "Press [J] to slay monsters with your cleaver\n
-or press [K] to shoot ranged sleep darts and put them to sleep."
+const HINT_SEE := "A monster!\nPress [J] to slay monsters with your cleaver\nor press [K] to shoot ranged sleep darts and put them to sleep."
 
 const HINT_BUTCHER := "Press J 3 times to butcher the monster and collect its meat."
 
-const HINT_DRAG := "Press [Shift] Drag the sleeping monster to the house\nand store it to get more money from it."
+const HINT_DRAG := "Hold [Shift] to drag the sleeping monster to the house\nand store it to get more money."
 
 const HINT_END_NIGHT := "A thoughtful retreat is a wise strategy.\n
 End your night to upgrade your equipment, enabling yourself to venture even farther into the darkness the next day."
+
+const HINT_FIRST_HIT := "These monsters are strong.\nI need to dodge their attacks if I want to survive."
 
 const BEAM_COVERAGE_NEEDED := 0.5
 
@@ -40,6 +41,7 @@ var dragged_body_parent: Node = null
 var drag_axis := Vector2.ZERO
 var drag_sound_playing := false
 var dart_count: int
+var _pending_hint := ""
 
 @onready var zone_camera := get_node_or_null("../ZoneCamera") as ZoneCamera
 @onready var zone_camera_zoom = zone_camera.zoom
@@ -223,6 +225,9 @@ func take_damage(damage: int, attacker: Node2D) -> void:
 		print("player get damage: " + str(damage) + " from " + str(attacker.name))
 		$HitFlashAnime.play("hit")
 		emit_signal("health_changed", health)
+		if is_instance_valid(attacker) and attacker.is_in_group(&"Enemy"):
+			if not GameManager.shown_monster_hints.has(HINT_FIRST_HIT):
+				_pending_hint = HINT_FIRST_HIT
 		if health == 0:
 			GameManager.set_state(GameManager.GameState.GAME_OVER)
 			SceneManager.change_scene_with_death_fade.call_deferred(DEATH_SCENE)
@@ -281,6 +286,11 @@ func shoot() -> void:
 ## Tutorial hints (NightHud displays these above the darkness) ##
 
 func monster_hint_text() -> String:
+	if not _pending_hint.is_empty() and not GameManager.shown_monster_hints.has(_pending_hint):
+		var pending := _pending_hint
+		_pending_hint = ""
+		return pending
+
 	if flashlight == null or not flashlight.enabled:
 		return ""
 	if not flashlight.has_method("beam_coverage"):
