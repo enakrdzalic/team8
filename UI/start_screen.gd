@@ -5,13 +5,14 @@ const CREDIT_SCENE := "res://UI/credit.tscn"
 
 @onready var button: Button = $BeginButton
 @onready var credit_button: Button = $CreditButton
+@onready var quit_button: Button = $QuitButton
 
 
 func _ready() -> void:
 	_style_button(button)
+	_style_button(quit_button)
 	button.pressed.connect(_on_begin_pressed)
-	button.grab_focus()
-
+	quit_button.pressed.connect(_on_quit_pressed)
 
 func _on_begin_pressed() -> void:
 	button.disabled = true
@@ -19,6 +20,15 @@ func _on_begin_pressed() -> void:
 	await get_tree().create_timer(0.2).timeout
 	await get_tree().process_frame
 	SceneManager.change_scene(INTRO_SCENE)
+
+
+func _on_quit_pressed() -> void:
+	button.disabled = true
+	credit_button.disabled = true
+	quit_button.disabled = true
+	$UI_Click.post_event()
+	await get_tree().create_timer(0.2).timeout
+	get_tree().quit()
 
 
 func _style_button(target: Button) -> void:

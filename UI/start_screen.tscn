@@ -86,4 +86,20 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 20
 text = "Credits"
 
+[node name="QuitButton" type="Button" parent="."]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -96.0
+offset_right = 120.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit"
+
 [connection signal="pressed" from="CreditButton" to="." method="_on_credit_button_pressed"]
